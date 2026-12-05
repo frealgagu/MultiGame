@@ -12,11 +12,12 @@ const FROM = Number(process.env.LEVEL_FROM || 1);
 const CHUNK = 50;
 
 describe.skipIf(!COUNT)('river crossing: every level can be solved', () => {
-  // Small chunks, so the test runner stays responsive between them.
   for (let a = FROM; a < FROM + COUNT; a += CHUNK) {
     const b = Math.min(FROM + COUNT - 1, a + CHUNK - 1);
-    it(`levels ${a}–${b}`, () => {
+    it(`levels ${a}–${b}`, async () => {
       for (let level = a; level <= b; level++) {
+        // Let the test runner talk to its workers between levels.
+        await new Promise((r) => setTimeout(r));
         const lv = makeRiver(createRng(`river-crossing#${level}`), difficultyFor(level).d);
         expect(lv, `level ${level}`).toBeTruthy();
         const start: RiverState = { c: lv.counts, at: lv.boats.map((x) => x.at) };
