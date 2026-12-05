@@ -3,8 +3,8 @@ import type { Difficulty } from './difficulty';
 export type Lang = 'en' | 'es' | 'fr' | 'pt';
 export const LANGS: Lang[] = ['en', 'es', 'fr', 'pt'];
 
-export type Category = 'words' | 'connect' | 'numbers' | 'puzzle' | 'memory' | 'arcade' | 'cards';
-export const CATEGORIES: Category[] = ['words', 'connect', 'numbers', 'puzzle', 'memory', 'arcade', 'cards'];
+export type Category = 'words' | 'connect' | 'numbers' | 'puzzle' | 'memory' | 'arcade' | 'cards' | 'board';
+export const CATEGORIES: Category[] = ['words', 'connect', 'numbers', 'puzzle', 'memory', 'arcade', 'cards', 'board'];
 
 /** Translation table: every game must provide at least `name`, `desc` and `help`. */
 export type Strings = Record<string, string>;

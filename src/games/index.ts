@@ -39,6 +39,10 @@ import carEscape from './car-escape';
 import yarn from './yarn';
 import parking from './parking';
 import colorGates from './color-gates';
+import tripleTiles from './triple-tiles';
+import mahjong from './mahjong';
+import nuts from './nuts';
+import match3 from './match3';
 import memory from './memory';
 import spotDifference from './spot-difference';
 import stroop from './stroop';
@@ -56,10 +60,15 @@ import balloon from './balloon';
 import fallingBlocks from './falling-blocks';
 import pinball from './pinball';
 import bubbles from './bubbles';
+import mergeFruits from './merge-fruits';
 import klondike from './klondike';
 import freecell from './freecell';
 import pyramid from './pyramid';
 import spider from './spider';
+import reversi from './reversi';
+import connectFour from './connect-four';
+import checkers from './checkers';
+import dominoes from './dominoes';
 
 /**
  * Game registry. To add a game, create a module exporting a `GameDef`
@@ -106,6 +115,10 @@ export const GAMES: GameDef[] = [
   yarn,
   parking,
   colorGates,
+  tripleTiles,
+  mahjong,
+  nuts,
+  match3,
   memory,
   spotDifference,
   stroop,
@@ -123,8 +136,13 @@ export const GAMES: GameDef[] = [
   fallingBlocks,
   pinball,
   bubbles,
+  mergeFruits,
   klondike,
   freecell,
   pyramid,
   spider,
+  reversi,
+  connectFour,
+  checkers,
+  dominoes,
 ];

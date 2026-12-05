@@ -3,17 +3,17 @@ import { keyboardRows } from '../data/words';
 import type { Lang } from '../core/types';
 
 /** Size of a square cell so that a cols x rows board fits in the element. */
-export function cellSize(el: HTMLElement, cols: number, rows: number, gap = 3, reserveH = 0, max = 80): number {
-  const w = (el.clientWidth || 360) - 8;
-  const hgt = (el.clientHeight || 560) - 8 - reserveH;
+export function cellSize(el: HTMLElement, cols: number, rows: number, gap = 3, reserveH = 0, max = 80, pad = 0): number {
+  const w = (el.clientWidth || 360) - 8 - 2 * pad;
+  const hgt = (el.clientHeight || 560) - 8 - reserveH - 2 * pad;
   const cs = Math.floor(Math.min((w - gap * (cols - 1)) / cols, (hgt - gap * (rows - 1)) / rows));
   return Math.max(14, Math.min(max, cs));
 }
 
 /** Creates a CSS-grid board of `cols x rows` sized to fit the element. */
-export function makeBoard(el: HTMLElement, cols: number, rows: number, opts: { gap?: number; reserveH?: number; max?: number } = {}) {
+export function makeBoard(el: HTMLElement, cols: number, rows: number, opts: { gap?: number; reserveH?: number; max?: number; pad?: number } = {}) {
   const gap = opts.gap ?? 3;
-  const cs = cellSize(el, cols, rows, gap, opts.reserveH ?? 0, opts.max ?? 80);
+  const cs = cellSize(el, cols, rows, gap, opts.reserveH ?? 0, opts.max ?? 80, opts.pad ?? 0);
   const board = h('div', { class: 'board' });
   board.style.gridTemplateColumns = `repeat(${cols}, ${cs}px)`;
   board.style.gridTemplateRows = `repeat(${rows}, ${cs}px)`;
