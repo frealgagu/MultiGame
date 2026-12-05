@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 73):
 
 ```
-94 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
+95 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 2308):
+**Full description** (max 4000 characters, this one has 2322):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -31,7 +31,7 @@ Une los puntos, un solo trazo, tuberías, puentes, laberintos, circuitos y desen
 Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas, lazo, cuartos de gatos, ilumina, batalla naval y bloques numerados.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto, lleva el agua, caramelo colgante, saca los pasadores, une las bolas y pilas hexagonales.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto, lleva el agua, caramelo colgante, saca los pasadores, une las bolas, pilas hexagonales y cruza el río.
 
 🧠 MEMORIA Y ATENCIÓN
 Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón, cadena mental y test del chimpancé.
@@ -126,14 +126,11 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.4.0)
+## Release notes (v1.5.0)
 
 ```
 <es-419>
-14 juegos nuevos:
-• Saca los pasadores, Une las bolas y Minigolf: física para pensar.
-• Lanza cuchillos, Bloques numerados y Pilas hexagonales.
-• Lleva el agua, Caramelo colgante, Pinta el laberinto y Fusiona tropas.
-• Cuartos de gatos, Ilumina, Batalla naval y Desenreda, con pistas.
+Nuevo juego: Cruza el río 🛶
+Lleva el rebaño al otro lado sin que los lobos ataquen a las ovejas. Donde haya ovejas, los lobos nunca pueden ser más que los pastores y perros. Con barquero, carneros que ocupan dos puestos, islas habitadas y una segunda barca, cada nivel es un acertijo nuevo, con pistas y el mínimo de viajes para superarte.
 </es-419>
 ```

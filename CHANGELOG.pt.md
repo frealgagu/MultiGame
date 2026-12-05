@@ -1,5 +1,8 @@
 # Novidades
 
+## v1.5.0 — Atravesse o rio
+- Atravesse o rio: leve o rebanho para o outro lado sem os lobos atacarem as ovelhas. Pastores, cães, um barqueiro, carneiros que ocupam dois lugares, ilhas e um segundo barco fazem de cada nível um novo desafio.
+
 ## v1.4.0 — Catorze jogos novos
 - Leve a água: cave a terra para a água chegar ao cano.
 - Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.

@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-94 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
+95 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
-**Full description** (max 4000 characters, this one has 2291):
+**Full description** (max 4000 characters, this one has 2308):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -31,7 +31,7 @@ Ligue os pontos, um só traço, canos, pontes, labirintos, circuitos e desembara
 Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas, laço, quartos de gatos, ilumine, batalha naval e blocos numerados.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto, leve a água, doce pendurado, puxe os pinos, desenhe a linha e pilhas hexagonais.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto, leve a água, doce pendurado, puxe os pinos, desenhe a linha, pilhas hexagonais e atravesse o rio.
 
 🧠 MEMÓRIA E ATENÇÃO
 Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão, corrente mental e teste do chimpanzé.
@@ -76,14 +76,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.4.0)
+## Release notes (v1.5.0)
 
 ```
 <pt-BR>
-14 jogos novos:
-• Puxe os pinos, Desenhe a linha e Minigolfe: física para pensar.
-• Lance facas, Blocos numerados e Pilhas hexagonais.
-• Leve a água, Doce pendurado, Pinte o labirinto e Funda as tropas.
-• Quartos de gatos, Ilumine, Batalha naval e Desembarace, com dicas.
+Novo jogo: Atravesse o rio 🛶
+Leve o rebanho para o outro lado sem os lobos atacarem as ovelhas. Onde houver ovelhas, os lobos nunca podem ser mais que os pastores e cães. Com barqueiro, carneiros que ocupam dois lugares, ilhas habitadas e um segundo barco, cada nível é um novo desafio, com dicas e o mínimo de viagens para superar.
 </pt-BR>
 ```

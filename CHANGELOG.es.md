@@ -1,5 +1,8 @@
 # Novedades
 
+## v1.5.0 — Cruza el río
+- Cruza el río: lleva el rebaño al otro lado sin que los lobos ataquen a las ovejas. Pastores, perros, un barquero, carneros que ocupan dos puestos, islas y una segunda barca hacen de cada nivel un acertijo nuevo.
+
 ## v1.4.0 — Catorce juegos nuevos
 - Lleva el agua: excava la tierra para que el agua llegue al tubo.
 - Cuartos de gatos: un gato por fila, columna y cuarto, con tres vidas.

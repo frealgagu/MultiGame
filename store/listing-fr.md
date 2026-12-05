@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 72):
 
 ```
-94 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
+95 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 2419):
+**Full description** (max 4000 characters, this one has 2440):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -31,7 +31,7 @@ Reliez les points, trait unique, tuyaux, ponts, labyrinthes, circuits et démêl
 Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles, boucle, chambres à chats, lumière, bataille navale et blocs numérotés.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau, bonbon suspendu, tire les goupilles, trace la ligne et piles hexagonales.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau, bonbon suspendu, tire les goupilles, trace la ligne, piles hexagonales et traverse la rivière.
 
 🧠 MÉMOIRE ET ATTENTION
 Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon, chaîne mentale et test du chimpanzé.
@@ -76,14 +76,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.4.0)
+## Release notes (v1.5.0)
 
 ```
 <fr-FR>
-14 nouveaux jeux :
-• Tire les goupilles, Trace la ligne et Mini-golf : de la physique à réfléchir.
-• Lancer de couteaux, Blocs numérotés et Piles hexagonales.
-• Guide l’eau, Bonbon suspendu, Labyrinthe à peindre et Fusion de troupes.
-• Chambres à chats, Lumière, Bataille navale et Démêle, avec indices.
+Nouveau jeu : Traverse la rivière 🛶
+Faites traverser le troupeau sans que les loups attrapent les moutons. Là où il y a des moutons, les loups ne peuvent jamais être plus nombreux que les bergers et les chiens. Avec un passeur, des béliers qui prennent deux places, des îles habitées et une seconde barque, chaque niveau est une nouvelle énigme, avec indices et un minimum de trajets à battre.
 </fr-FR>
 ```

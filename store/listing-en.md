@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 64):
 
 ```
-94 logic, word, memory, arcade, card and board games in one app.
+95 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 2124):
+**Full description** (max 4000 characters, this one has 2140):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -31,7 +31,7 @@ Connect the dots, one stroke, pipes, bridges, mazes, circuits and untangle.
 Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop, cat rooms, light up, battleships and number drop.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water, candy drop, pull the pins, draw the line and hexa stacks.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water, candy drop, pull the pins, draw the line, hexa stacks and river crossing.
 
 🧠 MEMORY AND FOCUS
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
@@ -76,14 +76,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.4.0)
+## Release notes (v1.5.0)
 
 ```
 <en-US>
-14 new games:
-• Pull the Pins, Draw the Line and Mini Golf: physics puzzles.
-• Knife Throw, Number Drop and Hexa Stacks.
-• Dig the Water, Candy Drop, Paint Maze and Merge Army.
-• Cat Rooms, Light Up, Battleships and Untangle, with hints.
+New game: River Crossing 🛶
+Take the flock across the river without the wolves getting the sheep. Wherever there are sheep, wolves can never outnumber the shepherds and dogs. With a boatman, rams that take two seats, islands with animals on them and a second boat, every level is a new puzzle, with hints and the fewest trips to aim for.
 </en-US>
 ```

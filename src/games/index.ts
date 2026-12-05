@@ -92,6 +92,7 @@ import hexaStacks from './hexa-stacks';
 import pullPins from './pull-pins';
 import drawLine from './draw-line';
 import miniGolf from './mini-golf';
+import riverCrossing from './river-crossing';
 import dominoes from './dominoes';
 
 /**
@@ -150,6 +151,7 @@ export const GAMES: GameDef[] = [
   waterDig,
   candyRope,
   pullPins,
+  riverCrossing,
   drawLine,
   jigsaw,
   hanoi,

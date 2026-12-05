@@ -2,7 +2,7 @@
 
 A collection of casual games (puzzles, logic, words, memory, arcade, cards and board games) in a single app for the **web** and **Android**.
 
-- 94 games in 8 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
+- 95 games in 8 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
 - Available in **English, Spanish, French and Portuguese**. The language is taken from the browser or phone settings and can be changed in *Settings*.
 - Works offline. Progress, records and settings are stored locally on the device.
 - Dark and light themes, sound effects and vibration (both can be turned off).
@@ -20,7 +20,7 @@ A collection of casual games (puzzles, logic, words, memory, arcade, cards and b
 | Words | Hangman, Mini Crossword, Word Search, Guess the Word, Scrambled Words, Word Wheel, Letter Bee, Word Ladder, Letter Grid |
 | Connect & paths | Dot Connect, One Stroke, Pipes, Bridges, Maze, Circuit, Untangle |
 | Numbers & logic | Sudoku, 2048, Target Sum, Nonogram, Minesweeper, Make 24, Quick Math, Lights Out, Queens, Binary, Kakuro, Calcudoku, Skyscrapers, Hitori, Futoshiki, Killer Sudoku, Star Battle, Loop, Cat Rooms, Light Up, Battleships, Number Drop |
-| Puzzles | Block Fit, Unblock, Sliding Puzzle, Color Sort, Tangram, Box Pusher, Tents & Trees, Ice Slide, Jigsaw, Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort, Color Gates, Triple Tiles, Mahjong Solitaire, Nuts and Bolts, Match 3, Paint Maze, Dig the Water, Candy Drop, Pull the Pins, Draw the Line, Hexa Stacks |
+| Puzzles | Block Fit, Unblock, Sliding Puzzle, Color Sort, Tangram, Box Pusher, Tents & Trees, Ice Slide, Jigsaw, Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort, Color Gates, Triple Tiles, Mahjong Solitaire, Nuts and Bolts, Match 3, Paint Maze, Dig the Water, Candy Drop, Pull the Pins, Draw the Line, Hexa Stacks, River Crossing |
 | Memory & focus | Pairs, Spot the Difference, Color Clash, Grid Memory, Odd One Out, Simon, Mental Chain, Chimp Test |
 | Arcade | Snake, Brick Breaker, Tap Rush, Stack, Sky Jump, Meteor Dodge, Balloon Flight, Falling Blocks, Pinball, Bubble Shooter, Fruit Merge, Fruit Slice, Asteroids, Merge Army, Knife Throw, Mini Golf |
 | Cards | Solitaire (Klondike), FreeCell, Pyramid, Spider |

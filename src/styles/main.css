@@ -905,3 +905,34 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 
 /* Hexa Stacks */
 .hx-cell, .hx-tray { cursor: pointer; }
+
+/* River Crossing */
+.rc-wrap { display: flex; flex-direction: column; gap: 8px; width: min(100%, 520px); height: 100%; margin: 0 auto; }
+.rc-rules { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.rc-rule { background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 15px; white-space: nowrap; }
+.rc-river { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 12px 10px; border-radius: 18px;
+  background: repeating-linear-gradient(170deg, rgba(255,255,255,.07) 0 6px, transparent 6px 26px), #2f7fc1; overflow: hidden; }
+.rc-place { position: relative; display: flex; align-items: center; gap: 6px; min-height: 64px; padding: 8px; border-radius: 14px; background: #5fae4f; box-shadow: 0 4px 0 #3e7f33; }
+.rc-place.isle { background: #d9c27a; box-shadow: 0 4px 0 #a88f4c; margin: 0 10%; }
+.rc-place.goal::after { content: '🏁'; position: absolute; top: -12px; left: -4px; font-size: 22px; }
+.rc-land { flex: 1; display: flex; flex-wrap: wrap; align-content: center; gap: 2px; min-height: 44px; }
+.rc-dock { display: flex; flex-direction: column; gap: 6px; }
+.rc-boat { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 6px 6px 20px 20px; background: #8a5a2e; box-shadow: 0 3px 0 #5e3c1d; }
+.rc-seats { display: flex; gap: 2px; }
+.rc-seat { width: 38px; height: 38px; border-radius: 8px; background: rgba(0,0,0,.2); }
+.rc-char { width: 38px; height: 38px; padding: 0; border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; }
+.rc-river.small .rc-char, .rc-river.small .rc-seat { width: 32px; height: 32px; font-size: 23px; }
+.rc-arrows { display: flex; flex-direction: column; gap: 4px; }
+.rc-go { width: 32px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: #ffe27a; color: #3a2a10; font-weight: 800; cursor: pointer; }
+.rc-go:disabled { opacity: .35; cursor: default; }
+.rc-go.hint { animation: rc-pulse .45s infinite alternate; }
+@keyframes rc-pulse { to { background: #3ddc84; transform: scale(1.15); } }
+.rc-danger { animation: rc-flash .3s 4 alternate; }
+@keyframes rc-flash { to { background: #ff5c6c; } }
+.rc-attack { animation: rc-bite .18s infinite alternate; }
+@keyframes rc-bite { from { transform: scale(1.2) rotate(-12deg); } to { transform: scale(1.45) rotate(10deg); } }
+.rc-scared { animation: rc-flee 1.2s forwards; }
+@keyframes rc-flee { 30% { transform: translateY(-14px) rotate(-20deg); } to { transform: translate(18px, -40px) rotate(40deg); opacity: .15; } }
+.rc-x { opacity: .6; }
+.rc-boom { position: absolute; right: 30%; top: -18px; font-size: 40px; pointer-events: none; animation: rc-boom .5s ease-out; }
+@keyframes rc-boom { from { transform: scale(.2); opacity: 0; } }

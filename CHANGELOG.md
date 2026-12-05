@@ -2,6 +2,9 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
+## v1.5.0 — River Crossing
+- River Crossing: take the flock across the river without the wolves getting the sheep. Shepherds, sheepdogs, a boatman, rams that take two seats, islands and a second boat make every level a new puzzle.
+
 ## v1.4.0 — Fourteen new games
 - Dig the Water: dig through the dirt so the water reaches the pipe.
 - Cat Rooms: one cat per row, column and room, with three lives.

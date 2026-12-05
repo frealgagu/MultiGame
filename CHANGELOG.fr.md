@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.5.0 — Traverse la rivière
+- Traverse la rivière : faites traverser le troupeau sans que les loups attrapent les moutons. Bergers, chiens, un passeur, des béliers qui prennent deux places, des îles et une seconde barque font de chaque niveau une nouvelle énigme.
+
 ## v1.4.0 — Quatorze nouveaux jeux
 - Guide l’eau : creusez la terre pour que l’eau arrive au tuyau.
 - Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
