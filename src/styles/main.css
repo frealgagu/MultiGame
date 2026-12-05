@@ -876,3 +876,18 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 .cr-board { border-radius: 8px; overflow: hidden; }
 .cr-cell { border-radius: 0; color: #444; font-weight: 400; }
 .cr-cell.wrong { animation: flashBad 0.3s 2; box-shadow: inset 0 0 0 3px var(--bad); }
+/* light up */
+.lu-cell { background: #d9d4c7; color: #333; }
+.lu-cell.lit { background: #ffe27a; }
+.lu-cell.black { background: #1a1d29; color: #fff; font-weight: 700; }
+.lu-cell.bad { box-shadow: inset 0 0 0 3px var(--bad); }
+/* battleships */
+.bs-cell { background: var(--panel); position: relative; }
+.bs-cell.water { background: color-mix(in srgb, #48b5ff 35%, var(--panel)); }
+.bs-cell.water::after { content: '〰'; color: #48b5ff; font-size: 0.8em; }
+.bs-cell.ship::after { content: ''; position: absolute; inset: 12%; background: #4a5568; border-radius: var(--r, 3px); }
+.bs-cell.given { outline: 2px solid color-mix(in srgb, var(--text) 25%, transparent); outline-offset: -2px; }
+.bs-fleet { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; color: var(--muted); font-size: 14px; letter-spacing: -1px; max-width: 360px; }
+/* untangle */
+.ut-dot { fill: var(--accent, #7c5cff); stroke: #fff; stroke-width: 0.6; cursor: grab; }
+.ut-dot.on { fill: #ffc857; }

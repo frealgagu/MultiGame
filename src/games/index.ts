@@ -83,6 +83,9 @@ import catRooms from './cat-rooms';
 import waterDig from './water-dig';
 import mergeArmy from './merge-army';
 import candyRope from './candy-rope';
+import lightUp from './light-up';
+import battleships from './battleships';
+import untangle from './untangle';
 import dominoes from './dominoes';
 
 /**
@@ -105,6 +108,7 @@ export const GAMES: GameDef[] = [
   bridges,
   maze,
   circuit,
+  untangle,
   sudoku,
   g2048,
   targetSum,
@@ -115,6 +119,8 @@ export const GAMES: GameDef[] = [
   lightsOut,
   queens,
   catRooms,
+  lightUp,
+  battleships,
   binary,
   kakuro,
   calcudoku,
