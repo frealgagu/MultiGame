@@ -1,4 +1,5 @@
 import { h, toast } from './dom';
+import { ACHIEVEMENTS, isDone, measure, newlyDone, type Achievement, type Progress } from './achievements';
 import { backupName, exportBackup, importBackup, pickBackupFile, saveBackupFile } from './backup';
 import { closeModal, isModalOpen, showModal } from './modal';
 import { isNative, isPlayStore } from './native';
@@ -32,7 +33,17 @@ function toggleFavorite(id: string): boolean {
   const on = !list.includes(id);
   writeJSON('favorites', on ? [...list, id] : list.filter((x) => x !== id));
   playSfx(on ? 'good' : 'tap');
+  announceAchievements();
   return on;
+}
+
+const achievementText = (a: Achievement, p: Progress) => t(a.text, { n: a.goal(p) });
+/** Shows a toast for every achievement reached since the last check. */
+function announceAchievements(): void {
+  const p = measure(games, CATEGORIES);
+  newlyDone(p).forEach((a, k) => {
+    setTimeout(() => toast(`${a.icon} ${t('achUnlocked')}: ${achievementText(a, p)}`, 2600), 900 + k * 2900);
+  });
 }
 /** Star button that adds a game to (or takes it out of) the favorites. */
 function favoriteButton(id: string, cls: string, onChange?: () => void): HTMLElement {
@@ -58,6 +69,7 @@ export function startApp(root: HTMLElement, list: GameDef[]): void {
   window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme);
   window.addEventListener('hashchange', route);
   route();
+  announceAchievements();
   announceUpdate();
 }
 
@@ -506,6 +518,7 @@ function renderStats(): void {
           tile('⏱️', fmtTime(sum((r) => r.time)), t('statTime')),
           tile('🔝', Math.max(1, ...levelGames.map((r) => r.unlocked)), t('statHighest')),
         ),
+        achievementsSection(),
         ...CATEGORIES.map((cat) => {
           const list = rows.filter((r) => r.g.category === cat);
           if (!list.length) return null;
@@ -536,6 +549,23 @@ function renderStats(): void {
         }),
       ),
     ),
+  );
+}
+
+function achievementsSection(): HTMLElement {
+  const p = measure(games, CATEGORIES);
+  const done = ACHIEVEMENTS.filter((a) => isDone(a, p)).length;
+  return h('section', { class: 'stats-section' },
+    h('h2', {}, `${t('achievements')} · ${done}/${ACHIEVEMENTS.length}`),
+    h('div', { class: 'ach-list' }, ACHIEVEMENTS.map((a) => {
+      const goal = a.goal(p), value = Math.min(goal, a.value(p));
+      return h('div', { class: 'ach' + (value >= goal ? ' done' : '') },
+        h('span', { class: 'ach-icon' }, a.icon),
+        h('span', { class: 'ach-text' }, achievementText(a, p)),
+        h('span', { class: 'ach-bar' }, h('span', { style: `width:${Math.round((value / goal) * 100)}%` })),
+        h('span', { class: 'ach-count' }, `${value}/${goal}`),
+      );
+    })),
   );
 }
 
@@ -838,6 +868,7 @@ function createSession(game: GameDef): Session {
         }
         playSfx('win');
         vibrate(40);
+        announceAchievements();
         setTimeout(() => {
           if (!alive || away) return;
           let close = () => {};
@@ -875,6 +906,7 @@ function createSession(game: GameDef): Session {
         }
         playSfx(opts.won || isBest ? 'win' : 'lose');
         vibrate(opts.won ? 40 : 80);
+        announceAchievements();
         updateLevelBar();
         setTimeout(() => {
           if (!alive || away) return;

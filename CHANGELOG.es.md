@@ -1,13 +1,16 @@
 # Novedades
 
-## v1.3.0 — 25 juegos nuevos y favoritos
+## v1.3.0 — 44 juegos nuevos, favoritos, logros y pistas
 - ⭐ Favoritos: toca la estrella de un juego para tenerlo arriba en el menú, o mira solo tus favoritos.
-- Palabras: Rueda de letras, Sopa de letras, Adivina la palabra y Letras revueltas.
-- Números y lógica: Kakuro, Calcudoku, Rascacielos e Hitori.
-- Puzles: Torres de Hanói, Salida de carros, Ovillos, Parqueadero de colores, Puertas de colores, Tiendas y árboles, Hielo resbaladizo y Rompecabezas.
-- Memoria: Simón y Cadena mental.
+- 🏆 Logros: insignias por jugar, ganar, superar niveles y probar todos los juegos, en Estadísticas.
+- 💡 Pistas en Sudoku, Binario, Kakuro, Calcudoku, Rascacielos, Hitori, Reinas, Tiendas y árboles, Nonograma, Luces fuera, Buscaminas y Tuberías.
+- Nueva categoría, Juegos de mesa: Reversi, 4 en línea, Damas y Dominó, contra el teléfono.
+- Palabras: Rueda de letras, Sopa de letras, Adivina la palabra, Letras revueltas, Abeja de letras, Escalera de palabras y Sopa encadenada.
+- Números y lógica: Kakuro, Calcudoku, Rascacielos, Hitori, Futoshiki, Sudoku asesino, Estrellas y Lazo.
+- Puzles: Torres de Hanói, Salida de carros, Ovillos, Parqueadero de colores, Puertas de colores, Tiendas y árboles, Hielo resbaladizo, Rompecabezas, Triple match, Mahjong solitario, Tornillos y Combina 3.
+- Memoria: Simón, Cadena mental y Test del chimpancé.
 - Cartas: Pirámide y Spider.
-- Arcade: Pinball, Burbujas, Bloques que caen, Lluvia de meteoritos y Vuelo en globo.
+- Arcade: Pinball, Burbujas, Bloques que caen, Lluvia de meteoritos, Vuelo en globo, Unir frutas, Corta frutas y Asteroides.
 
 ## v1.2.0 — Dificultad, medallas y estadísticas
 - Los niveles ahora van en ciclos de diez: fácil, medio, difícil y extremo (los niveles 1–10 son una introducción). Cada ciclo es un poco más difícil que el anterior.

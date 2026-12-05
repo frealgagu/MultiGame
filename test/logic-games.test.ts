@@ -56,3 +56,25 @@ describe('loop', () => {
     }
   });
 });
+
+describe('lights out hint', () => {
+  it('finds presses that turn every light off', async () => {
+    const { solvePresses } = await import('../src/games/lights-out');
+    for (const n of [3, 4, 5, 6]) {
+      const on = Array.from({ length: n * n }, () => false);
+      // Scramble from solved so it is always solvable.
+      const press = (i: number) => {
+        const x = i % n, y = Math.floor(i / n);
+        for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy;
+          if (nx >= 0 && ny >= 0 && nx < n && ny < n) on[ny * n + nx] = !on[ny * n + nx];
+        }
+      };
+      [1, n + 2, n * n - 1].forEach(press);
+      const plan = solvePresses(on, n)!;
+      expect(plan).not.toBeNull();
+      plan.forEach((p, i) => p && press(i));
+      expect(on.some(Boolean)).toBe(false);
+    }
+  });
+});

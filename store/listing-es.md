@@ -10,40 +10,43 @@ Texts and images for Play Console (*Grow users → Store presence → Main store
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 76):
+**Short description** (max 80 characters, this one has 73):
 
 ```
-61 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
+80 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 1700):
+**Full description** (max 4000 characters, this one has 2085):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
 
 🔤 PALABRAS
-Ahorcado, minicrucigramas, sopa de letras, adivina la palabra, letras revueltas y rueda de letras.
+Ahorcado, minicrucigramas, sopa de letras, adivina la palabra, letras revueltas, rueda de letras, abeja de letras, escalera de palabras y sopa encadenada.
 
 🔗 CONEXIÓN Y CAMINOS
 Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
 
 🔢 NÚMEROS Y LÓGICA
-Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos e hitori.
+Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas y lazo.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores y puertas de colores.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos y combina 3.
 
 🧠 MEMORIA Y ATENCIÓN
-Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón y cadena mental.
+Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón, cadena mental y test del chimpancé.
 
 🕹️ ARCADE
-Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo, bloques que caen, pinball y burbujas.
+Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo, bloques que caen, pinball, burbujas, unir frutas, corta frutas y asteroides.
 
 🃏 CARTAS
 Solitario clásico, FreeCell, pirámide y Spider.
 
+♟️ JUEGOS DE MESA
+Reversi, 4 en línea, damas y dominó contra el teléfono, con niveles de dificultad.
+
 ⭐ NIVELES SIN FIN
-Los juegos de lógica tienen niveles que se generan solos, en ciclos de fácil, medio, difícil y extremo que se van poniendo más difíciles. Supera los extremos para ganar medallas 🏅. Los de arcade guardan tu mejor marca, y tus estadísticas muestran cómo vas.
+Los juegos de lógica tienen niveles que se generan solos, en ciclos de fácil, medio, difícil y extremo que se van poniendo más difíciles. Supera los extremos para ganar medallas 🏅. Los de arcade guardan tu mejor marca. Tus estadísticas muestran cómo vas y desbloqueas logros 🏆, y los juegos de lógica tienen pistas 💡 por si te atascas.
 
 ✨ HECHO CON CARIÑO
 • Funciona sin internet.
@@ -127,8 +130,9 @@ The translations of the names and descriptions are in the other listings.
 
 ```
 <es-419>
-• 25 juegos nuevos: pinball, burbujas, bloques que caen, rueda de letras, puertas de colores, parqueadero de colores, ovillos, salida de carros, torres de Hanói, sopa de letras, kakuro, Spider y muchos más.
+• 44 juegos nuevos, entre ellos reversi, 4 en línea, damas y dominó en la nueva categoría de juegos de mesa, mahjong, triple match, tornillos, sudoku asesino, pinball, burbujas y unir frutas.
+• 🏆 Logros: desbloquéalos jugando y míralos en Estadísticas.
+• 💡 Pistas en sudoku, kakuro, reinas, nonogramas, buscaminas y otros juegos de lógica.
 • ⭐ Favoritos: marca tus juegos con la estrella para tenerlos siempre arriba.
-• Todos con niveles por dificultad, medallas y guardado automático.
 </es-419>
 ```

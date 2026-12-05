@@ -162,6 +162,18 @@ const game: GameDef = {
       ctx.setInfo(ctx.t('left', { n: values.filter((v) => !v).length }));
     }
 
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      // Fix a wrong square if there is one, otherwise fill the selected (or first empty) one.
+      const wrong = values.findIndex((v, i) => v && v !== solution[i]);
+      const i = wrong >= 0 ? wrong : sel >= 0 && !values[sel] ? sel : values.findIndex((v) => !v);
+      if (i < 0) return;
+      values[i] = solution[i];
+      notes[i].clear();
+      sel = i;
+      ctx.sfx('pop');
+      render();
+      if (values.every((x, k) => x === solution[k])) ctx.win();
+    });
     ctx.listen(window, 'keydown', (e: KeyboardEvent) => {
       const v = Number(e.key);
       if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') input(0);

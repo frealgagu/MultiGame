@@ -1,13 +1,16 @@
 # Nouveautés
 
-## v1.3.0 — 25 nouveaux jeux et favoris
+## v1.3.0 — 44 nouveaux jeux, favoris, succès et indices
 - ⭐ Favoris : touchez l’étoile d’un jeu pour le garder en haut du menu, ou ne voyez que vos favoris.
-- Mots : Roue de lettres, Mots mêlés, Devine le mot et Lettres mélangées.
-- Chiffres et logique : Kakuro, Calcudoku, Gratte-ciel et Hitori.
-- Casse-têtes : Tours de Hanoï, Sortie de voitures, Pelotes, Parking des couleurs, Portes de couleurs, Tentes et arbres, Glissade et Puzzle.
-- Mémoire : Simon et Chaîne mentale.
+- 🏆 Succès : des badges pour jouer, gagner, réussir des niveaux et essayer tous les jeux, dans Statistiques.
+- 💡 Indices dans Sudoku, Binaire, Kakuro, Calcudoku, Gratte-ciel, Hitori, Reines, Tentes et arbres, Nonogramme, Lumières éteintes, Démineur et Tuyaux.
+- Nouvelle catégorie, Jeux de société : Reversi, Puissance 4, Dames et Dominos, contre le téléphone.
+- Mots : Roue de lettres, Mots mêlés, Devine le mot, Lettres mélangées, Abeille de lettres, Échelle de mots et Grille de lettres.
+- Chiffres et logique : Kakuro, Calcudoku, Gratte-ciel, Hitori, Futoshiki, Killer sudoku, Étoiles et Boucle.
+- Casse-têtes : Tours de Hanoï, Sortie de voitures, Pelotes, Parking des couleurs, Portes de couleurs, Tentes et arbres, Glissade, Puzzle, Triple tuiles, Mahjong solitaire, Écrous et boulons et Aligne 3.
+- Mémoire : Simon, Chaîne mentale et Test du chimpanzé.
 - Cartes : Pyramide et Spider.
-- Arcade : Flipper, Bulles, Blocs qui tombent, Pluie de météores et Vol en ballon.
+- Arcade : Flipper, Bulles, Blocs qui tombent, Pluie de météores, Vol en ballon, Fusion de fruits, Coupe-fruits et Astéroïdes.
 
 ## v1.2.0 — Difficulté, médailles et statistiques
 - Les niveaux vont désormais par cycles de dix : facile, moyen, difficile et extrême (les niveaux 1 à 10 sont une introduction). Chaque cycle est un peu plus difficile que le précédent.

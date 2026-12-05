@@ -69,6 +69,18 @@ const game: GameDef = {
       board.append(cell);
     }
     ctx.root.append(board);
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      // Turn one wrong tile into place, preferring one touching the water.
+      const wet = connected(topo, masks, root);
+      const wrong = masks.map((m, c) => (m !== solved[c] ? c : -1)).filter((c) => c >= 0);
+      const c = wrong.find((k) => [0, 1, 2, 3].some((d) => wet.has(topo.neighbor(k, d)))) ?? wrong[0];
+      if (c === undefined) return;
+      while (masks[c] !== solved[c]) { masks[c] = rotate(masks[c], 4, 1); angle[c] += 90; }
+      tiles[c].style.transform = `rotate(${angle[c]}deg)`;
+      moves++;
+      ctx.sfx('pop');
+      render();
+    });
 
     function render() {
       const wet = connected(topo, masks, root);

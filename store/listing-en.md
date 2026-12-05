@@ -10,40 +10,43 @@ Translation for Play Console (*Main store listing → Manage translations → En
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 65):
+**Short description** (max 80 characters, this one has 64):
 
 ```
-61 logic, word, number, memory, arcade and card games in one app.
+80 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1582):
+**Full description** (max 4000 characters, this one has 1949):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
 
 🔤 WORDS
-Hangman, mini crosswords, word search, guess the word, scrambled words and word wheel.
+Hangman, mini crosswords, word search, guess the word, scrambled words, word wheel, letter bee, word ladder and letter grid.
 
 🔗 CONNECT AND PATHS
 Connect the dots, one stroke, pipes, bridges, mazes and circuits.
 
 🔢 NUMBERS AND LOGIC
-Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers and hitori.
+Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle and loop.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort and color gates.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts and match 3.
 
 🧠 MEMORY AND FOCUS
-Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon and mental chain.
+Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
 
 🕹️ ARCADE
-Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball and bubble shooter.
+Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice and asteroids.
 
 🃏 CARDS
 Classic solitaire, FreeCell, pyramid and Spider.
 
+♟️ BOARD GAMES
+Reversi, four in a row, checkers and dominoes against the phone, with difficulty levels.
+
 ⭐ ENDLESS LEVELS
-The logic games have levels that are generated on their own, in cycles of easy, medium, hard and extreme that get harder as you go. Beat the extreme ones to win 🏅 medals. The arcade games keep your best score, and your statistics show how you are doing.
+The logic games have levels that are generated on their own, in cycles of easy, medium, hard and extreme that get harder as you go. Beat the extreme ones to win 🏅 medals. The arcade games keep your best score. Your statistics show how you are doing and unlock 🏆 achievements, and the logic games have 💡 hints in case you get stuck.
 
 ✨ MADE WITH CARE
 • Works offline.
@@ -77,8 +80,9 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <en-US>
-• 25 new games: pinball, bubble shooter, falling blocks, word wheel, color gates, parking sort, yarn sort, car escape, Tower of Hanoi, word search, kakuro, Spider and many more.
+• 44 new games, including reversi, four in a row, checkers and dominoes in the new board games category, mahjong, triple tiles, nuts and bolts, killer sudoku, pinball, bubble shooter and fruit merge.
+• 🏆 Achievements: unlock them as you play and see them in Statistics.
+• 💡 Hints in sudoku, kakuro, queens, nonograms, minesweeper and other logic games.
 • ⭐ Favorites: star your games to keep them always at the top.
-• All with difficulty levels, medals and autosave.
 </en-US>
 ```

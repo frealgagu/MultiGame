@@ -108,6 +108,14 @@ const game: GameDef = {
       if (ok) ctx.win();
       else { ctx.setInfo(ctx.t('wrong')); ctx.sfx('bad'); }
     }
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      const wrong = state.findIndex((v, i) => v >= 0 && v !== solution[i]);
+      const i = wrong >= 0 ? wrong : state.findIndex((v) => v < 0);
+      if (i < 0) return;
+      state[i] = solution[i];
+      ctx.sfx('pop');
+      render();
+    });
     render();
   },
 };

@@ -10,40 +10,43 @@ Translation for Play Console (*Main store listing → Manage translations → Fr
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 73):
+**Short description** (max 80 characters, this one has 72):
 
 ```
-61 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
+80 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 1777):
+**Full description** (max 4000 characters, this one has 2193):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
 
 🔤 MOTS
-Le pendu, des mini mots croisés, des mots mêlés, devine le mot, des lettres mélangées et la roue de lettres.
+Le pendu, des mini mots croisés, des mots mêlés, devine le mot, des lettres mélangées, la roue de lettres, l’abeille de lettres, l’échelle de mots et la grille de lettres.
 
 🔗 CONNEXIONS ET CHEMINS
 Reliez les points, trait unique, tuyaux, ponts, labyrinthes et circuits.
 
 🔢 CHIFFRES ET LOGIQUE
-Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel et hitori.
+Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles et boucle.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs et portes de couleurs.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons et aligne 3.
 
 🧠 MÉMOIRE ET ATTENTION
-Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon et chaîne mentale.
+Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon, chaîne mentale et test du chimpanzé.
 
 🕹️ ARCADE
-Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper et bulles.
+Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits et astéroïdes.
 
 🃏 CARTES
 Solitaire classique, FreeCell, pyramide et Spider.
 
+♟️ JEUX DE SOCIÉTÉ
+Reversi, puissance 4, dames et dominos contre le téléphone, avec des niveaux de difficulté.
+
 ⭐ DES NIVEAUX SANS FIN
-Les jeux de logique ont des niveaux qui se créent tout seuls, par cycles facile, moyen, difficile et extrême, de plus en plus difficiles. Réussissez les extrêmes pour gagner des médailles 🏅. Les jeux d’arcade gardent votre meilleur score, et vos statistiques montrent où vous en êtes.
+Les jeux de logique ont des niveaux qui se créent tout seuls, par cycles facile, moyen, difficile et extrême, de plus en plus difficiles. Réussissez les extrêmes pour gagner des médailles 🏅. Les jeux d’arcade gardent votre meilleur score. Vos statistiques montrent où vous en êtes et débloquent des succès 🏆, et les jeux de logique ont des indices 💡 si vous bloquez.
 
 ✨ FAIT AVEC SOIN
 • Fonctionne hors ligne.
@@ -77,8 +80,9 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <fr-FR>
-• 25 nouveaux jeux : flipper, bulles, blocs qui tombent, roue de lettres, portes de couleurs, parking des couleurs, pelotes, sortie de voitures, tours de Hanoï, mots mêlés, kakuro, Spider et bien d’autres.
+• 44 nouveaux jeux, dont reversi, puissance 4, dames et dominos dans la nouvelle catégorie jeux de société, mahjong, triple tuiles, écrous et boulons, killer sudoku, flipper, bulles et fusion de fruits.
+• 🏆 Succès : débloquez-les en jouant et retrouvez-les dans Statistiques.
+• 💡 Indices dans le sudoku, le kakuro, les reines, les nonogrammes, le démineur et d’autres jeux de logique.
 • ⭐ Favoris : marquez vos jeux d’une étoile pour les garder toujours en haut.
-• Tous avec des niveaux de difficulté, des médailles et la sauvegarde automatique.
 </fr-FR>
 ```

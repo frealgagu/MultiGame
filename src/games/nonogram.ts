@@ -126,6 +126,16 @@ const game: GameDef = {
         ctx.win();
       }
     }
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      // Clear a wrongly filled square, otherwise fill one from the picture.
+      const wrong = state.findIndex((v, i) => v === 1 && !pic[i]);
+      const i = wrong >= 0 ? wrong : state.findIndex((v, k) => v !== 1 && pic[k]);
+      if (i < 0) return;
+      state[i] = wrong >= 0 ? 2 : 1;
+      ctx.sfx('pop');
+      render();
+      check();
+    });
     render();
   },
 };

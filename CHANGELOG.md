@@ -2,14 +2,17 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
-## v1.3.0 — 25 new games and favorites
+## v1.3.0 — 44 new games, favorites, achievements and hints
 - ⭐ Favorites: tap the star of a game to keep it at the top of the menu, or see only your favorites.
-- Words: Word Wheel, Word Search, Guess the Word and Scrambled Words.
-- Numbers and logic: Kakuro, Calcudoku, Skyscrapers and Hitori.
-- Puzzles: Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort, Color Gates, Tents & Trees, Ice Slide and Jigsaw.
-- Memory: Simon and Mental Chain.
+- 🏆 Achievements: badges for playing, winning, beating levels and trying every game, in Statistics.
+- 💡 Hints in Sudoku, Binary, Kakuro, Calcudoku, Skyscrapers, Hitori, Queens, Tents, Nonogram, Lights Out, Minesweeper and Pipes.
+- New category, Board games: Reversi, Four in a Row, Checkers and Dominoes, against the phone.
+- Words: Word Wheel, Word Search, Guess the Word, Scrambled Words, Letter Bee, Word Ladder and Letter Grid.
+- Numbers and logic: Kakuro, Calcudoku, Skyscrapers, Hitori, Futoshiki, Killer Sudoku, Star Battle and Loop.
+- Puzzles: Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort, Color Gates, Tents & Trees, Ice Slide, Jigsaw, Triple Tiles, Mahjong Solitaire, Nuts and Bolts and Match 3.
+- Memory: Simon, Mental Chain and Chimp Test.
 - Cards: Pyramid and Spider.
-- Arcade: Pinball, Bubble Shooter, Falling Blocks, Meteor Dodge and Balloon Flight.
+- Arcade: Pinball, Bubble Shooter, Falling Blocks, Meteor Dodge, Balloon Flight, Fruit Merge, Fruit Slice and Asteroids.
 
 ## v1.2.0 — Difficulty, medals and statistics
 - Levels now come in cycles of ten: easy, medium, hard and extreme (levels 1–10 are an introduction). Each cycle is a little harder than the last.

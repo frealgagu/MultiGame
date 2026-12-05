@@ -1,13 +1,16 @@
 # Novidades
 
-## v1.3.0 — 25 jogos novos e favoritos
+## v1.3.0 — 44 jogos novos, favoritos, conquistas e dicas
 - ⭐ Favoritos: toque na estrela de um jogo para deixá-lo no topo do menu, ou veja só os seus favoritos.
-- Palavras: Roda de letras, Caça-palavras, Adivinhe a palavra e Letras embaralhadas.
-- Números e lógica: Kakuro, Calcudoku, Arranha-céus e Hitori.
-- Quebra-cabeças: Torre de Hanói, Saída de carros, Novelos, Estacionamento de cores, Portas de cores, Barracas e árvores, Deslize no gelo e Quebra-cabeça.
-- Memória: Simão e Corrente mental.
+- 🏆 Conquistas: insígnias por jogar, vencer, superar níveis e experimentar todos os jogos, em Estatísticas.
+- 💡 Dicas em Sudoku, Binário, Kakuro, Calcudoku, Arranha-céus, Hitori, Rainhas, Barracas e árvores, Nonograma, Apague as luzes, Campo minado e Canos.
+- Nova categoria, Jogos de tabuleiro: Reversi, Quatro em linha, Damas e Dominó, contra o celular.
+- Palavras: Roda de letras, Caça-palavras, Adivinhe a palavra, Letras embaralhadas, Abelha de letras, Escada de palavras e Grade de letras.
+- Números e lógica: Kakuro, Calcudoku, Arranha-céus, Hitori, Futoshiki, Sudoku assassino, Estrelas e Laço.
+- Quebra-cabeças: Torre de Hanói, Saída de carros, Novelos, Estacionamento de cores, Portas de cores, Barracas e árvores, Deslize no gelo, Quebra-cabeça, Trio de peças, Mahjong paciência, Porcas e parafusos e Combine 3.
+- Memória: Simão, Corrente mental e Teste do chimpanzé.
 - Cartas: Pirâmide e Spider.
-- Arcade: Pinball, Bolhas, Blocos que caem, Chuva de meteoros e Voo de balão.
+- Arcade: Pinball, Bolhas, Blocos que caem, Chuva de meteoros, Voo de balão, Junte as frutas, Corta frutas e Asteroides.
 
 ## v1.2.0 — Dificuldade, medalhas e estatísticas
 - Os níveis agora vêm em ciclos de dez: fácil, médio, difícil e extremo (os níveis 1–10 são uma introdução). Cada ciclo é um pouco mais difícil que o anterior.

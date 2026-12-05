@@ -79,6 +79,9 @@ const game: GameDef = {
       state[i] = (state[i] + 1) % 3;
       ctx.sfx('tap');
       render();
+      check();
+    }
+    function check() {
       const b = shaded();
       const touching = b.some((v, c) => v && ((c % n < n - 1 && b[c + 1]) || b[c + n]));
       if (!touching && whiteConnected(b, n) && !latinConflicts(values, n, (k) => b[k]).size) ctx.win();
@@ -96,6 +99,16 @@ const game: GameDef = {
       });
       ctx.setInfo(ctx.t('status', { n: b.filter(Boolean).length }));
     }
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      // Clear a wrongly shaded square, otherwise shade one that should be.
+      const wrong = state.findIndex((s, i) => s === BLACK && !black[i]);
+      const i = wrong >= 0 ? wrong : black.findIndex((b, k) => b && state[k] !== BLACK);
+      if (i < 0) return;
+      state[i] = wrong >= 0 ? CIRCLE : BLACK;
+      ctx.sfx('pop');
+      render();
+      check();
+    });
     render();
   },
 };

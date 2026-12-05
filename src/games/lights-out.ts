@@ -2,6 +2,36 @@ import { h } from '../core/dom';
 import type { GameDef } from '../core/types';
 import { makeBoard } from './shared';
 
+/** Squares to press (each once) to turn every light off, by elimination over GF(2); null if impossible. */
+export function solvePresses(on: boolean[], n: number): boolean[] | null {
+  const N = n * n;
+  // Row k: which presses toggle light k, plus the light's state.
+  const rows = Array.from({ length: N }, (_, k) => {
+    const row = new Array(N + 1).fill(0);
+    const x = k % n, y = Math.floor(k / n);
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < n && ny < n) row[ny * n + nx] = 1;
+    }
+    row[N] = on[k] ? 1 : 0;
+    return row;
+  });
+  const pivots: number[] = [];
+  let r = 0;
+  for (let c = 0; c < N && r < N; c++) {
+    const p = rows.findIndex((row, k) => k >= r && row[c]);
+    if (p < 0) continue;
+    [rows[r], rows[p]] = [rows[p], rows[r]];
+    for (let k = 0; k < N; k++) if (k !== r && rows[k][c]) for (let j = c; j <= N; j++) rows[k][j] ^= rows[r][j];
+    pivots.push(c);
+    r++;
+  }
+  if (rows.slice(r).some((row) => row[N])) return null;
+  const out = new Array(N).fill(false);
+  pivots.forEach((c, k) => (out[c] = !!rows[k][N]));
+  return out;
+}
+
 const game: GameDef = {
   id: 'lights-out',
   icon: '🔆',
@@ -30,6 +60,7 @@ const game: GameDef = {
       ctx.rng.shuffle([...on.keys()]).slice(0, presses).forEach(press);
     }
     let moves = 0;
+    let hintCell = -1;
     const saved = ctx.saved<{ on: boolean[]; moves: number }>();
     if (saved && saved.on.length === on.length) { saved.on.forEach((v, i) => (on[i] = v)); moves = saved.moves; }
     ctx.autosave(() => ({ on, moves }));
@@ -37,6 +68,7 @@ const game: GameDef = {
     const cells = on.map((_, i) => {
       const c = h('button', { class: 'cell lo-cell', onclick: () => {
         press(i);
+        hintCell = -1;
         moves++;
         ctx.sfx('tap');
         render();
@@ -48,9 +80,15 @@ const game: GameDef = {
     });
     ctx.root.append(board);
     const render = () => {
-      cells.forEach((c, i) => c.classList.toggle('on', on[i]));
+      cells.forEach((c, i) => { c.classList.toggle('on', on[i]); c.classList.toggle('hint', i === hintCell); });
       ctx.setInfo(ctx.t('status', { m: moves, n: on.filter(Boolean).length }));
     };
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      const plan = solvePresses(on, n);
+      hintCell = plan ? plan.findIndex(Boolean) : -1;
+      ctx.sfx('pop');
+      render();
+    });
     render();
   },
 };

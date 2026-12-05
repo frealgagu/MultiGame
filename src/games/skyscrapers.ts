@@ -113,6 +113,16 @@ const game: GameDef = {
       if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') input(0);
       else if (v >= 1 && v <= n) input(v);
     });
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      const wrong = values.findIndex((v, i) => v && !fixed[i] && v !== sol[i]);
+      const i = wrong >= 0 ? wrong : sel >= 0 && !values[sel] ? sel : values.findIndex((v) => !v);
+      if (i < 0) return;
+      values[i] = sol[i];
+      sel = i;
+      ctx.sfx('pop');
+      render();
+      if (values.every((v, k) => v === sol[k])) ctx.win();
+    });
     render();
   },
 };

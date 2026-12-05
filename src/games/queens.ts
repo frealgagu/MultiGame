@@ -5,17 +5,20 @@ import { DIRS4, makeBoard } from './shared';
 const REGION_COLORS = ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#d7baff', '#ffc6ff', '#c9f0e8', '#e0d6c8', '#f4c2a1'];
 
 /** Counts placements (max 2) with one queen per row, column and region and no touching queens. */
-function countSolutions(n: number, region: number[]): number {
+function countSolutions(n: number, region: number[], out?: number[]): number {
   let count = 0;
+  const cur: number[] = [];
   const cols = new Array(n).fill(false), regs = new Array(n).fill(false);
   const rec = (row: number, prevCol: number) => {
     if (count > 1) return;
-    if (row === n) { count++; return; }
+    if (row === n) { if (!count && out) out.push(...cur); count++; return; }
     for (let c = 0; c < n; c++) {
       const r = region[row * n + c];
       if (cols[c] || regs[r] || Math.abs(c - prevCol) <= 1) continue;
       cols[c] = regs[r] = true;
+      cur.push(c);
       rec(row + 1, c);
+      cur.pop();
       cols[c] = regs[r] = false;
     }
   };
@@ -119,6 +122,18 @@ const game: GameDef = {
       ctx.setInfo(ctx.t('status', { a: queens.length, b: n }));
       if (queens.length === n && !bad.size) ctx.win();
     }
+    const answer: number[] = [];
+    countSolutions(n, region, answer);
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      // Remove a misplaced crown, otherwise place a missing one.
+      const isQueen = (i: number) => answer[Math.floor(i / n)] === i % n;
+      const wrong = state.findIndex((s, i) => s === 2 && !isQueen(i));
+      const i = wrong >= 0 ? wrong : state.findIndex((s, k) => s !== 2 && isQueen(k));
+      if (i < 0) return;
+      state[i] = wrong >= 0 ? 1 : 2;
+      ctx.sfx('pop');
+      render();
+    });
     render();
   },
 };

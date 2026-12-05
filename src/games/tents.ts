@@ -84,6 +84,9 @@ const game: GameDef = {
       state[i] = state[i] === EMPTY ? TENT : state[i] === TENT ? GRASS : EMPTY;
       ctx.sfx('tap');
       render();
+      check();
+    }
+    function check() {
       const tents = state.flatMap((s, k) => (s === TENT ? [k] : []));
       const okLines = rowCount.every((v, y) => tents.filter((t) => Math.floor(t / n) === y).length === v) &&
         colCount.every((v, x) => tents.filter((t) => t % n === x).length === v);
@@ -106,6 +109,16 @@ const game: GameDef = {
       colEls.forEach((el, x) => mark(el, tents.filter((t) => t % n === x).length, colCount[x]));
       ctx.setInfo(ctx.t('status', { a: tents.length, b: trees.length }));
     }
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      // Remove a wrong tent, otherwise place one that belongs.
+      const wrong = state.findIndex((s, i) => s === TENT && !tent[i]);
+      const i = wrong >= 0 ? wrong : tent.findIndex((t, k) => t && state[k] !== TENT);
+      if (i < 0) return;
+      state[i] = wrong >= 0 ? GRASS : TENT;
+      ctx.sfx('pop');
+      render();
+      check();
+    });
     render();
   },
 };

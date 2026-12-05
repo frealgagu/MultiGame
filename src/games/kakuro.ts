@@ -138,6 +138,16 @@ const game: GameDef = {
       if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') input(0);
       else if (v >= 1 && v <= 9) input(v);
     });
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      const wrong = values.findIndex((v, i) => v && !given[i] && v !== p.solution[i]);
+      const i = wrong >= 0 ? wrong : sel >= 0 && !values[sel] ? sel : values.findIndex((v, k) => p.white[k] && !v);
+      if (i < 0) return;
+      values[i] = p.solution[i];
+      sel = i;
+      ctx.sfx('pop');
+      render();
+      if (values.every((v, k) => !p.white[k] || v === p.solution[k])) ctx.win();
+    });
     render();
   },
 };

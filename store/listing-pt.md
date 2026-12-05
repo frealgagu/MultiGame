@@ -10,40 +10,43 @@ Translation for Play Console (*Main store listing → Manage translations → Po
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 77):
+**Short description** (max 80 characters, this one has 76):
 
 ```
-61 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
+80 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
-**Full description** (max 4000 characters, this one has 1676):
+**Full description** (max 4000 characters, this one has 2078):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
 
 🔤 PALAVRAS
-Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra, letras embaralhadas e roda de letras.
+Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra, letras embaralhadas, roda de letras, abelha de letras, escada de palavras e grade de letras.
 
 🔗 CONEXÃO E CAMINHOS
 Ligue os pontos, um só traço, canos, pontes, labirintos e circuitos.
 
 🔢 NÚMEROS E LÓGICA
-Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus e hitori.
+Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas e laço.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores e portas de cores.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos e combine 3.
 
 🧠 MEMÓRIA E ATENÇÃO
-Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão e corrente mental.
+Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão, corrente mental e teste do chimpanzé.
 
 🕹️ ARCADE
-Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão, blocos que caem, pinball e bolhas.
+Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão, blocos que caem, pinball, bolhas, junte as frutas, corta frutas e asteroides.
 
 🃏 CARTAS
 Paciência clássica, FreeCell, pirâmide e Spider.
 
+♟️ JOGOS DE TABULEIRO
+Reversi, quatro em linha, damas e dominó contra o celular, com níveis de dificuldade.
+
 ⭐ NÍVEIS SEM FIM
-Os jogos de lógica têm níveis que se geram sozinhos, em ciclos de fácil, médio, difícil e extremo que ficam cada vez mais difíceis. Vença os extremos para ganhar medalhas 🏅. Os de arcade guardam seu recorde, e suas estatísticas mostram como você está indo.
+Os jogos de lógica têm níveis que se geram sozinhos, em ciclos de fácil, médio, difícil e extremo que ficam cada vez mais difíceis. Vença os extremos para ganhar medalhas 🏅. Os de arcade guardam seu recorde. Suas estatísticas mostram como você está indo e desbloqueiam conquistas 🏆, e os jogos de lógica têm dicas 💡 se você travar.
 
 ✨ FEITO COM CARINHO
 • Funciona sem internet.
@@ -77,8 +80,9 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <pt-BR>
-• 25 jogos novos: pinball, bolhas, blocos que caem, roda de letras, portas de cores, estacionamento de cores, novelos, saída de carros, torre de Hanói, caça-palavras, kakuro, Spider e muito mais.
+• 44 jogos novos, entre eles reversi, quatro em linha, damas e dominó na nova categoria de jogos de tabuleiro, mahjong, trio de peças, porcas e parafusos, sudoku assassino, pinball, bolhas e junte as frutas.
+• 🏆 Conquistas: desbloqueie jogando e veja em Estatísticas.
+• 💡 Dicas em sudoku, kakuro, rainhas, nonogramas, campo minado e outros jogos de lógica.
 • ⭐ Favoritos: marque seus jogos com a estrela para deixá-los sempre no topo.
-• Todos com níveis de dificuldade, medalhas e salvamento automático.
 </pt-BR>
 ```

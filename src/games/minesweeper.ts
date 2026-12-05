@@ -61,6 +61,16 @@ const game: GameDef = {
     ctx.autosave(() => (started && !over ? { mine, open, flag } : undefined));
     ctx.addTool('🚩', (b) => { flagMode = b.classList.contains('active'); }, { toggle: true });
 
+    ctx.addTool('💡 ' + ctx.t('hint'), () => {
+      if (!started || over) return;
+      // Remove a wrong flag, otherwise open a safe square next to the open area.
+      const wrongFlag = flag.findIndex((f, i) => f && !mine[i]);
+      if (wrongFlag >= 0) { flag[wrongFlag] = false; reveal(wrongFlag); return; }
+      const safe = mine.map((m, i) => (!m && !open[i] ? i : -1)).filter((i) => i >= 0);
+      const i = safe.find((k) => around(k).some((j) => open[j])) ?? safe[0];
+      if (i !== undefined) reveal(i);
+    });
+
     function place(safe: number) {
       const banned = new Set([safe, ...around(safe)]);
       const spots = ctx.rng.shuffle([...mine.keys()].filter((i) => !banned.has(i)));
