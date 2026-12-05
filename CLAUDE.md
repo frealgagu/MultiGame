@@ -2,7 +2,7 @@
 
 - Reply to the owner in Spanish.
 - Everything in the repository is in English: code, comments, documentation, test names, tools and commit messages (ending with the session's attribution lines). The only exception is player-facing text, which is translated into English, Spanish, Portuguese and French (`src/core/i18n.ts`, each game's `strings`, `src/data/words.ts`, the CHANGELOGs, the privacy pages and `store/`).
-- Work directly on `main`. Pull before starting (the workflow bot also pushes commits) and run `npm test` and `npm run build` before each push.
+- Work on the `development` branch and push there. Merge into `main` (which publishes) only when the owner asks for it. Pull before starting and run `npm test` and `npm run build` before each push. After a publish, merge `main` back into `development`, because the workflow bot also pushes commits to `main`.
 - **A push to `main` publishes** the web app, the test APK and the Google Play AAB (`.github/workflows/pages.yml`). After each publish, once the workflow has finished, give the owner:
   - the AAB link: https://frealgagu.github.io/MultiGame/multigame.aab
   - the Play Console release notes in `<en-US>`, `<es-419>`, `<pt-BR>` and `<fr-FR>` tags, 500 characters max each.
