@@ -808,3 +808,43 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 .lp-edge.s2 .lp-x { display: block; }
 .lp-edge.s2 .lp-line { display: none; }
 .lp-hit { stroke: transparent; stroke-width: 26; cursor: pointer; }
+
+/* letter bee */
+.lb-stack { gap: 10px; width: 100%; max-width: 420px; }
+.lb-input { min-height: 40px; font-size: 30px; font-weight: 800; letter-spacing: 3px; }
+.lb-input.ghost { color: var(--muted); }
+.lb-msg { min-height: 20px; font-weight: 700; font-size: 14px; }
+.lb-msg.good { color: var(--good); }
+.lb-msg.bad { color: var(--bad); }
+.lb-comb { position: relative; width: 230px; height: 220px; }
+.lb-cell {
+  --k: 0; position: absolute; width: 74px; height: 70px; border: none; padding: 0; font-size: 28px; font-weight: 800;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: var(--panel2); color: var(--text);
+  left: 78px; top: 75px;
+}
+.lb-cell.center { background: var(--c); color: #fff; }
+.lb-cell:nth-child(2) { left: 78px; top: 2px; }
+.lb-cell:nth-child(3) { left: 141px; top: 38px; }
+.lb-cell:nth-child(4) { left: 141px; top: 111px; }
+.lb-cell:nth-child(5) { left: 78px; top: 148px; }
+.lb-cell:nth-child(6) { left: 15px; top: 111px; }
+.lb-cell:nth-child(7) { left: 15px; top: 38px; }
+.lb-cell:active { filter: brightness(1.3); }
+.lb-actions { display: flex; gap: 10px; }
+.lb-found { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-height: 120px; overflow-y: auto; }
+.lb-word { padding: 3px 8px; border-radius: 8px; background: var(--panel); font-weight: 700; font-size: 13px; }
+
+/* word ladder */
+.wl-stack { gap: 8px; width: 100%; }
+.wl-ladder { display: flex; flex-direction: column; gap: 4px; align-items: center; max-height: 46vh; overflow-y: auto; }
+.wl-row { display: flex; gap: 4px; }
+.wl-cell { width: 40px; height: 40px; border-radius: 8px; background: var(--panel); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+.wl-cell.same { background: color-mix(in srgb, var(--good) 35%, var(--panel)); }
+.wl-row.start .wl-cell { background: var(--c); color: #fff; }
+.wl-row.end .wl-cell { background: var(--panel2); box-shadow: inset 0 0 0 2px var(--c); }
+.wl-row.typing .wl-cell { background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); }
+
+/* letter grid */
+.lg-cell { background: var(--panel2); border-radius: 12px; cursor: pointer; }
+.lg-cell.on { background: var(--c); color: #fff; }
+.lg-cell.hint { box-shadow: inset 0 0 0 3px #ffc857; }

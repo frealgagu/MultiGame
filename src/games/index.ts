@@ -5,6 +5,9 @@ import wordSearch from './word-search';
 import guessWord from './guess-word';
 import scramble from './scramble';
 import wordWheel from './word-wheel';
+import letterBee from './letter-bee';
+import wordLadder from './word-ladder';
+import letterGrid from './letter-grid';
 import connectDots from './connect-dots';
 import oneStroke from './one-stroke';
 import pipes from './pipes';
@@ -85,6 +88,9 @@ export const GAMES: GameDef[] = [
   guessWord,
   scramble,
   wordWheel,
+  letterBee,
+  wordLadder,
+  letterGrid,
   connectDots,
   oneStroke,
   pipes,
