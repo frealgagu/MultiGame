@@ -86,6 +86,9 @@ import candyRope from './candy-rope';
 import lightUp from './light-up';
 import battleships from './battleships';
 import untangle from './untangle';
+import knifeThrow from './knife-throw';
+import numberDrop from './number-drop';
+import hexaStacks from './hexa-stacks';
 import dominoes from './dominoes';
 
 /**
@@ -111,6 +114,7 @@ export const GAMES: GameDef[] = [
   untangle,
   sudoku,
   g2048,
+  numberDrop,
   targetSum,
   nonogram,
   minesweeper,
@@ -134,6 +138,7 @@ export const GAMES: GameDef[] = [
   unblock,
   sliding,
   colorSort,
+  hexaStacks,
   tangram,
   sokoban,
   tents,
@@ -172,6 +177,7 @@ export const GAMES: GameDef[] = [
   mergeFruits,
   fruitSlice,
   asteroids,
+  knifeThrow,
   mergeArmy,
   klondike,
   freecell,

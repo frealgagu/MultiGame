@@ -891,3 +891,17 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 /* untangle */
 .ut-dot { fill: var(--accent, #7c5cff); stroke: #fff; stroke-width: 0.6; cursor: grab; }
 .ut-dot.on { fill: #ffc857; }
+
+/* Number Drop */
+.nd-next { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; }
+.nd-board { position: relative; display: grid; margin: 0 auto; }
+.nd-cell { border-radius: 8px; background: color-mix(in srgb, var(--text) 6%, transparent); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.nd-cell.pop { animation: nd-pop .25s ease; }
+@keyframes nd-pop { 50% { transform: scale(1.15); } }
+.nd-col { position: absolute; top: 0; bottom: 0; background: transparent; border: 0; padding: 0; border-radius: 8px; cursor: pointer; }
+.nd-col:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.nd-col.full { cursor: not-allowed; }
+.nd-block { border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+
+/* Hexa Stacks */
+.hx-cell, .hx-tray { cursor: pointer; }
