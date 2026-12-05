@@ -57,6 +57,7 @@ import gridMemory from './grid-memory';
 import oddOneOut from './odd-one-out';
 import simon from './simon';
 import chainMath from './chain-math';
+import chimp from './chimp';
 import snake from './snake';
 import bricks from './bricks';
 import tapRush from './tap-rush';
@@ -68,6 +69,8 @@ import fallingBlocks from './falling-blocks';
 import pinball from './pinball';
 import bubbles from './bubbles';
 import mergeFruits from './merge-fruits';
+import fruitSlice from './fruit-slice';
+import asteroids from './asteroids';
 import klondike from './klondike';
 import freecell from './freecell';
 import pyramid from './pyramid';
@@ -140,6 +143,7 @@ export const GAMES: GameDef[] = [
   oddOneOut,
   simon,
   chainMath,
+  chimp,
   snake,
   bricks,
   tapRush,
@@ -151,6 +155,8 @@ export const GAMES: GameDef[] = [
   pinball,
   bubbles,
   mergeFruits,
+  fruitSlice,
+  asteroids,
   klondike,
   freecell,
   pyramid,

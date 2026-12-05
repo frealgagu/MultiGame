@@ -78,3 +78,15 @@ describe('match 3', () => {
     }
   });
 });
+
+import { segDist } from '../src/games/fruit-slice';
+import { angleDiff } from '../src/games/asteroids';
+
+describe('arcade helpers', () => {
+  it('measures swipes and turns', () => {
+    expect(segDist(5, 3, 0, 0, 10, 0)).toBe(3);
+    expect(segDist(-4, 3, 0, 0, 10, 0)).toBe(5);
+    expect(angleDiff(0.1, -0.1)).toBeCloseTo(-0.2);
+    expect(angleDiff(3, -3)).toBeCloseTo(2 * Math.PI - 6);
+  });
+});

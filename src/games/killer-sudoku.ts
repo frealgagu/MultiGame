@@ -62,7 +62,7 @@ export function makeCages(rng: Rng, sol: number[], n: number, maxSize: number): 
 
 const game: GameDef = {
   id: 'killer-sudoku',
-  icon: '🔪',
+  icon: '9️⃣',
   category: 'numbers',
   mode: 'levels',
   strings: {
