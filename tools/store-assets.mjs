@@ -32,10 +32,10 @@ const SHOTS = [
 ];
 
 const FEATURE = {
-  es: ['MultiGame', 'Más de 35 juegos en una sola app', 'Puzles · Lógica · Palabras · Memoria · Arcade · Cartas'],
-  en: ['MultiGame', 'More than 35 games in one app', 'Puzzles · Logic · Words · Memory · Arcade · Cards'],
-  pt: ['MultiGame', 'Mais de 35 jogos em um só app', 'Quebra-cabeças · Lógica · Palavras · Memória · Arcade · Cartas'],
-  fr: ['MultiGame', 'Plus de 35 jeux dans une seule app', 'Casse-têtes · Logique · Mots · Mémoire · Arcade · Cartes'],
+  es: ['MultiGame', 'Más de 50 juegos en una sola app', 'Puzles · Lógica · Palabras · Memoria · Arcade · Cartas'],
+  en: ['MultiGame', 'More than 50 games in one app', 'Puzzles · Logic · Words · Memory · Arcade · Cards'],
+  pt: ['MultiGame', 'Mais de 50 jogos em um só app', 'Quebra-cabeças · Lógica · Palavras · Memória · Arcade · Cartas'],
+  fr: ['MultiGame', 'Plus de 50 jeux dans une seule app', 'Casse-têtes · Logique · Mots · Mémoire · Arcade · Cartes'],
 };
 
 function startServer() {

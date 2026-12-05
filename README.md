@@ -2,7 +2,7 @@
 
 A collection of casual games (puzzles, logic, words, memory, arcade and cards) in a single app for the **web** and **Android**.
 
-- 36 games in 7 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
+- 52 games in 7 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
 - Available in **English, Spanish, French and Portuguese**. The language is taken from the browser or phone settings and can be changed in *Settings*.
 - Works offline. Progress, records and settings are stored locally on the device.
 - Dark and light themes, sound effects and vibration (both can be turned off).
@@ -16,13 +16,13 @@ A collection of casual games (puzzles, logic, words, memory, arcade and cards) i
 
 | Category | Games |
 | --- | --- |
-| Words | Hangman, Mini Crossword |
+| Words | Hangman, Mini Crossword, Word Search, Guess the Word, Scrambled Words |
 | Connect & paths | Dot Connect, One Stroke, Pipes, Bridges, Maze, Circuit |
-| Numbers & logic | Sudoku, 2048, Target Sum, Nonogram, Minesweeper, Make 24, Quick Math, Lights Out, Queens, Binary |
-| Puzzles | Block Fit, Unblock, Sliding Puzzle, Color Sort, Tangram, Box Pusher |
-| Memory & focus | Pairs, Spot the Difference, Color Clash, Grid Memory, Odd One Out |
-| Arcade | Snake, Brick Breaker, Tap Rush, Stack, Sky Jump |
-| Cards | Solitaire (Klondike), FreeCell |
+| Numbers & logic | Sudoku, 2048, Target Sum, Nonogram, Minesweeper, Make 24, Quick Math, Lights Out, Queens, Binary, Kakuro, Calcudoku, Skyscrapers, Hitori |
+| Puzzles | Block Fit, Unblock, Sliding Puzzle, Color Sort, Tangram, Box Pusher, Tents & Trees, Ice Slide, Jigsaw |
+| Memory & focus | Pairs, Spot the Difference, Color Clash, Grid Memory, Odd One Out, Simon, Mental Chain |
+| Arcade | Snake, Brick Breaker, Tap Rush, Stack, Sky Jump, Meteor Dodge, Balloon Flight |
+| Cards | Solitaire (Klondike), FreeCell, Pyramid, Spider |
 
 ## Tech stack
 

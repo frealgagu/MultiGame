@@ -1,5 +1,13 @@
 # Nouveautés
 
+## v1.3.0 — 16 nouveaux jeux
+- Mots : Mots mêlés, Devine le mot et Lettres mélangées.
+- Chiffres et logique : Kakuro, Calcudoku, Gratte-ciel et Hitori.
+- Casse-têtes : Tentes et arbres, Glissade et Puzzle.
+- Mémoire : Simon et Chaîne mentale.
+- Cartes : Pyramide et Spider.
+- Arcade : Pluie de météores et Vol en ballon.
+
 ## v1.2.0 — Difficulté, médailles et statistiques
 - Les niveaux vont désormais par cycles de dix : facile, moyen, difficile et extrême (les niveaux 1 à 10 sont une introduction). Chaque cycle est un peu plus difficile que le précédent.
 - Réussissez un niveau extrême pour gagner une médaille 🏅.

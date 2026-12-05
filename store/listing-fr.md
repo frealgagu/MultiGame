@@ -13,34 +13,34 @@ MultiGame
 **Short description** (max 80 characters, this one has 73):
 
 ```
-36 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
+52 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 1454):
+**Full description** (max 4000 characters, this one has 1634):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
 
 🔤 MOTS
-Le pendu et des mini mots croisés avec des indices simples.
+Le pendu, des mini mots croisés, des mots mêlés, devine le mot et des lettres mélangées.
 
 🔗 CONNEXIONS ET CHEMINS
 Reliez les points, trait unique, tuyaux, ponts, labyrinthes et circuits.
 
 🔢 CHIFFRES ET LOGIQUE
-Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines et binaire.
+Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel et hitori.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram et pousse-caisses.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade et puzzle.
 
 🧠 MÉMOIRE ET ATTENTION
-Paires, jeu des différences, effet Stroop, mémoire de grille et l’intrus.
+Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon et chaîne mentale.
 
 🕹️ ARCADE
-Serpent, casse-briques, tapotage rapide, empiler des blocs et sauter.
+Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores et vol en ballon.
 
 🃏 CARTES
-Solitaire classique et FreeCell.
+Solitaire classique, FreeCell, pyramide et Spider.
 
 ⭐ DES NIVEAUX SANS FIN
 Les jeux de logique ont des niveaux qui se créent tout seuls, par cycles facile, moyen, difficile et extrême, de plus en plus difficiles. Réussissez les extrêmes pour gagner des médailles 🏅. Les jeux d’arcade gardent votre meilleur score, et vos statistiques montrent où vous en êtes.
@@ -73,13 +73,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.2.0)
+## Release notes (v1.3.0)
 
 ```
 <fr-FR>
-• Des niveaux par cycles de dix : facile, moyen, difficile et extrême. Chaque cycle est un peu plus difficile.
-• Réussissez un niveau extrême pour gagner une médaille 🏅.
-• 📊 Statistiques : votre niveau dans chaque jeu, vos médailles, vos parties et votre temps de jeu.
-• Les parties sont sauvegardées toutes les quelques secondes : si l’app se ferme brusquement, vous reprenez là où vous étiez.
+• 16 nouveaux jeux : mots mêlés, devine le mot, lettres mélangées, kakuro, calcudoku, gratte-ciel, hitori, tentes et arbres, glissade, puzzle, Simon, chaîne mentale, pyramide, Spider, pluie de météores et vol en ballon.
+• Tous avec des niveaux de difficulté, des médailles et la sauvegarde automatique.
 </fr-FR>
 ```

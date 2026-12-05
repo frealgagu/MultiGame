@@ -1,6 +1,9 @@
 import type { GameDef } from '../core/types';
 import hangman from './hangman';
 import crossword from './crossword';
+import wordSearch from './word-search';
+import guessWord from './guess-word';
+import scramble from './scramble';
 import connectDots from './connect-dots';
 import oneStroke from './one-stroke';
 import pipes from './pipes';
@@ -17,24 +20,37 @@ import quickMath from './quick-math';
 import lightsOut from './lights-out';
 import queens from './queens';
 import binary from './binary';
+import kakuro from './kakuro';
+import calcudoku from './calcudoku';
+import skyscrapers from './skyscrapers';
+import hitori from './hitori';
 import blockFit from './block-fit';
 import unblock from './unblock';
 import sliding from './sliding';
 import colorSort from './color-sort';
 import tangram from './tangram';
 import sokoban from './sokoban';
+import tents from './tents';
+import iceSlide from './ice-slide';
+import jigsaw from './jigsaw';
 import memory from './memory';
 import spotDifference from './spot-difference';
 import stroop from './stroop';
 import gridMemory from './grid-memory';
 import oddOneOut from './odd-one-out';
+import simon from './simon';
+import chainMath from './chain-math';
 import snake from './snake';
 import bricks from './bricks';
 import tapRush from './tap-rush';
 import stack from './stack';
 import jump from './jump';
+import dodge from './dodge';
+import balloon from './balloon';
 import klondike from './klondike';
 import freecell from './freecell';
+import pyramid from './pyramid';
+import spider from './spider';
 
 /**
  * Game registry. To add a game, create a module exporting a `GameDef`
@@ -43,6 +59,9 @@ import freecell from './freecell';
 export const GAMES: GameDef[] = [
   hangman,
   crossword,
+  wordSearch,
+  guessWord,
+  scramble,
   connectDots,
   oneStroke,
   pipes,
@@ -59,22 +78,35 @@ export const GAMES: GameDef[] = [
   lightsOut,
   queens,
   binary,
+  kakuro,
+  calcudoku,
+  skyscrapers,
+  hitori,
   blockFit,
   unblock,
   sliding,
   colorSort,
   tangram,
   sokoban,
+  tents,
+  iceSlide,
+  jigsaw,
   memory,
   spotDifference,
   stroop,
   gridMemory,
   oddOneOut,
+  simon,
+  chainMath,
   snake,
   bricks,
   tapRush,
   stack,
   jump,
+  dodge,
+  balloon,
   klondike,
   freecell,
+  pyramid,
+  spider,
 ];

@@ -1,5 +1,13 @@
 # Novidades
 
+## v1.3.0 — 16 jogos novos
+- Palavras: Caça-palavras, Adivinhe a palavra e Letras embaralhadas.
+- Números e lógica: Kakuro, Calcudoku, Arranha-céus e Hitori.
+- Quebra-cabeças: Barracas e árvores, Deslize no gelo e Quebra-cabeça.
+- Memória: Simão e Corrente mental.
+- Cartas: Pirâmide e Spider.
+- Arcade: Chuva de meteoros e Voo de balão.
+
 ## v1.2.0 — Dificuldade, medalhas e estatísticas
 - Os níveis agora vêm em ciclos de dez: fácil, médio, difícil e extremo (os níveis 1–10 são uma introdução). Cada ciclo é um pouco mais difícil que o anterior.
 - Vença um nível extremo para ganhar uma medalha 🏅.

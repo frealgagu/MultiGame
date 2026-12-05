@@ -13,34 +13,34 @@ MultiGame
 **Short description** (max 80 characters, this one has 65):
 
 ```
-36 logic, word, number, memory, arcade and card games in one app.
+52 logic, word, number, memory, arcade and card games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1291):
+**Full description** (max 4000 characters, this one has 1463):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
 
 🔤 WORDS
-Hangman and mini crosswords with simple clues.
+Hangman, mini crosswords, word search, guess the word and scrambled words.
 
 🔗 CONNECT AND PATHS
 Connect the dots, one stroke, pipes, bridges, mazes and circuits.
 
 🔢 NUMBERS AND LOGIC
-Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens and binary.
+Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers and hitori.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram and box pushing.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide and jigsaw.
 
 🧠 MEMORY AND FOCUS
-Matching pairs, spot the difference, the Stroop effect, grid memory and odd one out.
+Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon and mental chain.
 
 🕹️ ARCADE
-Snake, brick breaker, tap rush, stacking blocks and jump.
+Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge and balloon flight.
 
 🃏 CARDS
-Classic solitaire and FreeCell.
+Classic solitaire, FreeCell, pyramid and Spider.
 
 ⭐ ENDLESS LEVELS
 The logic games have levels that are generated on their own, in cycles of easy, medium, hard and extreme that get harder as you go. Beat the extreme ones to win 🏅 medals. The arcade games keep your best score, and your statistics show how you are doing.
@@ -73,13 +73,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.2.0)
+## Release notes (v1.3.0)
 
 ```
 <en-US>
-• Levels in cycles of ten: easy, medium, hard and extreme. Each cycle is a little harder.
-• Beat an extreme level to win a 🏅 medal.
-• 📊 Statistics: your level in each game, medals, games played and time played.
-• Games are saved every few seconds: if the app closes suddenly, you continue where you were.
+• 16 new games: word search, guess the word, scrambled words, kakuro, calcudoku, skyscrapers, hitori, tents and trees, ice slide, jigsaw, Simon, mental chain, pyramid, Spider, meteor dodge and balloon flight.
+• All with difficulty levels, medals and autosave.
 </en-US>
 ```

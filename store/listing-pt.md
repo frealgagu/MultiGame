@@ -13,34 +13,34 @@ MultiGame
 **Short description** (max 80 characters, this one has 77):
 
 ```
-36 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
+52 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
 ```
 
-**Full description** (max 4000 characters, this one has 1336):
+**Full description** (max 4000 characters, this one has 1542):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
 
 🔤 PALAVRAS
-Forca e minipalavras cruzadas com dicas simples.
+Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra e letras embaralhadas.
 
 🔗 CONEXÃO E CAMINHOS
 Ligue os pontos, um só traço, canos, pontes, labirintos e circuitos.
 
 🔢 NÚMEROS E LÓGICA
-Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas e binário.
+Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus e hitori.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram e empurre caixas.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo e quebra-cabeça.
 
 🧠 MEMÓRIA E ATENÇÃO
-Pares, encontre a diferença, efeito Stroop, memória da grade e o diferente.
+Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão e corrente mental.
 
 🕹️ ARCADE
-Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos e pule.
+Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros e voo de balão.
 
 🃏 CARTAS
-Paciência clássica e FreeCell.
+Paciência clássica, FreeCell, pirâmide e Spider.
 
 ⭐ NÍVEIS SEM FIM
 Os jogos de lógica têm níveis que se geram sozinhos, em ciclos de fácil, médio, difícil e extremo que ficam cada vez mais difíceis. Vença os extremos para ganhar medalhas 🏅. Os de arcade guardam seu recorde, e suas estatísticas mostram como você está indo.
@@ -73,13 +73,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.2.0)
+## Release notes (v1.3.0)
 
 ```
 <pt-BR>
-• Níveis em ciclos de dez: fácil, médio, difícil e extremo. Cada ciclo é um pouco mais difícil.
-• Vença um nível extremo para ganhar uma medalha 🏅.
-• 📊 Estatísticas: seu nível em cada jogo, medalhas, partidas e tempo de jogo.
-• As partidas são salvas a cada poucos segundos: se o app fechar de repente, você continua de onde estava.
+• 16 jogos novos: caça-palavras, adivinhe a palavra, letras embaralhadas, kakuro, calcudoku, arranha-céus, hitori, barracas e árvores, deslize no gelo, quebra-cabeça, Simão, corrente mental, pirâmide, Spider, chuva de meteoros e voo de balão.
+• Todos com níveis de dificuldade, medalhas e salvamento automático.
 </pt-BR>
 ```

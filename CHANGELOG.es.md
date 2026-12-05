@@ -1,5 +1,13 @@
 # Novedades
 
+## v1.3.0 — 16 juegos nuevos
+- Palabras: Sopa de letras, Adivina la palabra y Letras revueltas.
+- Números y lógica: Kakuro, Calcudoku, Rascacielos e Hitori.
+- Puzles: Tiendas y árboles, Hielo resbaladizo y Rompecabezas.
+- Memoria: Simón y Cadena mental.
+- Cartas: Pirámide y Spider.
+- Arcade: Lluvia de meteoritos y Vuelo en globo.
+
 ## v1.2.0 — Dificultad, medallas y estadísticas
 - Los niveles ahora van en ciclos de diez: fácil, medio, difícil y extremo (los niveles 1–10 son una introducción). Cada ciclo es un poco más difícil que el anterior.
 - Supera un nivel extremo para ganar una medalla 🏅.

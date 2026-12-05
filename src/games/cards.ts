@@ -2,12 +2,13 @@ import { h } from '../core/dom';
 import type { GameContext, Rng } from '../core/types';
 
 /** Shared card table used by the solitaire games. */
-export interface Card { suit: number; rank: number; up: boolean }
+/** `id` tells apart identical cards when a game uses more than one deck. */
+export interface Card { suit: number; rank: number; up: boolean; id?: number }
 
 export const SUITS = ['♠', '♥', '♦', '♣'];
 export const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 export const isRed = (c: Card) => c.suit === 1 || c.suit === 2;
-export const cardId = (c: Card) => c.suit * 13 + c.rank - 1;
+export const cardId = (c: Card) => c.id ?? c.suit * 13 + c.rank - 1;
 
 export function deck(rng: Rng): Card[] {
   const cards: Card[] = [];

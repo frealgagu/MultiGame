@@ -13,34 +13,34 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-36 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
+52 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 1355):
+**Full description** (max 4000 characters, this one has 1558):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
 
 🔤 PALABRAS
-Ahorcado y minicrucigramas con pistas sencillas.
+Ahorcado, minicrucigramas, sopa de letras, adivina la palabra y letras revueltas.
 
 🔗 CONEXIÓN Y CAMINOS
 Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
 
 🔢 NÚMEROS Y LÓGICA
-Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas y binario.
+Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos e hitori.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram y empuja cajas.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo y rompecabezas.
 
 🧠 MEMORIA Y ATENCIÓN
-Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula y el diferente.
+Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón y cadena mental.
 
 🕹️ ARCADE
-Serpiente, rompe ladrillos, toques rápidos, apila bloques y salta.
+Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos y vuelo en globo.
 
 🃏 CARTAS
-Solitario clásico y FreeCell.
+Solitario clásico, FreeCell, pirámide y Spider.
 
 ⭐ NIVELES SIN FIN
 Los juegos de lógica tienen niveles que se generan solos, en ciclos de fácil, medio, difícil y extremo que se van poniendo más difíciles. Supera los extremos para ganar medallas 🏅. Los de arcade guardan tu mejor marca, y tus estadísticas muestran cómo vas.
@@ -123,13 +123,11 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.2.0)
+## Release notes (v1.3.0)
 
 ```
 <es-419>
-• Niveles en ciclos de diez: fácil, medio, difícil y extremo. Cada ciclo es un poco más difícil.
-• Supera un nivel extremo para ganar una medalla 🏅.
-• 📊 Estadísticas: tu nivel en cada juego, medallas, partidas y tiempo de juego.
-• Las partidas se guardan cada pocos segundos: si la app se cierra de golpe, sigues donde ibas.
+• 16 juegos nuevos: sopa de letras, adivina la palabra, letras revueltas, kakuro, calcudoku, rascacielos, hitori, tiendas y árboles, hielo resbaladizo, rompecabezas, Simón, cadena mental, pirámide, Spider, lluvia de meteoritos y vuelo en globo.
+• Todos con niveles por dificultad, medallas y guardado automático.
 </es-419>
 ```
