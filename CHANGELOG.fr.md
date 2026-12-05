@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v1.2.0 — Difficulté, médailles et statistiques
+- Les niveaux vont désormais par cycles de dix : facile, moyen, difficile et extrême (les niveaux 1 à 10 sont une introduction). Chaque cycle est un peu plus difficile que le précédent.
+- Réussissez un niveau extrême pour gagner une médaille 🏅.
+- 📊 Statistiques : votre niveau dans chaque jeu, vos médailles, vos parties jouées et votre temps de jeu.
+- Les parties sont sauvegardées toutes les quelques secondes : si l’app se ferme brusquement, vous reprenez là où vous étiez (sauf dans les jeux d’action).
+
 ## v1.1.0 — Pause et sauvegardes
 - Quitter un jeu le met en pause : revenez depuis le menu et il reprend là où vous l’avez laissé.
 - Les jeux d’action (Serpent, Casse-briques, Empile…) attendent une touche pour commencer ou reprendre, même après avoir quitté l’app.

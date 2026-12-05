@@ -14,7 +14,8 @@ const game: GameDef = {
     pt: { name: 'Quebra-cabeça deslizante', desc: 'Deslize as peças até ordená-las', help: 'Toque em uma peça na mesma linha ou coluna do espaço vazio para deslizá-la (ou deslize o dedo).\nOrdene os números da esquerda para a direita e de cima para baixo, com o espaço vazio no final.', moves: 'Movimentos: {n}' },
   },
   start(ctx) {
-    const n = ctx.level <= 5 ? 3 : ctx.level <= 15 ? 4 : 5;
+    const { d } = ctx.difficulty;
+    const n = d < 0.25 ? 3 : d < 0.85 ? 4 : 5;
     const tiles = Array.from({ length: n * n }, (_, i) => (i + 1) % (n * n)); // 0 = empty
     let blank = n * n - 1;
     const swapBlank = (to: number) => { tiles[blank] = tiles[to]; tiles[to] = 0; blank = to; };
@@ -26,6 +27,9 @@ const game: GameDef = {
       swapBlank(ctx.rng.pick(opts));
     }
     let moves = 0;
+    const saved = ctx.saved<{ tiles: number[]; moves: number }>();
+    if (saved?.tiles.length === tiles.length) { saved.tiles.forEach((v, i) => (tiles[i] = v)); blank = tiles.indexOf(0); moves = saved.moves; }
+    ctx.autosave(() => (moves ? { tiles, moves } : undefined));
     const gap = 6;
     const cs = cellSize(ctx.root, n, n, gap, 0, 100);
     const board = h('div', { class: 'sl-board' });

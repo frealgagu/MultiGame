@@ -14,7 +14,7 @@ const game: GameDef = {
     pt: { name: 'Canos', desc: 'Gire os canos para a água chegar a todos', help: 'Toque em um cano para girá-lo. A água sai da torneira no centro.\nConecte todos os canos para que a água encha todo o tabuleiro sem vazamentos.', status: 'Cheios: {a}/{b} · Movimentos: {m}' },
   },
   start(ctx) {
-    const n = Math.min(9, 4 + Math.floor((ctx.level - 1) / 3));
+    const n = ctx.scale(4, 9);
     const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
     const topo: Topology = {
       count: n * n,
@@ -28,9 +28,12 @@ const game: GameDef = {
     const solved = spanningTree(topo, ctx.rng, root, 3);
     const turns = solved.map(() => ctx.rng.int(0, 3));
     if (turns.every((t, i) => rotate(solved[i], 4, t) === solved[i])) turns[0] = (turns[0] + 1) % 4;
-    const masks = solved.map((m, i) => rotate(m, 4, turns[i]));
-    const angle = turns.map((t) => t * 90);
+    let angle = turns.map((t) => t * 90);
     let moves = 0;
+    const saved = ctx.saved<{ angle: number[]; moves: number }>();
+    if (saved?.angle.length === angle.length) { angle = saved.angle; moves = saved.moves; }
+    const masks = solved.map((m, i) => rotate(m, 4, (angle[i] / 90) % 4));
+    ctx.autosave(() => (moves ? { angle, moves } : undefined));
 
     const S = 10;
     const board = svg('svg', { viewBox: `0 0 ${n * S} ${n * S}`, class: 'svg-board' });

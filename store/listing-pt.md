@@ -16,7 +16,7 @@ MultiGame
 36 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
 ```
 
-**Full description** (max 4000 characters, this one has 1188):
+**Full description** (max 4000 characters, this one has 1336):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -43,7 +43,7 @@ Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos e pule.
 Paciência clássica e FreeCell.
 
 ⭐ NÍVEIS SEM FIM
-Os jogos de lógica têm níveis que se geram sozinhos e ficam mais difíceis. Os de arcade guardam seu recorde.
+Os jogos de lógica têm níveis que se geram sozinhos, em ciclos de fácil, médio, difícil e extremo que ficam cada vez mais difíceis. Vença os extremos para ganhar medalhas 🏅. Os de arcade guardam seu recorde, e suas estatísticas mostram como você está indo.
 
 ✨ FEITO COM CARINHO
 • Funciona sem internet.
@@ -73,15 +73,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.1.0)
+## Release notes (v1.2.0)
 
 ```
 <pt-BR>
-• Ao sair de um jogo ele fica pausado e continua de onde parou.
-• Os jogos de ação esperam um toque para começar ou continuar.
-• Cópia de segurança do progresso: salve em um arquivo ou como texto e abra em outro dispositivo.
-• Novidades de cada versão em Configurações.
-• ☕ Me pague um café: uma gorjeta voluntária.
-• O botão voltar deixa o app em segundo plano.
+• Níveis em ciclos de dez: fácil, médio, difícil e extremo. Cada ciclo é um pouco mais difícil.
+• Vença um nível extremo para ganhar uma medalha 🏅.
+• 📊 Estatísticas: seu nível em cada jogo, medalhas, partidas e tempo de jogo.
+• As partidas são salvas a cada poucos segundos: se o app fechar de repente, você continua de onde estava.
 </pt-BR>
 ```

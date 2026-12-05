@@ -64,18 +64,21 @@ const game: GameDef = {
     pt: { name: 'Binário', desc: 'Preencha a grade com duas cores seguindo regras', help: 'Preencha cada casa com ● ou ○:\n• Nunca mais de dois iguais seguidos em uma linha ou coluna.\n• Cada linha e coluna tem tantos ● quanto ○.\n• Não pode haver duas linhas (ou duas colunas) iguais.\nToque em uma casa para alternar entre ●, ○ e vazio.', left: 'Casas vazias: {n}', wrong: 'Algo quebra as regras' },
   },
   start(ctx) {
-    const n = ctx.level <= 4 ? 6 : ctx.level <= 12 ? 8 : 10;
+    const d = ctx.difficulty.d;
+    const n = d < 0.3 ? 6 : d < 0.65 ? 8 : 10;
     const solution = new Array(n * n).fill(-1);
     solve(new Array(n * n).fill(-1), n, 1, () => ctx.rng.next(), solution);
     const puzzle = solution.slice();
-    const keepRatio = n === 6 ? 0.42 : n === 8 ? 0.36 : 0.34;
+    // Extreme levels keep fewer clues.
+    const keepRatio = n === 6 ? 0.42 : n === 8 ? 0.36 : d >= 0.85 ? 0.3 : 0.34;
     for (const i of ctx.rng.shuffle([...puzzle.keys()])) {
       if (puzzle.filter((v) => v >= 0).length <= n * n * keepRatio) break;
       const v = puzzle[i];
       puzzle[i] = -1;
       if (solve(puzzle, n, 2, undefined, undefined, 30000) !== 1) puzzle[i] = v;
     }
-    const state = puzzle.slice();
+    const state = ctx.saved<number[]>()?.map((v, i) => (puzzle[i] >= 0 ? puzzle[i] : v)) ?? puzzle.slice();
+    ctx.autosave(() => state);
     const { board, cs } = makeBoard(ctx.root, n, n, { gap: 4, max: 60 });
     const cells = state.map((_, i) => {
       const c = h('button', { class: 'cell bn-cell' + (puzzle[i] >= 0 ? ' given' : ''), onclick: () => {

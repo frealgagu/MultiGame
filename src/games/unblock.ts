@@ -84,9 +84,12 @@ const game: GameDef = {
     pt: { name: 'Desbloqueie', desc: 'Mova os carros para tirar o vermelho', help: 'Deslize os veículos na sua direção (eles só andam para frente e para trás).\nAbra caminho para o carro vermelho sair pela saída da direita.', moves: 'Movimentos: {n}' },
   },
   start(ctx) {
-    const wanted = Math.min(20, 3 + ctx.level);
+    const wanted = ctx.scale(4, 20);
     const cars = generate(ctx.rng, wanted);
     let moves = 0;
+    const saved = ctx.saved<{ at: [number, number][]; moves: number }>();
+    if (saved?.at.length === cars.length) { saved.at.forEach(([x, y], i) => { cars[i].x = x; cars[i].y = y; }); moves = saved.moves; }
+    ctx.autosave(() => (moves ? { at: cars.map((c) => [c.x, c.y]), moves } : undefined));
     const cs = cellSize(ctx.root, N + 0.5, N, 0, 0, 70);
     const board = h('div', { class: 'ub-board' });
     board.style.cssText = `width:${cs * N}px;height:${cs * N}px`;
@@ -153,7 +156,7 @@ const game: GameDef = {
       el.addEventListener('pointerup', up);
       el.addEventListener('pointercancel', up);
     }
-    ctx.setInfo(ctx.t('moves', { n: 0 }));
+    ctx.setInfo(ctx.t('moves', { n: moves }));
   },
 };
 

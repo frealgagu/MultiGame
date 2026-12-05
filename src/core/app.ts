@@ -2,6 +2,8 @@ import { h, toast } from './dom';
 import { backupName, exportBackup, importBackup, pickBackupFile, saveBackupFile } from './backup';
 import { closeModal, isModalOpen, showModal } from './modal';
 import { isNative, isPlayStore } from './native';
+import { DEV_TAPS, devFlag, devPrefs, hideDev, setDevPrefs } from './dev';
+import { difficultyFor, scale, type Difficulty } from './difficulty';
 import { showTip, tipMode } from './tip';
 import { checkForUpdate, noteBlock, SITE } from './update';
 import { isNewer } from '../../tools/release-notes.mjs';
@@ -68,6 +70,7 @@ function route(): void {
     if (game) return renderGame(game);
   }
   if (page === 'settings') return renderSettings();
+  if (page === 'stats') return renderStats();
   navigatedInApp = false;
   renderMenu();
 }
@@ -78,7 +81,8 @@ function progressLabel(g: GameDef): string {
   const store = gameStore(g.id);
   if (g.mode === 'levels') {
     const unlocked = store.get('unlocked', 1);
-    return unlocked > 1 ? t('levelShort', { n: unlocked }) : '';
+    const medals = store.get<number[]>('medals', []).length;
+    return [unlocked > 1 ? t('levelShort', { n: unlocked }) : '', medals ? `🏅 ${medals}` : ''].filter(Boolean).join(' · ');
   }
   const best = store.get<number | null>('best', null);
   return best !== null ? t('best', { n: best }) : '';
@@ -144,7 +148,10 @@ function renderMenu(): void {
           h('h1', { class: 'logo' }, 'Multi', h('span', {}, 'Game')),
           h('p', { class: 'tagline' }, t('tagline')),
         ),
-        h('button', { class: 'icon-btn', 'aria-label': t('settings'), onclick: () => navigate('#/settings') }, '⚙️'),
+        h('div', { class: 'menu-actions' },
+          h('button', { class: 'icon-btn', 'aria-label': t('stats'), onclick: () => navigate('#/stats') }, '📊'),
+          h('button', { class: 'icon-btn', 'aria-label': t('settings'), onclick: () => navigate('#/settings') }, '⚙️'),
+        ),
       ),
       search,
       chips,
@@ -192,7 +199,8 @@ function renderSettings(): void {
           : null,
         h('button', { class: 'btn', onclick: showAbout }, `ℹ️ ${t('about')}`),
         deleteDataControl(),
-        h('p', { class: 'version' }, `MultiGame · ${t('version', { v: __APP_VERSION__ })}`),
+        devBox(),
+        versionLine(),
       ),
     ),
   );
@@ -392,6 +400,115 @@ function deleteDataControl(): HTMLElement {
   return wrap;
 }
 
+/** The version line; tapping it 7 times in a row reveals the developer options. */
+function versionLine(): HTMLElement {
+  let taps = 0;
+  let timer = 0;
+  return h('p', { class: 'version', onclick: () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (taps = 0), 1500);
+    if (++taps < DEV_TAPS || devPrefs().visible) return;
+    taps = 0;
+    setDevPrefs({ visible: true });
+    toast(`🛠️ ${t('devEnabled')}`);
+    renderSettings();
+  } }, `MultiGame · ${t('version', { v: __APP_VERSION__ })}`);
+}
+
+function devBox(): HTMLElement | null {
+  const prefs = devPrefs();
+  if (!prefs.visible) return null;
+  return h('section', { class: 'dev-box' },
+    h('h2', {}, `🛠️ ${t('devOptions')}`),
+    h('label', { class: 'setting' },
+      h('span', {}, t('devPickLevel')),
+      h('input', { type: 'checkbox', class: 'switch', checked: prefs.pickLevel, onchange: (e: Event) => {
+        setDevPrefs({ pickLevel: (e.target as HTMLInputElement).checked });
+        sessions.forEach((s) => s.refresh());
+      } }),
+    ),
+    h('button', { class: 'btn ghost', onclick: () => {
+      hideDev();
+      sessions.forEach((s) => s.refresh());
+      renderSettings();
+    } }, t('devHide')),
+  );
+}
+
+/* ------------------------------------------------------------- statistics */
+
+const fmtTime = (ms: number): string => {
+  const min = Math.floor(ms / 60000);
+  return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+};
+
+function renderStats(): void {
+  const rows = games.map((g) => {
+    const st = gameStore(g.id);
+    return {
+      g,
+      unlocked: st.get('unlocked', 1),
+      best: st.get<number | null>('best', null),
+      medals: st.get<number[]>('medals', []).length,
+      plays: st.get('plays', 0),
+      wins: st.get('wins', 0),
+      time: st.get('time', 0),
+    };
+  });
+  const sum = (f: (r: (typeof rows)[number]) => number) => rows.reduce((a, r) => a + f(r), 0);
+  const levelGames = rows.filter((r) => r.g.mode === 'levels');
+  const tile = (icon: string, value: string | number, label: string) =>
+    h('div', { class: 'stat-tile' }, h('span', { class: 'stat-icon' }, icon), h('strong', {}, String(value)), h('span', {}, label));
+
+  appRoot.replaceChildren(
+    h('div', { class: 'screen stats' },
+      h('header', { class: 'topbar' },
+        h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: goMenu }, '←'),
+        h('h1', {}, t('stats')),
+        h('span', { class: 'icon-btn ghost' }),
+      ),
+      h('div', { class: 'stats-body' },
+        h('div', { class: 'stat-tiles' },
+          tile('🎮', `${rows.filter((r) => r.plays > 0).length}/${rows.length}`, t('statGamesPlayed')),
+          tile('✅', sum((r) => (r.g.mode === 'levels' ? r.unlocked - 1 : 0)), t('statLevels')),
+          tile('🏅', sum((r) => r.medals), t('statMedals')),
+          tile('🏆', sum((r) => r.wins), t('statWins')),
+          tile('⏱️', fmtTime(sum((r) => r.time)), t('statTime')),
+          tile('🔝', Math.max(1, ...levelGames.map((r) => r.unlocked)), t('statHighest')),
+        ),
+        ...CATEGORIES.map((cat) => {
+          const list = rows.filter((r) => r.g.category === cat);
+          if (!list.length) return null;
+          return h('section', { class: 'stats-section' },
+            h('h2', {}, t(`cat.${cat}`)),
+            h('table', { class: 'stats-table' },
+              h('thead', {}, h('tr', {},
+                h('th', {}, ''),
+                h('th', {}, t('statProgress')),
+                h('th', {}, '🏅'),
+                h('th', {}, t('statPlayed')),
+                h('th', {}, '⏱️'),
+              )),
+              h('tbody', {}, list.map((r) => {
+                const tier = difficultyFor(r.unlocked).tier;
+                return h('tr', { onclick: () => navigate(`#/play/${r.g.id}`) },
+                  h('td', { class: 'stat-game' }, `${r.g.icon} ${gameName(r.g)}`),
+                  h('td', {}, r.g.mode === 'levels'
+                    ? h('span', {}, t('levelShort', { n: r.unlocked }), ' ', h('span', { class: `tier tier-${tier}` }, t(`tier.${tier}`)))
+                    : r.best !== null ? t('best', { n: r.best }) : '–'),
+                  h('td', {}, r.g.mode === 'levels' ? String(r.medals) : '–'),
+                  h('td', {}, String(r.plays)),
+                  h('td', {}, r.time ? fmtTime(r.time) : '–'),
+                );
+              })),
+            ),
+          );
+        }),
+      ),
+    ),
+  );
+}
+
 /* ------------------------------------------------------------ game screen */
 
 /**
@@ -408,6 +525,8 @@ interface Session {
   destroy(): void;
   /** True once the round ended (won or lost): such a session is not kept. */
   ended(): boolean;
+  /** Redraws the level bar (e.g. after a developer option changed). */
+  refresh(): void;
 }
 
 const sessions = new Map<string, Session>();
@@ -436,12 +555,25 @@ function renderGame(game: GameDef): void {
   };
 }
 
+/** What an interrupted game saves to continue later (see ctx.autosave). */
+interface Resume {
+  level: number;
+  /** Seed of the random deal (score games); level games are seeded by their level. */
+  seed: number;
+  state: unknown;
+  /** Play time of the round so far, in ms. */
+  time: number;
+}
+
+const AUTOSAVE_MS = 5000;
+const SCORE_DIFFICULTY: Difficulty = { tier: 'medium', d: 0.5, intro: false };
+
 function createSession(game: GameDef): Session {
   const store = gameStore(game.id);
   const tg = (key: string, params?: Record<string, string | number>) => translate(key, params, game.strings);
 
   const title = h('h1', {}, gameName(game));
-  const levelLabel = h('span', { class: 'level-label' });
+  const levelLabel = h('button', { class: 'level-label' });
   const prevBtn = h('button', { class: 'icon-btn small', 'aria-label': '-' }, '◀');
   const nextBtn = h('button', { class: 'icon-btn small', 'aria-label': '+' }, '▶');
   const levelBar = h('div', { class: 'levelbar' }, prevBtn, levelLabel, nextBtn);
@@ -490,6 +622,12 @@ function createSession(game: GameDef): Session {
   let clockBase = 0;
   let clockFrom = performance.now();
   let clockRunning = true;
+  /** Play time already added to the statistics, as a reading of elapsed(). */
+  let counted = 0;
+  /** Seed of the current round's random deal (score games). */
+  let seed = 0;
+  /** The game's autosave snapshot, if it has one. */
+  let snapshot: (() => unknown) | null = null;
 
   const isPaused = () => stopped || away || held || helpOpen || document.hidden;
   const syncClock = () => {
@@ -500,6 +638,29 @@ function createSession(game: GameDef): Session {
     clockRunning = run;
   };
   const elapsed = () => clockBase + (clockRunning ? performance.now() - clockFrom : 0);
+
+  /** Adds the play time since the last call to the game's statistics. */
+  const countTime = () => {
+    const e = elapsed();
+    if (e > counted) bump(store, 'time', Math.round(e - counted));
+    counted = e;
+  };
+
+  /** Saves the round in progress, so it continues if the app is closed abruptly. */
+  const saveNow = () => {
+    if (!alive) return;
+    countTime();
+    if (stopped || !snapshot) return;
+    let state: unknown;
+    try {
+      state = snapshot();
+    } catch (e) {
+      console.error(e);
+      return;
+    }
+    if (state === undefined) store.set('resume', null);
+    else store.set<Resume>('resume', { level, seed, state, time: Math.round(elapsed()) });
+  };
 
   const overlay = h('button', { class: 'resume-overlay' });
   const hold = (key: 'tapToStart' | 'tapToContinue') => {
@@ -517,28 +678,60 @@ function createSession(game: GameDef): Session {
   });
 
   const unmount = () => {
+    if (alive) countTime();
     alive = false;
     cleanups.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
     cleanups = [];
   };
 
   const updateLevelBar = () => {
+    levelLabel.disabled = !(game.mode === 'levels' && devFlag('pickLevel'));
+    levelLabel.classList.toggle('pickable', !levelLabel.disabled);
     if (game.mode !== 'levels') {
       const best = store.get<number | null>('best', null);
-      levelLabel.textContent = best !== null ? t('best', { n: best }) : '';
+      levelLabel.replaceChildren(best !== null ? t('best', { n: best }) : '');
       prevBtn.style.visibility = nextBtn.style.visibility = 'hidden';
       return;
     }
     const unlocked = store.get('unlocked', 1);
-    levelLabel.textContent = t('level', { n: level });
+    const tier = difficultyFor(level).tier;
+    levelLabel.replaceChildren(t('level', { n: level }), h('span', { class: `tier tier-${tier}` }, t(`tier.${tier}`)));
     prevBtn.disabled = level <= 1;
-    nextBtn.disabled = level >= unlocked;
+    nextBtn.disabled = level >= unlocked && !devFlag('pickLevel');
   };
   const setLevel = (n: number) => { level = n; store.set('level', level); };
   prevBtn.onclick = () => { if (level > 1) { setLevel(level - 1); mount(); } };
-  nextBtn.onclick = () => { if (level < store.get('unlocked', 1)) { setLevel(level + 1); mount(); } };
+  nextBtn.onclick = () => { if (level < store.get('unlocked', 1) || devFlag('pickLevel')) { setLevel(level + 1); mount(); } };
+  // Developer option: jump to any level.
+  levelLabel.onclick = () => {
+    if (levelLabel.disabled) return;
+    const input = h('input', { type: 'number', min: 1, value: level, class: 'level-input', inputmode: 'numeric' });
+    let close = () => {};
+    const go = () => {
+      const n = Math.floor(Number(input.value));
+      if (!(n >= 1)) return;
+      close();
+      setLevel(n);
+      mount();
+    };
+    input.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') go(); });
+    close = showModal(h('div', { class: 'release-notes' },
+      h('div', { class: 'help-icon' }, '🛠️'),
+      h('h2', {}, t('devGoToLevel')),
+      input,
+      h('div', { class: 'result-buttons' },
+        h('button', { class: 'btn primary', onclick: go }, t('devGo')),
+        h('button', { class: 'btn ghost', onclick: () => close() }, t('close')),
+      ),
+    ));
+    input.select();
+  };
 
-  function mount(retry = true): void {
+  /**
+   * Starts a round: `resume` continues an interrupted one. `retry` is false only for the second start that
+   * reserves the toolbar's space (see below), which repeats the same round.
+   */
+  function mount(resume: Resume | null = null, retry = true): void {
     unmount();
     closeModal();
     play.replaceChildren();
@@ -550,17 +743,31 @@ function createSession(game: GameDef): Session {
     stopped = false;
     held = false;
     realtime = false;
-    clockBase = 0;
+    snapshot = null;
+    clockBase = resume?.time ?? 0;
+    counted = clockBase;
     clockFrom = performance.now();
     clockRunning = true;
+    if (retry) {
+      seed = resume?.seed ?? Math.floor(Math.random() * 2 ** 32);
+      if (!resume) {
+        store.set('resume', null);
+        bump(store, 'plays');
+      }
+    }
     updateLevelBar();
+    const difficulty = game.mode === 'levels' ? difficultyFor(level) : SCORE_DIFFICULTY;
+    // Beyond the unlocked levels (only reachable with the developer option) nothing is unlocked or awarded.
+    const practice = game.mode === 'levels' && level > store.get('unlocked', 1);
     const myCleanups = cleanups;
     const ctx: GameContext = {
       game,
       root: play,
       lang: activeLang(),
       level: game.mode === 'levels' ? level : 1,
-      rng: game.mode === 'levels' ? createRng(`${game.id}#${level}`) : createRng(),
+      difficulty,
+      scale: (min, max) => scale(difficulty.d, min, max),
+      rng: game.mode === 'levels' ? createRng(`${game.id}#${level}`) : createRng(seed),
       store,
       get best() { return store.get<number>('best', 0); },
       t: tg,
@@ -577,13 +784,27 @@ function createSession(game: GameDef): Session {
       },
       win: (opts = {}) => {
         if (stopped || !alive) return;
+        countTime();
         stopped = true;
         syncClock();
-        const unlocked = store.get('unlocked', 1);
-        if (level + 1 > unlocked) store.set('unlocked', level + 1);
-        // Coming back from the menu after a win starts the next level.
+        store.set('resume', null);
         const won = level;
-        store.set('level', level + 1);
+        let medal = false;
+        if (!practice) {
+          bump(store, 'wins');
+          const unlocked = store.get('unlocked', 1);
+          if (level + 1 > unlocked) store.set('unlocked', level + 1);
+          // Coming back from the menu after a win starts the next level.
+          store.set('level', level + 1);
+          // A medal for each extreme level beaten (once per level).
+          if (difficulty.tier === 'extreme') {
+            const medals = store.get<number[]>('medals', []);
+            if (!medals.includes(level)) {
+              store.set('medals', [...medals, level]);
+              medal = true;
+            }
+          }
+        }
         playSfx('win');
         vibrate(40);
         setTimeout(() => {
@@ -591,8 +812,9 @@ function createSession(game: GameDef): Session {
           let close = () => {};
           close = showModal(
             h('div', { class: 'result' },
-              h('div', { class: 'result-icon' }, '🏆'),
+              h('div', { class: 'result-icon' }, medal ? '🏅' : '🏆'),
               h('h2', {}, t('levelComplete')),
+              medal ? h('p', { class: 'badge' }, t('medalWon')) : null,
               opts.text ? h('p', {}, opts.text) : null,
               h('div', { class: 'result-buttons' },
                 h('button', { class: 'btn primary', onclick: () => { close(); setLevel(won + 1); mount(); } }, t('next')),
@@ -607,8 +829,11 @@ function createSession(game: GameDef): Session {
       },
       gameOver: (opts = {}) => {
         if (stopped || !alive) return;
+        countTime();
         stopped = true;
         syncClock();
+        store.set('resume', null);
+        bump(store, opts.won ? 'wins' : 'losses');
         const score = opts.score;
         let isBest = false;
         if (score !== undefined) {
@@ -707,11 +932,15 @@ function createSession(game: GameDef): Session {
         });
       },
       alive: () => alive && myCleanups === cleanups,
+      saved: <T>() => resume?.state as T | undefined,
+      autosave: (fn) => { snapshot = fn; },
     };
     try {
       game.start(ctx);
     } catch (e) {
       console.error(e);
+      // A saved state that no longer fits the game: start the round afresh.
+      if (resume) return mount();
       play.append(h('p', { class: 'empty' }, String(e)));
     }
     // Games size their boards from the play area, which shrinks once tools are added:
@@ -719,17 +948,29 @@ function createSession(game: GameDef): Session {
     tools.style.minHeight = '';
     const used = tools.offsetHeight;
     toolbarHeight.set(game.id, used);
-    if (retry && Math.abs(used - reserved) > 1) return mount(false);
+    if (retry && Math.abs(used - reserved) > 1) return mount(resume ?? { level, seed, state: undefined, time: 0 }, false);
     // Real-time games wait for a tap, so nothing happens before the player is ready.
     if (realtime) hold('tapToStart');
   }
 
-  // Leaving the app (or locking the phone) pauses; real-time games then wait for a tap.
+  /** The round saved when the app was closed, if it belongs to this game's current level. */
+  const savedRound = (): Resume | null => {
+    const r = store.get<Resume | null>('resume', null);
+    if (!r || r.state === undefined || r.state === null) return null;
+    return game.mode !== 'levels' || r.level === level ? r : null;
+  };
+
+  // Leaving the app (or locking the phone) saves and pauses; real-time games then wait for a tap.
   const onVisibility = () => {
-    if (document.hidden && realtime && !stopped && !away && !held) hold('tapToContinue');
+    if (document.hidden) {
+      saveNow();
+      if (realtime && !stopped && !away && !held) hold('tapToContinue');
+    }
     syncClock();
   };
   document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', saveNow);
+  const timer = window.setInterval(() => { if (!away) saveNow(); }, AUTOSAVE_MS);
 
   let started = false;
   return {
@@ -738,24 +979,35 @@ function createSession(game: GameDef): Session {
       away = false;
       if (!started) {
         started = true;
-        mount();
+        mount(savedRound());
         if (!store.get('helpSeen', false)) {
           store.set('helpSeen', true);
           showHelp(() => syncClock());
         }
-      } else if (realtime && !stopped && !held) {
-        hold('tapToContinue');
+      } else {
+        updateLevelBar();
+        if (realtime && !stopped && !held) hold('tapToContinue');
       }
       syncClock();
     },
     hide() {
+      saveNow();
       away = true;
       syncClock();
     },
     destroy() {
+      saveNow();
       unmount();
+      clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', saveNow);
     },
     ended: () => stopped,
+    refresh: updateLevelBar,
   };
+}
+
+/** Adds `by` to a numeric counter of a game's statistics. */
+function bump(store: ReturnType<typeof gameStore>, key: string, by = 1): void {
+  store.set(key, store.get<number>(key, 0) + by);
 }

@@ -18,7 +18,7 @@ const game: GameDef = {
     pt: { name: 'Circuito', desc: 'Gire os fios hexagonais e acenda as lâmpadas', help: 'Toque em um hexágono para girar seus fios. A energia sai da pilha no centro.\nConecte todos os fios para que todas as lâmpadas acendam.', status: 'Lâmpadas: {a}/{b} · Movimentos: {m}' },
   },
   start(ctx) {
-    const R = Math.min(5, 1 + Math.floor((ctx.level + 2) / 4));
+    const R = ctx.scale(1, 5);
     const cells: [number, number][] = [];
     for (let q = -R; q <= R; q++) for (let r = -R; r <= R; r++) if (Math.abs(q + r) <= R) cells.push([q, r]);
     const index = new Map(cells.map(([q, r], i) => [`${q},${r}`, i]));
@@ -35,6 +35,12 @@ const game: GameDef = {
     const bulbs = solved.map((m, i) => i !== root && (m & (m - 1)) === 0);
     const totalBulbs = bulbs.filter(Boolean).length;
     let moves = 0;
+    const saved = ctx.saved<{ angle: number[]; moves: number }>();
+    if (saved) {
+      saved.angle.forEach((a, i) => { angle[i] = a; masks[i] = rotate(solved[i], 6, (a / 60) % 6); });
+      moves = saved.moves;
+    }
+    ctx.autosave(() => ({ angle, moves }));
 
     const size = 10;
     const px = (q: number, r: number) => ({ x: size * Math.sqrt(3) * (q + r / 2), y: size * 1.5 * r });

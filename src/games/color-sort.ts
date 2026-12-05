@@ -16,7 +16,7 @@ const game: GameDef = {
     pt: { name: 'Separe as cores', desc: 'Separe as bolas para cada tubo ter uma cor', help: 'Toque em um tubo para pegar a(s) bola(s) do topo e depois toque em outro tubo para soltá-las.\nSó dá para soltar em um tubo vazio ou sobre uma bola da mesma cor, e cada tubo comporta 4 bolas.\nVença quando cada tubo tiver uma só cor. Travou? Use Desfazer ou adicione um tubo extra.', moves: 'Movimentos: {n}', extra: '+ Tubo' },
   },
   start(ctx) {
-    const colors = Math.min(12, 3 + Math.floor((ctx.level - 1) / 2));
+    const colors = ctx.scale(3, 11);
     let tubes: number[][] = [];
     do {
       const balls = ctx.rng.shuffle(Array.from({ length: colors * CAP }, (_, i) => i % colors));
@@ -25,6 +25,9 @@ const game: GameDef = {
     tubes.push([], []);
     let sel = -1, moves = 0, extraUsed = false;
     const history: number[][][] = [];
+    const saved = ctx.saved<{ tubes: number[][]; moves: number; extraUsed: boolean }>();
+    if (saved) ({ tubes, moves, extraUsed } = saved);
+    ctx.autosave(() => ({ tubes, moves, extraUsed }));
 
     const wrap = h('div', { class: 'cs-wrap' });
     ctx.root.append(wrap);
@@ -83,13 +86,14 @@ const game: GameDef = {
         sel = -1;
         render();
       } });
-    ctx.addTool(ctx.t('extra'), (b) => {
+    const extraBtn = ctx.addTool(ctx.t('extra'), (b) => {
       if (extraUsed) return;
       extraUsed = true;
       tubes.push([]);
       b.disabled = true;
       render();
     });
+    extraBtn.disabled = extraUsed;
     render();
   },
 };

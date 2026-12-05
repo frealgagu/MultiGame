@@ -13,8 +13,8 @@ const game: GameDef = {
     pt: { name: 'Traço único', desc: 'Desenhe a figura sem levantar o dedo', help: 'Percorra todas as linhas da figura com um único traço, sem passar duas vezes pela mesma linha.\nComece em qualquer ponto e arraste pelas linhas. Se travar, use Desfazer ou Reiniciar.\nDica: se um ponto tem um número ímpar de linhas, comece por ele.', status: 'Linhas: {a}/{b}', stuck: 'Sem saída! Desfaça ou reinicie.' },
   },
   start(ctx) {
-    const n = Math.min(6, 3 + Math.floor((ctx.level - 1) / 6));
-    const target = Math.min(n * n * 2, 6 + ctx.level);
+    const n = ctx.scale(3, 6);
+    const target = ctx.scale(7, n * n * 2);
     const id = (x: number, y: number) => y * n + x;
     const ekey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
     const edges = new Set<string>();
@@ -127,6 +127,9 @@ const game: GameDef = {
     ctx.listen(root, 'pointerup', () => { dragging = false; });
 
     ctx.addTool('↶ ' + ctx.t('undo'), () => { if (trail.length > 1) trail.pop(); else trail = []; render(); });
+    const saved = ctx.saved<number[]>();
+    if (saved?.every((c) => nodes.includes(c))) trail = saved;
+    ctx.autosave(() => (trail.length > 1 ? trail : undefined));
     render();
   },
 };

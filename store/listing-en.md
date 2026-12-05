@@ -16,7 +16,7 @@ MultiGame
 36 logic, word, number, memory, arcade and card games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1162):
+**Full description** (max 4000 characters, this one has 1291):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -43,7 +43,7 @@ Snake, brick breaker, tap rush, stacking blocks and jump.
 Classic solitaire and FreeCell.
 
 ⭐ ENDLESS LEVELS
-The logic games have levels that are generated on their own and get harder as you go. The arcade games keep your best score.
+The logic games have levels that are generated on their own, in cycles of easy, medium, hard and extreme that get harder as you go. Beat the extreme ones to win 🏅 medals. The arcade games keep your best score, and your statistics show how you are doing.
 
 ✨ MADE WITH CARE
 • Works offline.
@@ -73,15 +73,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.1.0)
+## Release notes (v1.2.0)
 
 ```
 <en-US>
-• Leaving a game pauses it, and it continues where you left it.
-• Action games wait for a tap to start or continue.
-• Back up your progress to a file or as text, and open it on another device.
-• What's new for each version, in Settings.
-• ☕ Buy me a coffee: a voluntary tip.
-• The back button leaves the app in the background.
+• Levels in cycles of ten: easy, medium, hard and extreme. Each cycle is a little harder.
+• Beat an extreme level to win a 🏅 medal.
+• 📊 Statistics: your level in each game, medals, games played and time played.
+• Games are saved every few seconds: if the app closes suddenly, you continue where you were.
 </en-US>
 ```

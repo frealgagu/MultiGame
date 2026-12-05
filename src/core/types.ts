@@ -1,3 +1,5 @@
+import type { Difficulty } from './difficulty';
+
 export type Lang = 'en' | 'es' | 'fr' | 'pt';
 export const LANGS: Lang[] = ['en', 'es', 'fr', 'pt'];
 
@@ -50,6 +52,10 @@ export interface GameContext {
   readonly lang: Lang;
   /** Current level (1-based). Always 1 for score-based games. */
   readonly level: number;
+  /** Difficulty of the level (see core/difficulty.ts). Score games get a fixed medium one. */
+  readonly difficulty: Difficulty;
+  /** A value between `min` (easiest) and `max` (hardest) for this level's difficulty, rounded. */
+  scale(min: number, max: number): number;
   /** Seeded with game id + level for level games, so a level is always the same. */
   readonly rng: Rng;
   /** Per-game persistent storage. */
@@ -87,6 +93,16 @@ export interface GameContext {
   onDirection(el: HTMLElement | SVGElement, fn: (dir: Dir) => void): void;
   /** True until the game is left or restarted. */
   alive(): boolean;
+  /**
+   * The state saved by `autosave` when the game was interrupted (the app closed or was killed), for the same
+   * level (and the same random deal in score games). Undefined when starting afresh.
+   */
+  saved<T>(): T | undefined;
+  /**
+   * Registers what to save so an interrupted game can continue: the app calls `snapshot` every few seconds and
+   * when the game is paused or left. The value must be JSON. Return undefined when there is nothing to keep.
+   */
+  autosave(snapshot: () => unknown): void;
 }
 
 export interface GameDef {

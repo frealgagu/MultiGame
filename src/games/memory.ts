@@ -16,7 +16,7 @@ const game: GameDef = {
     pt: { name: 'Pares', desc: 'Vire as cartas e encontre os pares', help: 'Toque em duas cartas para virá-las. Se forem iguais, ficam viradas para cima; se não, voltam.\nEncontre todos os pares com o menor número de jogadas.', status: 'Jogadas: {m} · Pares: {a}/{b}' },
   },
   start(ctx) {
-    const [cols, rows] = LAYOUTS[Math.min(LAYOUTS.length - 1, Math.floor((ctx.level - 1) / 2))];
+    const [cols, rows] = LAYOUTS[ctx.scale(0, LAYOUTS.length - 1)];
     const pairs = (cols * rows) / 2;
     const faces = ctx.rng.shuffle(EMOJIS.slice()).slice(0, pairs);
     const deck = ctx.rng.shuffle([...faces, ...faces]);
@@ -36,6 +36,13 @@ const game: GameDef = {
       return c;
     });
     ctx.root.append(board);
+
+    const saved = ctx.saved<{ matched: boolean[]; moves: number }>();
+    if (saved && saved.matched.length === deck.length) {
+      moves = saved.moves;
+      saved.matched.forEach((m, i) => { if (m) { matched[i] = true; cards[i].classList.add('open', 'matched'); } });
+    }
+    ctx.autosave(() => (moves ? { matched, moves } : undefined));
 
     const status = () => ctx.setInfo(ctx.t('status', { m: moves, a: matched.filter(Boolean).length / 2, b: pairs }));
 

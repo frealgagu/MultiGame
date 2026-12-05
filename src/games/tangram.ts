@@ -123,7 +123,9 @@ const game: GameDef = {
   },
   start(ctx) {
     const VW = 12, TOP = 8.2, VH = 20.5;
-    const onlyRight = ctx.level <= 6;
+    const { d } = ctx.difficulty;
+    const onlyRight = d < 0.3;
+    const fixed = d < 0.12;
     const sol = generate(ctx.rng, onlyRight, 9, 7);
     const solPolys = sol.map((s, i) => world(i, s));
     const all = solPolys.flat();
@@ -136,9 +138,12 @@ const game: GameDef = {
     const slots: V[] = [{ x: 3, y: 10.8 }, { x: 9, y: 10.8 }, { x: 2.4, y: 14.8 }, { x: 2.6, y: 18.3 }, { x: 9.2, y: 18.3 }, { x: 6, y: 15 }, { x: 9.4, y: 14.8 }];
     const states: St[] = sol.map((s, i) => ({
       x: slots[i].x, y: slots[i].y,
-      r: ctx.level <= 3 ? s.r : ctx.rng.int(0, 7),
-      f: ctx.level <= 3 ? s.f : false,
+      r: fixed ? s.r : ctx.rng.int(0, 7),
+      f: fixed ? s.f : false,
     }));
+    const saved = ctx.saved<St[]>();
+    if (saved?.length === states.length) saved.forEach((s, i) => Object.assign(states[i], s));
+    ctx.autosave(() => states);
 
     const root = svg('svg', { viewBox: `0 0 ${VW} ${VH}`, class: 'svg-board' });
     root.style.cssText = `width:min(100%,520px);max-height:100%;aspect-ratio:${VW}/${VH}`;

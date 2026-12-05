@@ -20,8 +20,8 @@ const apply = (a: Num, b: Num, op: Op): Num | null => {
 };
 const show = (x: Num) => (x.d === 1 ? String(x.n) : `${x.n}/${x.d}`);
 
-/** Returns an expression reaching the target, or null. */
-function solve(items: { v: Num; e: string }[], target: number): string | null {
+/** Returns an expression reaching the target, or null. `whole`: only whole intermediate results. */
+function solve(items: { v: Num; e: string }[], target: number, whole = false): string | null {
   if (items.length === 1) return items[0].v.d === 1 && items[0].v.n === target ? items[0].e : null;
   for (let i = 0; i < items.length; i++) for (let j = 0; j < items.length; j++) {
     if (i === j) continue;
@@ -29,8 +29,8 @@ function solve(items: { v: Num; e: string }[], target: number): string | null {
     for (const op of ['+', '−', '×', '÷'] as Op[]) {
       if ((op === '+' || op === '×') && i > j) continue;
       const v = apply(items[i].v, items[j].v, op);
-      if (!v) continue;
-      const r = solve([...rest, { v, e: `(${items[i].e} ${op} ${items[j].e})` }], target);
+      if (!v || (whole && v.d !== 1)) continue;
+      const r = solve([...rest, { v, e: `(${items[i].e} ${op} ${items[j].e})` }], target, whole);
       if (r) return r;
     }
   }
@@ -49,13 +49,17 @@ const game: GameDef = {
     pt: { name: 'Chegue a 24', desc: 'Combine quatro números para chegar ao alvo', help: 'Use os quatro números uma única vez com +, −, × e ÷ para chegar ao alvo.\nToque em um número, depois em uma operação e depois em outro número: os dois são trocados pelo resultado. Continue até sobrar um número.', goal: 'Faça {n}', solution: 'Solução: {s}' },
   },
   start(ctx) {
-    const target = ctx.level <= 10 ? 24 : ctx.rng.pick([10, 12, 18, 20, 24, 30, 36, 42, 48]);
-    const max = ctx.level <= 5 ? 9 : 13;
+    const { d, tier } = ctx.difficulty;
+    const target = d < 0.4 ? 24 : ctx.rng.pick([10, 12, 18, 20, 24, 30, 36, 42, 48]);
+    const max = d < 0.3 ? 9 : 13;
     let start: number[] = [];
     let solution: string | null = null;
-    while (!solution) {
+    for (let tries = 0; !solution; tries++) {
       start = Array.from({ length: 4 }, () => ctx.rng.int(1, max));
-      solution = solve(start.map((n) => ({ v: frac(n), e: String(n) })), target);
+      const items = start.map((n) => ({ v: frac(n), e: String(n) }));
+      solution = solve(items, target);
+      // Extreme levels need a fraction along the way: no solution using whole numbers only.
+      if (solution && tier === 'extreme' && tries < 400 && solve(items, target, true)) solution = null;
     }
 
     let cards: Num[] = [];
@@ -69,6 +73,7 @@ const game: GameDef = {
     ctx.root.append(h('div', { class: 'stack' }, h('div', { class: 'big-text' }, '🎯 ' + ctx.t('goal', { n: target })), cardsEl, opsEl));
 
     const reset = () => { cards = start.map((n) => frac(n)); history = []; pick = -1; op = null; render(); };
+    ctx.autosave(() => (history.length ? { cards, history } : undefined));
 
     function tapCard(i: number) {
       if (pick < 0 || op === null) { pick = pick === i ? -1 : i; op = null; ctx.sfx('tap'); render(); return; }
@@ -97,6 +102,8 @@ const game: GameDef = {
     ctx.addTool('↶ ' + ctx.t('undo'), () => { if (history.length) { cards = history.pop()!; pick = -1; op = null; render(); } });
     ctx.addTool('💡 ' + ctx.t('hint'), () => ctx.setInfo(ctx.t('solution', { s: solution!.replace(/^\((.*)\)$/, '$1') })));
     reset();
+    const saved = ctx.saved<{ cards: Num[]; history: Num[][] }>();
+    if (saved && saved.cards.length > 1) { cards = saved.cards; history = saved.history; render(); }
   },
 };
 

@@ -98,8 +98,10 @@ const game: GameDef = {
     }
 
     ctx.onDirection(ctx.root, move);
-    spawn();
-    spawn();
+    const saved = ctx.saved<{ grid: number[]; score: number; reached: boolean }>();
+    if (saved?.grid.length === grid.length) ({ grid, score, reached } = saved);
+    else { spawn(); spawn(); }
+    ctx.autosave(() => (score ? { grid, score, reached } : undefined));
     render();
   },
 };

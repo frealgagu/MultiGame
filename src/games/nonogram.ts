@@ -24,7 +24,8 @@ const game: GameDef = {
     pt: { name: 'Nonograma', desc: 'Pinte casas pelas pistas e revele um desenho', help: 'Os números de cada linha e coluna indicam o tamanho dos blocos pintados, em ordem, com pelo menos uma casa vazia entre blocos.\nToque ou arraste para pintar. Mude para o modo ✕ para marcar casas que você sabe que estão vazias. Cumpra todas as pistas para vencer.', paint: 'Pintar', mark: 'Marcar ✕' },
   },
   start(ctx) {
-    const n = ctx.level <= 3 ? 5 : ctx.level <= 8 ? 7 : ctx.level <= 15 ? 10 : 12;
+    const { d } = ctx.difficulty;
+    const n = d < 0.15 ? 5 : d < 0.4 ? 7 : d < 0.65 ? 10 : 12;
     // Random picture with a little smoothing so it has shapes rather than noise.
     let pic = Array.from({ length: n * n }, () => ctx.rng.chance(0.58));
     pic = pic.map((v, i) => {
@@ -39,6 +40,9 @@ const game: GameDef = {
     const maxCol = Math.max(...colClues.map((c) => c.length));
 
     const state = new Array(n * n).fill(0); // 0 empty, 1 filled, 2 marked
+    const saved = ctx.saved<number[]>();
+    if (saved?.length === state.length) saved.forEach((v, i) => (state[i] = v));
+    ctx.autosave(() => (state.some(Boolean) ? state : undefined));
     let markMode = false;
 
     const W = (ctx.root.clientWidth || 360) - 10;

@@ -4,10 +4,18 @@ import { makeBoard } from './shared';
 
 interface Shape { n: number; bw: number; bh: number }
 
-function shapeFor(level: number): Shape {
-  if (level <= 3) return { n: 4, bw: 2, bh: 2 };
-  if (level <= 8) return { n: 6, bw: 3, bh: 2 };
+/** 4×4 for the first levels, 6×6 for easy ones and 9×9 from medium on. */
+function shapeFor(d: number): Shape {
+  if (d < 0.12) return { n: 4, bw: 2, bh: 2 };
+  if (d < 0.32) return { n: 6, bw: 3, bh: 2 };
   return { n: 9, bw: 3, bh: 3 };
+}
+
+/** Clues left: fewer as the difficulty grows (9×9: 36 at medium down to 24 at the top). */
+function givensFor(n: number, d: number): number {
+  if (n === 4) return 7;
+  if (n === 6) return Math.round(20 - ((d - 0.12) / 0.2) * 6);
+  return Math.round(36 - ((d - 0.32) / 0.68) * 12);
 }
 
 /** Counts solutions (up to `limit`) with a bitmask backtracking solver; fills `out` with the first. */
@@ -64,12 +72,11 @@ const game: GameDef = {
     pt: { name: 'Sudoku', desc: 'Posicione números, de 4×4 a 9×9', help: 'Preencha a grade para que cada linha, cada coluna e cada bloco contenha cada número uma única vez.\nSelecione uma casa e toque em um número. Ative Notas para anotar candidatos. Os níveis vão de 4×4 a 6×6 e 9×9.', left: 'Casas vazias: {n}' },
   },
   start(ctx) {
-    const s = shapeFor(ctx.level);
+    const s = shapeFor(ctx.difficulty.d);
     const { n, bw, bh } = s;
     const solution = new Array(n * n).fill(0);
     solve(new Array(n * n).fill(0), s, 1, ctx.rng, solution);
-    const givensTarget =
-      n === 4 ? 7 : n === 6 ? Math.max(14, 20 - (ctx.level - 4)) : Math.max(24, 40 - Math.floor((ctx.level - 9) * 1.5));
+    const givensTarget = givensFor(n, ctx.difficulty.d);
     const puzzle = solution.slice();
     for (const i of ctx.rng.shuffle([...puzzle.keys()])) {
       if (puzzle.filter(Boolean).length <= givensTarget) break;
@@ -82,6 +89,12 @@ const game: GameDef = {
     const notes: Set<number>[] = values.map(() => new Set());
     let sel = values.indexOf(0);
     let noteMode = false;
+    const saved = ctx.saved<{ values: number[]; notes: number[][] }>();
+    if (saved) {
+      saved.values.forEach((v, i) => { if (!puzzle[i]) values[i] = v; });
+      saved.notes.forEach((list, i) => list.forEach((v) => notes[i].add(v)));
+    }
+    ctx.autosave(() => ({ values, notes: notes.map((s) => [...s]) }));
 
     const { board, cs } = makeBoard(ctx.root, n, n, { gap: 1, reserveH: 120, max: 64 });
     board.classList.add('sudoku');

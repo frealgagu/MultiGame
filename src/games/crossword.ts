@@ -101,8 +101,8 @@ const game: GameDef = {
     pt: { name: 'Minicruzadinha', desc: 'Palavras cruzadas pequenas com dicas simples', help: 'Toque em uma casa para selecionar uma palavra e ler a dica no topo. Digite com o teclado; toque de novo na mesma casa para alternar entre horizontal e vertical.\nUse as setas ao lado da dica para pular entre palavras. Preencha toda a grade corretamente para vencer.', across: 'Horizontal', down: 'Vertical', wrong: 'Há letras erradas' },
   },
   start(ctx) {
-    const target = Math.min(8, 4 + Math.floor((ctx.level - 1) / 3));
-    const maxSize = Math.min(9, 6 + Math.floor((ctx.level - 1) / 4));
+    const target = ctx.scale(3, 8);
+    const maxSize = ctx.scale(6, 9);
     const words = build(getWords(ctx.lang), ctx.rng, target, maxSize);
     const cols = Math.max(...words.map((p) => p.x + (p.across ? p.entry.word.length : 1)));
     const rows = Math.max(...words.map((p) => p.y + (p.across ? 1 : p.entry.word.length)));
@@ -114,6 +114,8 @@ const game: GameDef = {
 
     let active = 0;
     let cursor: [number, number] = [words[0].x, words[0].y];
+    ctx.saved<string[][]>()?.forEach((row, y) => row.forEach((ch, x) => { if (typed[y]?.[x] !== undefined) typed[y][x] = ch; }));
+    ctx.autosave(() => typed);
 
     const clueEl = h('div', { class: 'cw-clue-text' });
     const banner = h('div', { class: 'cw-clue' },

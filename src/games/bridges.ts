@@ -18,9 +18,9 @@ const game: GameDef = {
   },
   start(ctx) {
     const rng = ctx.rng;
-    const W = Math.min(11, 6 + Math.floor((ctx.level - 1) / 4));
+    const W = ctx.scale(6, 11);
     const H = Math.min(13, W + 1);
-    const target = Math.min(Math.floor((W * H) / 4), 5 + ctx.level);
+    const target = Math.round(((W * H) / 4) * (0.55 + 0.45 * ctx.difficulty.d));
     const occ: string[][] = Array.from({ length: H }, () => Array(W).fill(''));
     const islands: Island[] = [];
     const at = new Map<string, number>();
@@ -75,6 +75,8 @@ const game: GameDef = {
 
     const bridges = new Map<string, number>();
     const bkey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+    for (const [k, n] of ctx.saved<[string, number][]>() ?? []) bridges.set(k, n);
+    ctx.autosave(() => [...bridges].filter(([, n]) => n));
     const cellsBetween = (a: number, b: number) => {
       const A = islands[a], B = islands[b], out: string[] = [];
       const dx = Math.sign(B.x - A.x), dy = Math.sign(B.y - A.y);

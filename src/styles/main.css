@@ -475,3 +475,37 @@ button:disabled { opacity: 0.35; cursor: default; }
 .tip-btn { border-color: var(--warn); }
 a.btn { text-decoration: none; display: flex; align-items: center; justify-content: center; color: inherit; }
 .release-notes > *, .backup > *, .tip > * { flex-shrink: 0; }
+
+/* Difficulty badges */
+.level-label { border: none; background: none; font: inherit; font-weight: 700; color: var(--c); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 2px 6px; border-radius: 8px; }
+.level-label:disabled { opacity: 1; cursor: default; }
+.level-label.pickable { outline: 1px dashed var(--muted); cursor: pointer; }
+.tier { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #fff; letter-spacing: 0.2px; }
+.tier-easy { background: #2fb67c; }
+.tier-medium { background: #e2a41c; }
+.tier-hard { background: #ee7a2f; }
+.tier-extreme { background: #e0445a; }
+.level-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.4rem; text-align: center; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+
+/* Menu header buttons */
+.menu-actions { display: flex; gap: 8px; }
+
+/* Developer options */
+.dev-box { border: 1px dashed var(--muted); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.dev-box h2 { font-size: 1rem; margin: 0; }
+.version { cursor: default; user-select: none; -webkit-user-select: none; }
+
+/* Statistics */
+.stats-body { padding: 10px 14px 24px; overflow-y: auto; flex: 1; }
+.stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat-tile { background: var(--panel); border-radius: 12px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: 11px; color: var(--muted); }
+.stat-tile strong { font-size: 1.15rem; color: var(--text); }
+.stat-icon { font-size: 20px; }
+.stats-section h2 { font-size: 15px; color: var(--muted); margin: 18px 0 6px; }
+.stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.stats-table th { color: var(--muted); font-weight: 600; font-size: 11px; text-align: right; padding: 0 4px 4px; }
+.stats-table td { padding: 7px 4px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.stats-table th:first-child, .stats-table td:first-child { text-align: left; }
+.stats-table tbody tr { cursor: pointer; }
+.stat-game { white-space: normal !important; }
+.stats-table .tier { font-size: 10px; padding: 1px 5px; }

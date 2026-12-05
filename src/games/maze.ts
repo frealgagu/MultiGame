@@ -17,9 +17,9 @@ const game: GameDef = {
     pt: { name: 'Labirinto', desc: 'Encontre a saída, às vezes no escuro', help: 'Leve a bola até a bandeira. Deslize (ou use as setas) para percorrer um corredor até o próximo cruzamento, ou arraste a bola com o dedo.\nNos níveis avançados o labirinto fica escuro: você só vê o que está perto.', status: 'Tempo: {t}' },
   },
   start(ctx) {
-    const W = Math.min(18, 5 + ctx.level);
+    const W = ctx.scale(6, 18);
     const H = Math.min(26, Math.round(W * 1.4));
-    const dark = ctx.level >= 6 && ctx.level % 3 === 0;
+    const dark = ctx.difficulty.d >= 0.65;
     const open = new Array(W * H).fill(0);
     const seen = new Array(W * H).fill(false);
     const stack = [0];
@@ -71,6 +71,9 @@ const game: GameDef = {
 
     let pos = 0;
     const trail = [0];
+    const saved = ctx.saved<number[]>();
+    if (saved?.length && saved.every((c) => c >= 0 && c < W * H)) { trail.splice(0, 1, ...saved); pos = trail[trail.length - 1]; }
+    ctx.autosave(() => (trail.length > 1 ? trail : undefined));
     let busy = false;
     const t0 = ctx.now();
     const center = (c: number) => ({ x: (c % W) * S + 5, y: Math.floor(c / W) * S + 5 });

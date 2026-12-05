@@ -2,6 +2,12 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
+## v1.2.0 — Difficulty, medals and statistics
+- Levels now come in cycles of ten: easy, medium, hard and extreme (levels 1–10 are an introduction). Each cycle is a little harder than the last.
+- Beat an extreme level to win a 🏅 medal.
+- 📊 Statistics: your level in each game, medals, games played and time played.
+- Games are saved every few seconds: if the app closes suddenly, you continue where you were (except in action games).
+
 ## v1.1.0 — Pause and backups
 - Leaving a game pauses it: come back from the menu and it continues where you left it.
 - Action games (Snake, Brick Breaker, Stack…) wait for a tap to start or continue, also after leaving the app.

@@ -15,9 +15,9 @@ const game: GameDef = {
   },
   start(ctx) {
     const rng = ctx.rng;
-    const n = Math.min(7, 4 + Math.floor((ctx.level - 1) / 4));
+    const n = ctx.scale(4, 7);
     // Max 18 so that even a 2-cell group (9 + 9) can reach it.
-    const target = rng.int(10, Math.min(18, 11 + ctx.level));
+    const target = rng.int(10, ctx.scale(12, 18));
     // Partition the board into connected groups of 2-4 cells.
     const group = new Array(n * n).fill(-1);
     const groups: number[][] = [];
@@ -57,6 +57,9 @@ const game: GameDef = {
     const goal = target;
 
     const removed = new Array(n * n).fill(false);
+    const saved = ctx.saved<boolean[]>();
+    if (saved?.length === removed.length) saved.forEach((v, i) => (removed[i] = v));
+    ctx.autosave(() => (removed.some(Boolean) ? removed : undefined));
     let selected: number[] = [];
     const sumEl = h('div', { class: 'pill' });
     const { board, cs } = makeBoard(ctx.root, n, n, { gap: 6, reserveH: 120, max: 70 });

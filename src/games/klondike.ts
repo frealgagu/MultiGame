@@ -132,6 +132,9 @@ const game: GameDef = {
       moves = last.moves;
       render();
     });
+    const saved = ctx.saved<{ piles: Card[][]; moves: number }>();
+    if (saved?.piles.length === piles.length) { saved.piles.forEach((p, k) => (piles[k] = p)); moves = saved.moves; }
+    ctx.autosave(() => (moves ? { piles, moves } : undefined));
     ctx.timeout(0, render);
   },
 };

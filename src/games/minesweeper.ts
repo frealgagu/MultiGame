@@ -16,9 +16,9 @@ const game: GameDef = {
     pt: { name: 'Campo minado', desc: 'Limpe o campo sem pisar em uma mina', help: 'Toque em uma casa para revelá-la. Os números indicam quantas minas tocam essa casa (incluindo diagonais).\nPressione e segure, ou mude para o modo 🚩, para pôr uma bandeira onde acha que há uma mina. Revele todas as casas seguras para vencer. O primeiro toque é sempre seguro.', mines: 'Minas: {n}', boom: 'Bum! Você pisou em uma mina.' },
   },
   start(ctx) {
-    const W = Math.min(10, 6 + Math.floor((ctx.level - 1) / 3));
-    const H = Math.min(14, W + 2 + Math.floor((ctx.level - 1) / 4));
-    const mines = Math.round(W * H * Math.min(0.2, 0.11 + ctx.level * 0.006));
+    const W = ctx.scale(6, 10);
+    const H = W + ctx.scale(2, 4);
+    const mines = Math.round(W * H * (0.11 + 0.09 * ctx.difficulty.d));
     const mine = new Array(W * H).fill(false);
     const open = new Array(W * H).fill(false);
     const flag = new Array(W * H).fill(false);
@@ -53,6 +53,12 @@ const game: GameDef = {
       return c;
     });
     ctx.root.append(board);
+    const saved = ctx.saved<{ mine: boolean[]; open: boolean[]; flag: boolean[] }>();
+    if (saved && saved.mine.length === mine.length) {
+      started = true;
+      saved.mine.forEach((v, i) => { mine[i] = v; open[i] = saved.open[i]; flag[i] = saved.flag[i]; });
+    }
+    ctx.autosave(() => (started && !over ? { mine, open, flag } : undefined));
     ctx.addTool('🚩', (b) => { flagMode = b.classList.contains('active'); }, { toggle: true });
 
     function place(safe: number) {

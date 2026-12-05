@@ -75,9 +75,12 @@ const game: GameDef = {
     pt: { name: 'Rainhas', desc: 'Uma coroa por linha, coluna e cor', help: 'Coloque uma 👑 em cada linha, cada coluna e cada região colorida.\nDuas coroas nunca podem se tocar, nem na diagonal.\nToque uma vez para marcar ✕, duas para pôr uma coroa e três para apagar.', status: 'Coroas: {a}/{b}' },
   },
   start(ctx) {
-    const n = Math.min(9, 5 + Math.floor((ctx.level - 1) / 4));
+    const n = ctx.scale(5, 9);
     const region = generate(n, ctx.rng);
     const state = new Array(n * n).fill(0); // 0 empty, 1 ✕, 2 queen
+    const saved = ctx.saved<number[]>();
+    if (saved?.length === state.length) saved.forEach((v, i) => (state[i] = v));
+    ctx.autosave(() => (state.some(Boolean) ? state : undefined));
     const { board, cs } = makeBoard(ctx.root, n, n, { gap: 0, max: 64 });
     const cells = state.map((_, i) => {
       const c = h('button', { class: 'cell qn-cell', onclick: () => { state[i] = (state[i] + 1) % 3; ctx.sfx('tap'); render(); } });

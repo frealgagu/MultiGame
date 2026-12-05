@@ -6,7 +6,9 @@ A collection of casual games (puzzles, logic, words, memory, arcade and cards) i
 - Available in **English, Spanish, French and Portuguese**. The language is taken from the browser or phone settings and can be changed in *Settings*.
 - Works offline. Progress, records and settings are stored locally on the device.
 - Dark and light themes, sound effects and vibration (both can be turned off).
-- Leaving a game pauses it until you come back; real-time games wait for a tap to start or continue.
+- Levels come in cycles of ten after a ten-level introduction: easy, medium, hard and extreme, each cycle a little harder up to level 51 (`src/core/difficulty.ts`). Beating an extreme level wins a medal.
+- Leaving a game pauses it until you come back; real-time games wait for a tap to start or continue. Puzzles, cards and 2048-style games are also saved every few seconds, so they survive the app being closed.
+- Statistics screen (level, medals, games played, time played) and developer options (tap the version line in *Settings* 7 times) with a level picker.
 - Progress backup (file or text), release notes in the app (*What's new*), and an optional tip (*Buy me a coffee*) in the Google Play app.
 - The website works offline and can be installed as an app (service worker and web manifest).
 
@@ -133,7 +135,7 @@ test/                unit tests (Vitest)
    - `start(ctx)`, which renders the game into `ctx.root`.
 2. Add it to the list in `src/games/index.ts`.
 
-The `GameContext` passed to `start` provides everything a game needs: the seeded random generator (`ctx.rng`), the current level, translations (`ctx.t`), the info line and toolbar, sounds, timers and loops that are cleaned up automatically, swipe and arrow-key input, and the end-of-game helpers: `ctx.win()` for level games and `ctx.gameOver({ score })` for score games.
+The `GameContext` passed to `start` provides everything a game needs: the seeded random generator (`ctx.rng`), the current level and its difficulty (`ctx.difficulty`, `ctx.scale(min, max)` to size the puzzle), saving and restoring an interrupted round (`ctx.autosave(snapshot)`, `ctx.saved()`), translations (`ctx.t`), the info line and toolbar, sounds, timers and loops that are cleaned up automatically, swipe and arrow-key input, and the end-of-game helpers: `ctx.win()` for level games and `ctx.gameOver({ score })` for score games.
 
 ## Translations
 

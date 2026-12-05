@@ -64,14 +64,18 @@ const game: GameDef = {
     pt: { name: 'Empurra caixas', desc: 'Empurre todas as caixas para o lugar', help: 'Mova-se deslizando, com as setas ou tocando em uma casa. Você pode empurrar caixas, mas nunca puxá-las, e só uma por vez.\nColoque cada caixa sobre um alvo ●. Use Desfazer se uma caixa travar em um canto.', moves: 'Movimentos: {n} · Caixas: {a}/{b}' },
   },
   start(ctx) {
-    const boxCount = ctx.level <= 3 ? 2 : ctx.level <= 10 ? 3 : 4;
-    const size = Math.min(10, 7 + Math.floor((ctx.level - 1) / 5));
+    const { d } = ctx.difficulty;
+    const boxCount = d < 0.3 ? 2 : d < 0.8 ? 3 : 4;
+    const size = ctx.scale(7, 10);
     const lv = generate(ctx.rng, boxCount, size);
     const { w } = lv;
     let player = lv.player;
     let boxes = lv.boxes.slice();
     let moves = 0;
     const history: { player: number; boxes: number[] }[] = [];
+    const saved = ctx.saved<{ player: number; boxes: number[]; moves: number }>();
+    if (saved?.boxes.length === boxes.length) ({ player, boxes, moves } = saved);
+    ctx.autosave(() => (moves ? { player, boxes, moves } : undefined));
 
     const cs = cellSize(ctx.root, lv.w, lv.h, 0, 0, 56);
     const board = h('div', { class: 'sk-board' });

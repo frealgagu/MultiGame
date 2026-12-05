@@ -16,7 +16,7 @@ MultiGame
 36 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 1226):
+**Full description** (max 4000 characters, this one has 1355):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -43,7 +43,7 @@ Serpiente, rompe ladrillos, toques rápidos, apila bloques y salta.
 Solitario clásico y FreeCell.
 
 ⭐ NIVELES SIN FIN
-Los juegos de lógica tienen niveles que se generan solos y se van poniendo más difíciles. Los de arcade guardan tu mejor marca.
+Los juegos de lógica tienen niveles que se generan solos, en ciclos de fácil, medio, difícil y extremo que se van poniendo más difíciles. Supera los extremos para ganar medallas 🏅. Los de arcade guardan tu mejor marca, y tus estadísticas muestran cómo vas.
 
 ✨ HECHO CON CARIÑO
 • Funciona sin internet.
@@ -123,15 +123,13 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.1.0)
+## Release notes (v1.2.0)
 
 ```
 <es-419>
-• Al salir de un juego queda en pausa y sigue donde lo dejaste.
-• Los juegos de acción esperan un toque para empezar o continuar.
-• Copia de seguridad del progreso: guárdala en un archivo o como texto y ábrela en otro dispositivo.
-• Novedades de cada versión en Ajustes.
-• ☕ Invítame un café: una propina voluntaria.
-• El botón atrás deja la app en segundo plano.
+• Niveles en ciclos de diez: fácil, medio, difícil y extremo. Cada ciclo es un poco más difícil.
+• Supera un nivel extremo para ganar una medalla 🏅.
+• 📊 Estadísticas: tu nivel en cada juego, medallas, partidas y tiempo de juego.
+• Las partidas se guardan cada pocos segundos: si la app se cierra de golpe, sigues donde ibas.
 </es-419>
 ```

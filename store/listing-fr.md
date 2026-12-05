@@ -16,7 +16,7 @@ MultiGame
 36 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 1320):
+**Full description** (max 4000 characters, this one has 1454):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -43,7 +43,7 @@ Serpent, casse-briques, tapotage rapide, empiler des blocs et sauter.
 Solitaire classique et FreeCell.
 
 ⭐ DES NIVEAUX SANS FIN
-Les jeux de logique ont des niveaux qui se créent tout seuls et deviennent de plus en plus difficiles. Les jeux d’arcade gardent votre meilleur score.
+Les jeux de logique ont des niveaux qui se créent tout seuls, par cycles facile, moyen, difficile et extrême, de plus en plus difficiles. Réussissez les extrêmes pour gagner des médailles 🏅. Les jeux d’arcade gardent votre meilleur score, et vos statistiques montrent où vous en êtes.
 
 ✨ FAIT AVEC SOIN
 • Fonctionne hors ligne.
@@ -73,15 +73,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.1.0)
+## Release notes (v1.2.0)
 
 ```
 <fr-FR>
-• Quitter un jeu le met en pause, et il reprend là où vous l’avez laissé.
-• Les jeux d’action attendent une touche pour commencer ou reprendre.
-• Sauvegardez votre progression dans un fichier ou en texte et ouvrez-la sur un autre appareil.
-• Les nouveautés de chaque version, dans les Réglages.
-• ☕ Offrez-moi un café : un pourboire volontaire.
-• Le bouton retour laisse l’app en arrière-plan.
+• Des niveaux par cycles de dix : facile, moyen, difficile et extrême. Chaque cycle est un peu plus difficile.
+• Réussissez un niveau extrême pour gagner une médaille 🏅.
+• 📊 Statistiques : votre niveau dans chaque jeu, vos médailles, vos parties et votre temps de jeu.
+• Les parties sont sauvegardées toutes les quelques secondes : si l’app se ferme brusquement, vous reprenez là où vous étiez.
 </fr-FR>
 ```

@@ -18,15 +18,17 @@ const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
 
 /** Screens captured for every language, in listing order: [file name, hash route, level]. */
+const VERSION = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
+
 const SHOTS = [
   ['1-menu', '#/', 0],
-  ['2-crossword', '#/play/crossword', 3],
-  ['3-pipes', '#/play/pipes', 6],
-  ['4-sudoku', '#/play/sudoku', 4],
+  ['2-crossword', '#/play/crossword', 13],
+  ['3-pipes', '#/play/pipes', 16],
+  ['4-sudoku', '#/play/sudoku', 13],
   ['5-klondike', '#/play/klondike', 0],
-  ['6-color-sort', '#/play/color-sort', 8],
+  ['6-color-sort', '#/play/color-sort', 12],
   ['7-2048', '#/play/2048', 0],
-  ['8-queens', '#/play/queens', 6],
+  ['8-queens', '#/play/queens', 13],
 ];
 
 const FEATURE = {
@@ -51,9 +53,10 @@ async function screenshots(browser, lang) {
   const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3 });
   for (const [name, route, level] of SHOTS) {
     await page.goto(BASE);
-    await page.evaluate(({ lang, route, level }) => {
+    await page.evaluate(({ lang, route, level, version }) => {
       localStorage.clear();
       localStorage.setItem('mg:settings', JSON.stringify({ lang, theme: 'dark', sound: false, vibration: false }));
+      localStorage.setItem('mg:seenVersion', JSON.stringify(version));
       const id = route.split('/')[2];
       if (id) {
         localStorage.setItem(`mg:game:${id}:helpSeen`, 'true');
@@ -63,11 +66,13 @@ async function screenshots(browser, lang) {
         }
       }
       // Some progress so the menu cards show it.
-      for (const [g, n] of [['sudoku', 12], ['pipes', 9], ['crossword', 5], ['nonogram', 7], ['queens', 4]]) {
+      for (const [g, n] of [['sudoku', 23], ['pipes', 14], ['crossword', 9], ['nonogram', 21], ['queens', 6]]) {
         localStorage.setItem(`mg:game:${g}:unlocked`, String(n));
       }
+      localStorage.setItem('mg:game:sudoku:medals', '[19,20]');
+      localStorage.setItem('mg:game:nonogram:medals', '[19]');
       localStorage.setItem('mg:game:2048:best', '5120');
-    }, { lang, route, level });
+    }, { lang, route, level, version: VERSION });
     await page.goto(BASE + route);
     await page.reload();
     await page.waitForTimeout(700);

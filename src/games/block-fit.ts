@@ -159,7 +159,10 @@ const game: GameDef = {
       move(ev);
     }
 
-    refill();
+    const saved = ctx.saved<{ grid: (string | null)[]; tray: (Piece | null)[]; score: number }>();
+    if (saved?.grid.length === grid.length) { saved.grid.forEach((v, i) => (grid[i] = v)); tray = saved.tray; score = saved.score; }
+    else refill();
+    ctx.autosave(() => (score ? { grid, tray, score } : undefined));
     renderTray();
     render();
   },

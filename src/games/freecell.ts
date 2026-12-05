@@ -1,5 +1,5 @@
 import type { GameDef } from '../core/types';
-import { deck, isRed, Table, type Card, type Pile } from './cards';
+import { cardId, deck, isRed, Table, type Card, type Pile } from './cards';
 
 // Pile indices.
 const CELL = 0, FOUND = 4, CASC = 8;
@@ -10,16 +10,32 @@ const game: GameDef = {
   category: 'cards',
   mode: 'levels',
   strings: {
-    en: { name: 'FreeCell', desc: 'Solitaire where every card is visible', help: 'Move all cards to the four foundations, by suit from Ace to King.\nIn the columns, stack cards in descending order with alternating colors. The four free cells (top left) can each hold one card. Any card can go to an empty column.\nYou can move several cards at once if you have enough free cells and empty columns. Tap a card to move it automatically, or drag it.', status: 'Moves: {m}' },
-    es: { name: 'FreeCell', desc: 'Solitario con todas las cartas a la vista', help: 'Lleva todas las cartas a las cuatro bases, por palo del As al Rey.\nEn las columnas, apila cartas en orden descendente alternando colores. Las cuatro celdas libres (arriba a la izquierda) guardan una carta cada una. Cualquier carta puede ir a una columna vacía.\nPuedes mover varias cartas a la vez si tienes suficientes celdas y columnas libres. Toca una carta para moverla automáticamente, o arrástrala.', status: 'Movimientos: {m}' },
-    fr: { name: 'FreeCell', desc: 'Solitaire où toutes les cartes sont visibles', help: "Placez toutes les cartes sur les quatre fondations, par couleur de l'As au Roi.\nDans les colonnes, empilez en ordre décroissant en alternant rouge et noir. Les quatre cellules libres (en haut à gauche) contiennent chacune une carte. N'importe quelle carte peut aller sur une colonne vide.\nVous pouvez déplacer plusieurs cartes si vous avez assez de cellules et de colonnes libres. Touchez une carte pour la déplacer automatiquement, ou faites-la glisser.", status: 'Coups : {m}' },
-    pt: { name: 'FreeCell', desc: 'Paciência com todas as cartas à vista', help: 'Leve todas as cartas para as quatro fundações, por naipe do Ás ao Rei.\nNas colunas, empilhe em ordem decrescente alternando cores. As quatro células livres (acima à esquerda) guardam uma carta cada. Qualquer carta pode ir para uma coluna vazia.\nVocê pode mover várias cartas de uma vez se tiver células e colunas livres suficientes. Toque em uma carta para movê-la automaticamente, ou arraste-a.', status: 'Jogadas: {m}' },
+    en: { name: 'FreeCell', desc: 'Solitaire where every card is visible', help: 'Move all cards to the four foundations, by suit from Ace to King.\nIn the columns, stack cards in descending order with alternating colors. The four free cells (top left) can each hold one card. Any card can go to an empty column.\nYou can move several cards at once if you have enough free cells and empty columns. Tap a card to move it automatically, or drag it.\nEasy levels start with the aces on the foundations; on extreme levels one free cell is locked.', status: 'Moves: {m}' },
+    es: { name: 'FreeCell', desc: 'Solitario con todas las cartas a la vista', help: 'Lleva todas las cartas a las cuatro bases, por palo del As al Rey.\nEn las columnas, apila cartas en orden descendente alternando colores. Las cuatro celdas libres (arriba a la izquierda) guardan una carta cada una. Cualquier carta puede ir a una columna vacía.\nPuedes mover varias cartas a la vez si tienes suficientes celdas y columnas libres. Toca una carta para moverla automáticamente, o arrástrala.\nEn los niveles fáciles los ases empiezan en las bases; en los extremos una celda libre está bloqueada.', status: 'Movimientos: {m}' },
+    fr: { name: 'FreeCell', desc: 'Solitaire où toutes les cartes sont visibles', help: "Placez toutes les cartes sur les quatre fondations, par couleur de l'As au Roi.\nDans les colonnes, empilez en ordre décroissant en alternant rouge et noir. Les quatre cellules libres (en haut à gauche) contiennent chacune une carte. N'importe quelle carte peut aller sur une colonne vide.\nVous pouvez déplacer plusieurs cartes si vous avez assez de cellules et de colonnes libres. Touchez une carte pour la déplacer automatiquement, ou faites-la glisser.\nAux niveaux faciles, les as commencent sur les fondations ; aux niveaux extrêmes, une cellule libre est verrouillée.", status: 'Coups : {m}' },
+    pt: { name: 'FreeCell', desc: 'Paciência com todas as cartas à vista', help: 'Leve todas as cartas para as quatro fundações, por naipe do Ás ao Rei.\nNas colunas, empilhe em ordem decrescente alternando cores. As quatro células livres (acima à esquerda) guardam uma carta cada. Qualquer carta pode ir para uma coluna vazia.\nVocê pode mover várias cartas de uma vez se tiver células e colunas livres suficientes. Toque em uma carta para movê-la automaticamente, ou arraste-a.\nNos níveis fáceis os ases começam nas fundações; nos extremos uma célula livre fica bloqueada.', status: 'Jogadas: {m}' },
   },
   start(ctx) {
     const cards = deck(ctx.rng);
     const piles: Card[][] = Array.from({ length: 16 }, () => []);
-    cards.forEach((c, i) => { c.up = true; piles[CASC + (i % 8)].push(c); });
+    const { d, tier } = ctx.difficulty;
+    // Easy deals start with the aces on the foundations; extreme ones have a free cell locked.
+    const easy = d < 0.35;
+    const locked = tier === 'extreme' ? 3 : -1;
+    let dealt = 0;
+    cards.forEach((c) => {
+      c.up = true;
+      if (easy && c.rank === 1) piles[FOUND + c.suit].push(c);
+      else piles[CASC + (dealt++ % 8)].push(c);
+    });
     let moves = 0;
+    const byId = new Map(cards.map((c) => [cardId(c), c]));
+    const saved = ctx.saved<{ piles: number[][]; moves: number }>();
+    if (saved) {
+      saved.piles.forEach((ids, p) => { piles[p] = ids.map((id) => byId.get(id)!); });
+      moves = saved.moves;
+    }
+    ctx.autosave(() => ({ piles: piles.map((p) => p.map(cardId)), moves }));
     const history: { piles: Card[][]; moves: number }[] = [];
     const snapshot = () => history.push({ piles: piles.map((p) => p.slice()), moves });
     const top = (p: number) => piles[p][piles[p].length - 1];
@@ -33,7 +49,7 @@ const game: GameDef = {
     };
     const validRun = (run: Card[]) => run.every((c, k) => !k || (isRed(c) !== isRed(run[k - 1]) && c.rank === run[k - 1].rank - 1));
     const capacity = (toEmpty: boolean) => {
-      const cells = [0, 1, 2, 3].filter((p) => !piles[p].length).length;
+      const cells = [0, 1, 2, 3].filter((p) => p !== locked && !piles[p].length).length;
       const empty = [8, 9, 10, 11, 12, 13, 14, 15].filter((p) => !piles[p].length).length - (toEmpty ? 1 : 0);
       return (cells + 1) * 2 ** Math.max(0, empty);
     };
@@ -43,7 +59,7 @@ const game: GameDef = {
     function legal(from: number, i: number, to: number): boolean {
       const run = piles[from].slice(i);
       const first = run[0];
-      if (isCell(to)) return run.length === 1 && !piles[to].length;
+      if (isCell(to)) return to !== locked && run.length === 1 && !piles[to].length;
       if (isFound(to)) return run.length === 1 && fitsFoundation(first, to);
       const t = top(to);
       if (run.length > capacity(!t)) return false;
@@ -105,7 +121,7 @@ const game: GameDef = {
     function render() {
       const g = table.gap, y2 = g * 2 + table.ch;
       const layout: Pile[] = [
-        ...[0, 1, 2, 3].map((k) => ({ cards: piles[CELL + k], x: table.col(k), y: g, fan: false })),
+        ...[0, 1, 2, 3].map((k) => ({ cards: piles[CELL + k], x: table.col(k), y: g, fan: false, label: CELL + k === locked ? '🔒' : undefined })),
         ...[0, 1, 2, 3].map((k) => ({ cards: piles[FOUND + k], x: table.col(4 + k), y: g, fan: false, label: 'A' })),
         ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => ({ cards: piles[CASC + k], x: table.col(k), y: y2, fan: true })),
       ];

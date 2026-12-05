@@ -1,5 +1,11 @@
 # Novidades
 
+## v1.2.0 — Dificuldade, medalhas e estatísticas
+- Os níveis agora vêm em ciclos de dez: fácil, médio, difícil e extremo (os níveis 1–10 são uma introdução). Cada ciclo é um pouco mais difícil que o anterior.
+- Vença um nível extremo para ganhar uma medalha 🏅.
+- 📊 Estatísticas: seu nível em cada jogo, medalhas, partidas jogadas e tempo de jogo.
+- As partidas são salvas a cada poucos segundos: se o app fechar de repente, você continua de onde estava (exceto nos jogos de ação).
+
 ## v1.1.0 — Pausa e cópias de segurança
 - Ao sair de um jogo ele fica pausado: volte pelo menu e continue de onde parou.
 - Os jogos de ação (Cobrinha, Quebra-tijolos, Empilhe…) esperam um toque para começar ou continuar, também ao sair do app.

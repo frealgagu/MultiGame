@@ -20,8 +20,8 @@ const game: GameDef = {
   },
   start(ctx) {
     const rng = ctx.rng;
-    const count = Math.min(26, 12 + ctx.level);
-    const diffs = Math.min(7, 3 + Math.floor((ctx.level - 1) / 3));
+    const count = ctx.scale(13, 26);
+    const diffs = ctx.scale(3, 7);
     const objs: Obj[] = [];
     for (let tries = 0; tries < 2000 && objs.length < count; tries++) {
       const s = rng.int(7, 12);
@@ -79,6 +79,14 @@ const game: GameDef = {
       if (found.size === diffs) ctx.win({ text: clock((ctx.now() - t0) / 1000) });
     }
     const status = () => ctx.setInfo(ctx.t('status', { a: found.size, b: diffs, t: clock((ctx.now() - t0) / 1000) }));
+    for (const i of ctx.saved<number[]>() ?? []) {
+      if (!diffIdx.includes(i) || found.has(i)) continue;
+      found.add(i);
+      for (const panelEl of [a, b]) {
+        panelEl.marks.append(svg('circle', { cx: objs[i].x, cy: objs[i].y, r: Math.max(objs[i].s, changed[i].s) * 0.7, fill: 'none', stroke: '#3ddc97', 'stroke-width': 1.2 }));
+      }
+    }
+    ctx.autosave(() => [...found]);
     ctx.every(1000, status);
     status();
   },

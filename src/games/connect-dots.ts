@@ -54,12 +54,14 @@ const game: GameDef = {
     pt: { name: 'Ligue os pontos', desc: 'Ligue as cores e preencha o tabuleiro', help: 'Arraste a partir de um ponto para traçar uma linha até o outro ponto da mesma cor.\nAs linhas não podem se cruzar. Ligue todos os pares e preencha todas as casas para vencer. Passar sobre uma linha a corta.', status: 'Pares: {a}/{b} · Preenchido: {p}%' },
   },
   start(ctx) {
-    const n = Math.min(10, 5 + Math.floor((ctx.level - 1) / 4));
+    const n = ctx.scale(5, 10);
     const W = n, H = n;
     const segs = generate(W, H, ctx.rng);
     const dots = new Map<number, number>(); // cell -> color index
     segs.forEach((s, k) => { dots.set(s[0], k); dots.set(s[s.length - 1], k); });
     const paths: number[][] = segs.map(() => []);
+    ctx.saved<number[][]>()?.forEach((p, k) => { if (k < paths.length) paths[k] = p; });
+    ctx.autosave(() => paths);
     const S = 10;
 
     const root = svg('svg', { viewBox: `0 0 ${W * S} ${H * S}`, class: 'svg-board' });
