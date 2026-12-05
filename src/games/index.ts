@@ -82,6 +82,7 @@ import paintMaze from './paint-maze';
 import catRooms from './cat-rooms';
 import waterDig from './water-dig';
 import mergeArmy from './merge-army';
+import candyRope from './candy-rope';
 import dominoes from './dominoes';
 
 /**
@@ -133,6 +134,7 @@ export const GAMES: GameDef[] = [
   iceSlide,
   paintMaze,
   waterDig,
+  candyRope,
   jigsaw,
   hanoi,
   carEscape,

@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 64):
 
 ```
-84 logic, word, memory, arcade, card and board games in one app.
+85 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1999):
+**Full description** (max 4000 characters, this one has 2011):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -31,7 +31,7 @@ Connect the dots, one stroke, pipes, bridges, mazes and circuits.
 Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop and cat rooms.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze and dig the water.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water and candy drop.
 
 🧠 MEMORY AND FOCUS
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
@@ -84,5 +84,6 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 • Cat Rooms: one cat per row, column and room, with three lives.
 • Paint Maze: roll the ball to paint every square of the maze.
 • Merge Army: buy troops, merge them into stronger ones and win the battle.
+• Candy Drop: cut the ropes so the candy falls into the frog’s mouth.
 </en-US>
 ```

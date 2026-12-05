@@ -2,11 +2,12 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
-## v1.4.0 — Four new games
+## v1.4.0 — Five new games
 - Dig the Water: dig through the dirt so the water reaches the pipe.
 - Cat Rooms: one cat per row, column and room, with three lives.
 - Paint Maze: roll the ball to paint every square of the maze.
 - Merge Army: buy troops, merge them into stronger ones and win the battle.
+- Candy Drop: cut the ropes so the candy falls into the frog’s mouth.
 
 ## v1.3.0 — 44 new games, favorites, achievements and hints
 - ⭐ Favorites: tap the star of a game to keep it at the top of the menu, or see only your favorites.

@@ -1,10 +1,11 @@
 # Novidades
 
-## v1.4.0 — Quatro jogos novos
+## v1.4.0 — Cinco jogos novos
 - Leve a água: cave a terra para a água chegar ao cano.
 - Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.
 - Pinte o labirinto: role a bola para pintar todas as casas.
 - Funda as tropas: compre tropas, funda-as em outras mais fortes e vença a batalha.
+- Doce pendurado: corte as cordas para o doce cair na boca do sapo.
 
 ## v1.3.0 — 44 jogos novos, favoritos, conquistas e dicas
 - ⭐ Favoritos: toque na estrela de um jogo para deixá-lo no topo do menu, ou veja só os seus favoritos.

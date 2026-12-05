@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 72):
 
 ```
-84 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
+85 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 2265):
+**Full description** (max 4000 characters, this one has 2282):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -31,7 +31,7 @@ Reliez les points, trait unique, tuyaux, ponts, labyrinthes et circuits.
 Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles, boucle et chambres à chats.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre et guide l’eau.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau et bonbon suspendu.
 
 🧠 MÉMOIRE ET ATTENTION
 Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon, chaîne mentale et test du chimpanzé.
@@ -84,5 +84,6 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 • Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
 • Labyrinthe à peindre : faites rouler la bille pour peindre toutes les cases.
 • Fusion de troupes : achetez des troupes, fusionnez-les en plus fortes et gagnez la bataille.
+• Bonbon suspendu : coupez les cordes pour que le bonbon tombe dans la bouche de la grenouille.
 </fr-FR>
 ```

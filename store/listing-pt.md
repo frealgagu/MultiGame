@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-84 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
+85 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
-**Full description** (max 4000 characters, this one has 2145):
+**Full description** (max 4000 characters, this one has 2161):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -31,7 +31,7 @@ Ligue os pontos, um só traço, canos, pontes, labirintos e circuitos.
 Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas, laço e quartos de gatos.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto e leve a água.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto, leve a água e doce pendurado.
 
 🧠 MEMÓRIA E ATENÇÃO
 Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão, corrente mental e teste do chimpanzé.
@@ -84,5 +84,6 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 • Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.
 • Pinte o labirinto: role a bola para pintar todas as casas.
 • Funda as tropas: compre tropas, funda-as em outras mais fortes e vença a batalha.
+• Doce pendurado: corte as cordas para o doce cair na boca do sapo.
 </pt-BR>
 ```

@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 73):
 
 ```
-84 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
+85 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 2154):
+**Full description** (max 4000 characters, this one has 2173):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -31,7 +31,7 @@ Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
 Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas, lazo y cuartos de gatos.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto y lleva el agua.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto, lleva el agua y caramelo colgante.
 
 🧠 MEMORIA Y ATENCIÓN
 Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón, cadena mental y test del chimpancé.
@@ -134,5 +134,6 @@ The translations of the names and descriptions are in the other listings.
 • Cuartos de gatos: un gato por fila, columna y cuarto, con tres vidas.
 • Pinta el laberinto: haz rodar la bola para pintar todas las casillas.
 • Fusiona tropas: compra tropas, fusiónalas en otras más fuertes y gana la batalla.
+• Caramelo colgante: corta las cuerdas para que el caramelo caiga en la boca de la rana.
 </es-419>
 ```

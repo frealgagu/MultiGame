@@ -1,10 +1,11 @@
 # Nouveautés
 
-## v1.4.0 — Quatre nouveaux jeux
+## v1.4.0 — Cinq nouveaux jeux
 - Guide l’eau : creusez la terre pour que l’eau arrive au tuyau.
 - Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
 - Labyrinthe à peindre : faites rouler la bille pour peindre toutes les cases.
 - Fusion de troupes : achetez des troupes, fusionnez-les en plus fortes et gagnez la bataille.
+- Bonbon suspendu : coupez les cordes pour que le bonbon tombe dans la bouche de la grenouille.
 
 ## v1.3.0 — 44 nouveaux jeux, favoris, succès et indices
 - ⭐ Favoris : touchez l’étoile d’un jeu pour le garder en haut du menu, ou ne voyez que vos favoris.
