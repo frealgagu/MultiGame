@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 73):
 
 ```
-58 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
+61 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 1740):
+**Full description** (max 4000 characters, this one has 1777):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -31,13 +31,13 @@ Reliez les points, trait unique, tuyaux, ponts, labyrinthes et circuits.
 Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel et hitori.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes et parking des couleurs.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs et portes de couleurs.
 
 🧠 MÉMOIRE ET ATTENTION
 Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon et chaîne mentale.
 
 🕹️ ARCADE
-Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon et blocs qui tombent.
+Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper et bulles.
 
 🃏 CARTES
 Solitaire classique, FreeCell, pyramide et Spider.
@@ -77,7 +77,8 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <fr-FR>
-• 22 nouveaux jeux : roue de lettres, mots mêlés, devine le mot, lettres mélangées, kakuro, calcudoku, gratte-ciel, hitori, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, tentes et arbres, glissade, puzzle, Simon, chaîne mentale, pyramide, Spider, blocs qui tombent, pluie de météores et vol en ballon.
+• 25 nouveaux jeux : flipper, bulles, blocs qui tombent, roue de lettres, portes de couleurs, parking des couleurs, pelotes, sortie de voitures, tours de Hanoï, mots mêlés, kakuro, Spider et bien d’autres.
+• ⭐ Favoris : marquez vos jeux d’une étoile pour les garder toujours en haut.
 • Tous avec des niveaux de difficulté, des médailles et la sauvegarde automatique.
 </fr-FR>
 ```

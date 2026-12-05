@@ -17,7 +17,7 @@ import { CATEGORIES, LANGS, type Category, type Dir, type GameContext, type Game
 let games: GameDef[] = [];
 let appRoot: HTMLElement;
 let teardown: (() => void) | null = null;
-let menuFilter: Category | 'all' = 'all';
+let menuFilter: Category | 'all' | 'fav' = 'all';
 let menuQuery = '';
 let navigatedInApp = false;
 
@@ -25,6 +25,31 @@ const gameStore = (id: string) => createStore(`game:${id}`);
 /** Toolbar height per game, so boards are sized knowing the space the tools will take. */
 const toolbarHeight = new Map<string, number>();
 const gameName = (g: GameDef) => translate('name', undefined, g.strings);
+const favorites = () => readJSON<string[]>('favorites', []);
+const isFavorite = (id: string) => favorites().includes(id);
+function toggleFavorite(id: string): boolean {
+  const list = favorites();
+  const on = !list.includes(id);
+  writeJSON('favorites', on ? [...list, id] : list.filter((x) => x !== id));
+  playSfx(on ? 'good' : 'tap');
+  return on;
+}
+/** Star button that adds a game to (or takes it out of) the favorites. */
+function favoriteButton(id: string, cls: string, onChange?: () => void): HTMLElement {
+  const btn = h('span', { class: cls, role: 'button', tabindex: 0 });
+  const paint = () => {
+    const on = isFavorite(id);
+    btn.textContent = on ? '★' : '☆';
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', t('addFavorite'));
+  };
+  const flip = (e: Event) => { e.stopPropagation(); e.preventDefault(); toggleFavorite(id); paint(); onChange?.(); };
+  btn.addEventListener('click', flip);
+  btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') flip(e); });
+  paint();
+  return btn;
+}
 
 export function startApp(root: HTMLElement, list: GameDef[]): void {
   appRoot = root;
@@ -94,22 +119,27 @@ function renderMenu(): void {
   const draw = () => {
     grid.replaceChildren();
     const q = menuQuery.trim().toLowerCase();
-    const cats = menuFilter === 'all' ? CATEGORIES : [menuFilter];
+    const matches = (g: GameDef) =>
+      !q || gameName(g).toLowerCase().includes(q) || translate('desc', undefined, g.strings).toLowerCase().includes(q);
+    const favs = favorites();
+    const favGames = favs.map((id) => games.find((g) => g.id === id)).filter((g): g is GameDef => !!g && matches(g));
+    const sections: [string, GameDef[]][] = [];
+    // Favorites come first in the full list, so they are always at hand.
+    if (menuFilter === 'fav' || (menuFilter === 'all' && !q)) sections.push([`⭐ ${t('favorites')}`, favGames]);
+    if (menuFilter !== 'fav') {
+      for (const cat of menuFilter === 'all' ? CATEGORIES : [menuFilter]) sections.push([t(`cat.${cat}`), games.filter((g) => g.category === cat && matches(g))]);
+    }
     let count = 0;
-    for (const cat of cats) {
-      const list = games.filter(
-        (g) =>
-          g.category === cat &&
-          (!q || gameName(g).toLowerCase().includes(q) || translate('desc', undefined, g.strings).toLowerCase().includes(q)),
-      );
+    for (const [title, list] of sections) {
       if (!list.length) continue;
       count += list.length;
       grid.append(
         h('section', { class: 'menu-section' },
-          h('h2', {}, t(`cat.${cat}`)),
+          h('h2', {}, title),
           h('div', { class: 'cards' },
             list.map((g) =>
               h('button', { class: `card cat-${g.category}`, onclick: () => { playSfx('tap'); navigate(`#/play/${g.id}`); } },
+                favoriteButton(g.id, 'card-fav', draw),
                 h('span', { class: 'card-icon' }, g.icon),
                 h('span', { class: 'card-name' }, gameName(g)),
                 h('span', { class: 'card-desc' }, translate('desc', undefined, g.strings)),
@@ -120,17 +150,17 @@ function renderMenu(): void {
         ),
       );
     }
-    if (!count) grid.append(h('p', { class: 'empty' }, t('noResults')));
+    if (!count) grid.append(h('p', { class: 'empty' }, menuFilter === 'fav' && !q ? t('noFavorites') : t('noResults')));
   };
 
   const chips = h('div', { class: 'chips' });
   const drawChips = () => {
     chips.replaceChildren(
-      ...(['all', ...CATEGORIES] as const).map((c) =>
+      ...(['all', 'fav', ...CATEGORIES] as const).map((c) =>
         h('button', {
           class: 'chip' + (menuFilter === c ? ' active' : ''),
           onclick: () => { menuFilter = c; drawChips(); draw(); },
-        }, c === 'all' ? t('all') : t(`cat.${c}`)),
+        }, c === 'all' ? t('all') : c === 'fav' ? `⭐ ${t('favorites')}` : t(`cat.${c}`)),
       ),
     );
   };
@@ -598,6 +628,7 @@ function createSession(game: GameDef): Session {
     h('header', { class: 'topbar' },
       h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: goMenu }, '←'),
       title,
+      favoriteButton(game.id, 'icon-btn fav-btn'),
       h('button', { class: 'icon-btn', 'aria-label': t('help'), onclick: () => showHelp() }, '?'),
       h('button', { class: 'icon-btn', 'aria-label': t('restart'), onclick: () => mount() }, '↻'),
     ),

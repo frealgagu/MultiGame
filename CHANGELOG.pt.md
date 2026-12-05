@@ -1,12 +1,13 @@
 # Novidades
 
-## v1.3.0 — 22 jogos novos
+## v1.3.0 — 25 jogos novos e favoritos
+- ⭐ Favoritos: toque na estrela de um jogo para deixá-lo no topo do menu, ou veja só os seus favoritos.
 - Palavras: Roda de letras, Caça-palavras, Adivinhe a palavra e Letras embaralhadas.
 - Números e lógica: Kakuro, Calcudoku, Arranha-céus e Hitori.
-- Quebra-cabeças: Torre de Hanói, Saída de carros, Novelos, Estacionamento de cores, Barracas e árvores, Deslize no gelo e Quebra-cabeça.
+- Quebra-cabeças: Torre de Hanói, Saída de carros, Novelos, Estacionamento de cores, Portas de cores, Barracas e árvores, Deslize no gelo e Quebra-cabeça.
 - Memória: Simão e Corrente mental.
 - Cartas: Pirâmide e Spider.
-- Arcade: Blocos que caem, Chuva de meteoros e Voo de balão.
+- Arcade: Pinball, Bolhas, Blocos que caem, Chuva de meteoros e Voo de balão.
 
 ## v1.2.0 — Dificuldade, medalhas e estatísticas
 - Os níveis agora vêm em ciclos de dez: fácil, médio, difícil e extremo (os níveis 1–10 são uma introdução). Cada ciclo é um pouco mais difícil que o anterior.

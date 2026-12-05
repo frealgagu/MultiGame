@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { cellsAt, fitsGate, generate as colorGates, reachable } from '../src/games/color-gates';
+import { cluster, floating } from '../src/games/bubbles';
+import { bounce, closest } from '../src/games/pinball';
 import { createRng } from '../src/core/rng';
 import { carCells, exitPath, generate as carEscape } from '../src/games/car-escape';
 import { cellsOf, clearLines, PIECES } from '../src/games/falling-blocks';
@@ -89,5 +92,41 @@ describe('word wheel', () => {
         placed.forEach((p) => expect(spellable(p.entry.word, pool)).toBe(true));
       }
     }
+  });
+});
+
+describe('color gates', () => {
+  it('builds boards that can be cleared one block at a time', () => {
+    for (let s = 0; s < 20; s++) {
+      const n = 4 + (s % 5);
+      const { gates, blocks } = colorGates(createRng(`cg${s}`), n, Math.min(2 + (s % 6), 2 * n - 2), 0.7, 4);
+      expect(blocks.length).toBeGreaterThan(1);
+      const left = blocks.slice();
+      // Blocks come out first to last; each one must reach its gate past the ones still on the board.
+      while (left.length) {
+        const b = left.shift()!;
+        const occ = new Set(left.flatMap((o) => cellsAt(o).map(([x, y]) => `${x},${y}`)));
+        const spots = [...reachable(b, b.x, b.y, occ, n).keys()].map((k) => k.split(',').map(Number));
+        expect(spots.some(([x, y]) => gates.some((g) => fitsGate(b, x, y, g, n)))).toBe(true);
+      }
+    }
+  });
+});
+
+describe('bubble shooter', () => {
+  it('finds same-colored groups and loose bubbles', () => {
+    const grid = { shift: 0, rows: [[0, 0, 1, -1, -1, -1, -1, -1, -1, -1], [-1, 0, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 2, -1, -1, -1, -1, -1, -1, -1, -1]] };
+    expect(cluster(grid, 0, 0).length).toBe(3);
+    grid.rows[0][0] = grid.rows[0][1] = grid.rows[1][1] = -1;
+    expect(floating(grid)).toEqual([[2, 1]]);
+  });
+});
+
+describe('pinball', () => {
+  it('bounces off moving surfaces', () => {
+    expect(bounce({ x: 0, y: 100 }, { x: 0, y: -1 }, { x: 0, y: 0 }, 0.5)).toEqual({ x: 0, y: -50 });
+    expect(bounce({ x: 0, y: -100 }, { x: 0, y: -1 }, { x: 0, y: 0 }, 0.5)).toEqual({ x: 0, y: -100 });
+    expect(bounce({ x: 0, y: 0 }, { x: 0, y: -1 }, { x: 0, y: -300 }, 0).y).toBe(-300);
+    expect(closest({ x: 5, y: 5 }, { x: 0, y: 0 }, { x: 10, y: 0 })).toEqual({ x: 5, y: 0 });
   });
 });

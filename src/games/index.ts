@@ -38,6 +38,7 @@ import hanoi from './hanoi';
 import carEscape from './car-escape';
 import yarn from './yarn';
 import parking from './parking';
+import colorGates from './color-gates';
 import memory from './memory';
 import spotDifference from './spot-difference';
 import stroop from './stroop';
@@ -53,6 +54,8 @@ import jump from './jump';
 import dodge from './dodge';
 import balloon from './balloon';
 import fallingBlocks from './falling-blocks';
+import pinball from './pinball';
+import bubbles from './bubbles';
 import klondike from './klondike';
 import freecell from './freecell';
 import pyramid from './pyramid';
@@ -102,6 +105,7 @@ export const GAMES: GameDef[] = [
   carEscape,
   yarn,
   parking,
+  colorGates,
   memory,
   spotDifference,
   stroop,
@@ -117,6 +121,8 @@ export const GAMES: GameDef[] = [
   dodge,
   balloon,
   fallingBlocks,
+  pinball,
+  bubbles,
   klondike,
   freecell,
   pyramid,

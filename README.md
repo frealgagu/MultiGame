@@ -2,12 +2,13 @@
 
 A collection of casual games (puzzles, logic, words, memory, arcade and cards) in a single app for the **web** and **Android**.
 
-- 58 games in 7 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
+- 61 games in 7 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
 - Available in **English, Spanish, French and Portuguese**. The language is taken from the browser or phone settings and can be changed in *Settings*.
 - Works offline. Progress, records and settings are stored locally on the device.
 - Dark and light themes, sound effects and vibration (both can be turned off).
 - Levels come in cycles of ten after a ten-level introduction: easy, medium, hard and extreme, each cycle a little harder up to level 51 (`src/core/difficulty.ts`). Beating an extreme level wins a medal.
 - Leaving a game pauses it until you come back; real-time games wait for a tap to start or continue. Puzzles, cards and 2048-style games are also saved every few seconds, so they survive the app being closed.
+- Favorites (the ☆ on each game) shown first in the menu and under their own filter.
 - Statistics screen (level, medals, games played, time played) and developer options (tap the version line in *Settings* 7 times) with a level picker.
 - Progress backup (file or text), release notes in the app (*What's new*), and an optional tip (*Buy me a coffee*) in the Google Play app.
 - The website works offline and can be installed as an app (service worker and web manifest).
@@ -19,9 +20,9 @@ A collection of casual games (puzzles, logic, words, memory, arcade and cards) i
 | Words | Hangman, Mini Crossword, Word Search, Guess the Word, Scrambled Words, Word Wheel |
 | Connect & paths | Dot Connect, One Stroke, Pipes, Bridges, Maze, Circuit |
 | Numbers & logic | Sudoku, 2048, Target Sum, Nonogram, Minesweeper, Make 24, Quick Math, Lights Out, Queens, Binary, Kakuro, Calcudoku, Skyscrapers, Hitori |
-| Puzzles | Block Fit, Unblock, Sliding Puzzle, Color Sort, Tangram, Box Pusher, Tents & Trees, Ice Slide, Jigsaw, Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort |
+| Puzzles | Block Fit, Unblock, Sliding Puzzle, Color Sort, Tangram, Box Pusher, Tents & Trees, Ice Slide, Jigsaw, Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort, Color Gates |
 | Memory & focus | Pairs, Spot the Difference, Color Clash, Grid Memory, Odd One Out, Simon, Mental Chain |
-| Arcade | Snake, Brick Breaker, Tap Rush, Stack, Sky Jump, Meteor Dodge, Balloon Flight, Falling Blocks |
+| Arcade | Snake, Brick Breaker, Tap Rush, Stack, Sky Jump, Meteor Dodge, Balloon Flight, Falling Blocks, Pinball, Bubble Shooter |
 | Cards | Solitaire (Klondike), FreeCell, Pyramid, Spider |
 
 ## Tech stack

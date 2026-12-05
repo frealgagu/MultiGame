@@ -24,7 +24,7 @@ interface Piece { shape: Shape; color: string }
 
 const game: GameDef = {
   id: 'block-fit',
-  icon: '🧱',
+  icon: '🟪',
   category: 'puzzle',
   mode: 'score',
   strings: {

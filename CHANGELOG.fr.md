@@ -1,12 +1,13 @@
 # Nouveautés
 
-## v1.3.0 — 22 nouveaux jeux
+## v1.3.0 — 25 nouveaux jeux et favoris
+- ⭐ Favoris : touchez l’étoile d’un jeu pour le garder en haut du menu, ou ne voyez que vos favoris.
 - Mots : Roue de lettres, Mots mêlés, Devine le mot et Lettres mélangées.
 - Chiffres et logique : Kakuro, Calcudoku, Gratte-ciel et Hitori.
-- Casse-têtes : Tours de Hanoï, Sortie de voitures, Pelotes, Parking des couleurs, Tentes et arbres, Glissade et Puzzle.
+- Casse-têtes : Tours de Hanoï, Sortie de voitures, Pelotes, Parking des couleurs, Portes de couleurs, Tentes et arbres, Glissade et Puzzle.
 - Mémoire : Simon et Chaîne mentale.
 - Cartes : Pyramide et Spider.
-- Arcade : Blocs qui tombent, Pluie de météores et Vol en ballon.
+- Arcade : Flipper, Bulles, Blocs qui tombent, Pluie de météores et Vol en ballon.
 
 ## v1.2.0 — Difficulté, médailles et statistiques
 - Les niveaux vont désormais par cycles de dix : facile, moyen, difficile et extrême (les niveaux 1 à 10 sont une introduction). Chaque cycle est un peu plus difficile que le précédent.

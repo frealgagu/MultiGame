@@ -6,6 +6,9 @@ export const COMMON: Record<Lang, Strings> = {
   en: {
     tagline: 'Puzzles, logic, words and arcade',
     all: 'All',
+    favorites: 'Favorites',
+    noFavorites: 'Tap the ☆ of a game to keep it here.',
+    addFavorite: 'Add to favorites',
     'cat.words': 'Words',
     'cat.connect': 'Connect & paths',
     'cat.numbers': 'Numbers & logic',
@@ -126,6 +129,9 @@ export const COMMON: Record<Lang, Strings> = {
   es: {
     tagline: 'Puzles, lógica, palabras y arcade',
     all: 'Todos',
+    favorites: 'Favoritos',
+    noFavorites: 'Toca la ☆ de un juego para tenerlo aquí.',
+    addFavorite: 'Agregar a favoritos',
     'cat.words': 'Palabras',
     'cat.connect': 'Conexión y caminos',
     'cat.numbers': 'Números y lógica',
@@ -246,6 +252,9 @@ export const COMMON: Record<Lang, Strings> = {
   fr: {
     tagline: 'Casse-têtes, logique, mots et arcade',
     all: 'Tous',
+    favorites: 'Favoris',
+    noFavorites: 'Touchez l’☆ d’un jeu pour le garder ici.',
+    addFavorite: 'Ajouter aux favoris',
     'cat.words': 'Mots',
     'cat.connect': 'Connexions et chemins',
     'cat.numbers': 'Chiffres et logique',
@@ -366,6 +375,9 @@ export const COMMON: Record<Lang, Strings> = {
   pt: {
     tagline: 'Quebra-cabeças, lógica, palavras e arcade',
     all: 'Todos',
+    favorites: 'Favoritos',
+    noFavorites: 'Toque na ☆ de um jogo para deixá-lo aqui.',
+    addFavorite: 'Adicionar aos favoritos',
     'cat.words': 'Palavras',
     'cat.connect': 'Conexões e caminhos',
     'cat.numbers': 'Números e lógica',

@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-58 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
+61 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 1661):
+**Full description** (max 4000 characters, this one has 1700):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -31,13 +31,13 @@ Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
 Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos e hitori.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos y parqueadero de colores.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores y puertas de colores.
 
 🧠 MEMORIA Y ATENCIÓN
 Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón y cadena mental.
 
 🕹️ ARCADE
-Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo y bloques que caen.
+Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo, bloques que caen, pinball y burbujas.
 
 🃏 CARTAS
 Solitario clásico, FreeCell, pirámide y Spider.
@@ -127,7 +127,8 @@ The translations of the names and descriptions are in the other listings.
 
 ```
 <es-419>
-• 22 juegos nuevos: rueda de letras, sopa de letras, adivina la palabra, letras revueltas, kakuro, calcudoku, rascacielos, hitori, torres de Hanói, salida de carros, ovillos, parqueadero de colores, tiendas y árboles, hielo resbaladizo, rompecabezas, Simón, cadena mental, pirámide, Spider, bloques que caen, lluvia de meteoritos y vuelo en globo.
+• 25 juegos nuevos: pinball, burbujas, bloques que caen, rueda de letras, puertas de colores, parqueadero de colores, ovillos, salida de carros, torres de Hanói, sopa de letras, kakuro, Spider y muchos más.
+• ⭐ Favoritos: marca tus juegos con la estrella para tenerlos siempre arriba.
 • Todos con niveles por dificultad, medallas y guardado automático.
 </es-419>
 ```
