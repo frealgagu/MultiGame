@@ -445,3 +445,33 @@ button:disabled { opacity: 0.35; cursor: default; }
 .about-ico { flex: none; width: 1.4em; text-align: center; }
 .about-list a { color: var(--accent); }
 .about .btn { width: 100%; }
+
+/* Real-time games wait behind this overlay until the player taps. */
+.resume-overlay {
+  position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; border: none; background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--text);
+  font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.resume-icon {
+  width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--c, var(--accent)); color: #fff; font-size: 30px; padding-left: 6px; box-shadow: var(--shadow);
+}
+
+/* What's new, update, backup and tip dialogs */
+.release-notes, .backup, .tip { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.release-notes h2, .backup h2, .tip h2 { margin: 0; }
+.release-notes .muted, .backup .muted, .tip .muted { color: var(--muted); line-height: 1.45; margin: 0; }
+.release-notes { max-height: 75vh; overflow-y: auto; }
+.note { text-align: left; border-top: 1px solid var(--line); padding-top: 8px; }
+.note h3 { font-size: 0.98rem; margin: 0 0 4px; }
+.note ul { margin: 0; padding-left: 1.2em; color: var(--muted); line-height: 1.45; font-size: 0.92rem; }
+.note li { margin: 3px 0; }
+.backup-buttons, .tip-options { display: flex; flex-direction: column; gap: 8px; }
+.backup-text {
+  width: 100%; box-sizing: border-box; resize: vertical; min-height: 70px; padding: 8px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 12px/1.4 ui-monospace, monospace;
+}
+.tip-msg { min-height: 1.2em; margin: 0; color: var(--muted); font-size: 0.92rem; }
+.tip-btn { border-color: var(--warn); }
+a.btn { text-decoration: none; display: flex; align-items: center; justify-content: center; color: inherit; }
+.release-notes > *, .backup > *, .tip > * { flex-shrink: 0; }

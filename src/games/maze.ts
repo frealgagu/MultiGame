@@ -72,7 +72,7 @@ const game: GameDef = {
     let pos = 0;
     const trail = [0];
     let busy = false;
-    const t0 = performance.now();
+    const t0 = ctx.now();
     const center = (c: number) => ({ x: (c % W) * S + 5, y: Math.floor(c / W) * S + 5 });
     const draw = () => {
       const p = center(pos);
@@ -88,7 +88,7 @@ const game: GameDef = {
       if (trail.length > 1 && trail[trail.length - 2] === pos) trail.pop();
       else trail.push(pos);
       draw();
-      if (pos === exit) ctx.win({ text: ctx.t('status', { t: clock((performance.now() - t0) / 1000) }) });
+      if (pos === exit) ctx.win({ text: ctx.t('status', { t: clock((ctx.now() - t0) / 1000) }) });
       return true;
     };
     const degree = (c: number) => [0, 1, 2, 3].filter((k) => open[c] & (1 << k)).length;
@@ -121,7 +121,7 @@ const game: GameDef = {
       if (dir !== undefined) step(dir);
     });
     ctx.listen(board, 'pointerup', () => { dragging = false; });
-    ctx.every(1000, () => ctx.setInfo(ctx.t('status', { t: clock((performance.now() - t0) / 1000) })));
+    ctx.every(1000, () => ctx.setInfo(ctx.t('status', { t: clock((ctx.now() - t0) / 1000) })));
     ctx.setInfo(ctx.t('status', { t: '0:00' }));
     draw();
   },

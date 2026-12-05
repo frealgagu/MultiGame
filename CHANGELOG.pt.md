@@ -1,0 +1,15 @@
+# Novidades
+
+## v1.1.0 — Pausa e cópias de segurança
+- Ao sair de um jogo ele fica pausado: volte pelo menu e continue de onde parou.
+- Os jogos de ação (Cobrinha, Quebra-tijolos, Empilhe…) esperam um toque para começar ou continuar, também ao sair do app.
+- Cópia de segurança do seu progresso em Configurações: salve em um arquivo ou copie como texto e abra em outro dispositivo.
+- Novidades: as notas de cada versão, em Configurações.
+- ☕ Me pague um café: uma gorjeta voluntária no app do Google Play. Não dá nada dentro do jogo. Obrigado!
+- Android: o botão voltar deixa o app em segundo plano em vez de fechá-lo.
+- Web: funciona sem internet e pode ser instalado como app.
+
+## v1.0.0 — Primeira versão
+- 36 jogos: palavras, caminhos, números e lógica, quebra-cabeças, memória, arcade e cartas.
+- Níveis sem fim que ficam cada vez mais difíceis.
+- Em português, espanhol, inglês e francês.

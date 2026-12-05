@@ -16,7 +16,7 @@ MultiGame
 36 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 1146):
+**Full description** (max 4000 characters, this one has 1226):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -47,7 +47,8 @@ Los juegos de lógica tienen niveles que se generan solos y se van poniendo más
 
 ✨ HECHO CON CARIÑO
 • Funciona sin internet.
-• Sin publicidad, sin compras y sin recoger datos personales.
+• Sin publicidad y sin recoger datos personales.
+• Si te gusta, puedes invitar un café a quien lo hace (opcional y sin ventajas en el juego).
 • Tu progreso se guarda solo en tu dispositivo.
 • Tema claro y oscuro, sonido y vibración opcionales.
 • En español, inglés, portugués y francés.
@@ -87,33 +88,50 @@ The listings in other languages (texts, screenshots and feature graphic) are in 
 - **App access:** All functionality is available without special access (there are no accounts or sign-in).
 - **Content rating** (IARC questionnaire): category *Game* (puzzle / casual).
   - Violence, fear, sexuality, crude language, drugs, alcohol and tobacco, gambling: **No**. The card games (solitaire, FreeCell) have no betting, money or prizes.
-  - User interaction, location sharing, user-generated content, purchases of digital goods: **No**.
-  - Expected result: for all ages (PEGI 3 / ESRB Everyone).
-- **Target audience:** 6–8, 9–12, 13–15, 16–17 and 18+. The Families policy applies, and the game meets it: it has no ads, no purchases and collects no data.
-  - «Could the listing unintentionally appeal to children?»: does not apply, because children are part of the audience.
+  - Purchases of digital goods: **Yes** (the optional tips). Loot boxes or other chance-based purchases: **No**. Trading items between players: **No**. Cash rewards or NFTs: **No**.
+  - User interaction, location sharing, user-generated content, Nazi symbols, terrorism, crime techniques: **No**.
+  - Expected result: for all ages (PEGI 3 / ESRB Everyone), with the «In-app purchases» notice.
+- **Target audience:** 13–15, 16–17 and 18+ (not children: the tips have no adult gate, so the Families policy must not apply).
+  - «Could the listing unintentionally appeal to children?»: **No**. They are logic, word, number and card games for a general audience.
 - **Data safety:**
   - Does it collect or share user data? **No.**
-  - Progress and preferences are saved only on the device (local storage of the web view).
+  - Progress and preferences are saved only on the device (local storage of the web view). A backup is a file or text that the player keeps; the game sends it nowhere.
+  - Tips are processed by Google Play: the app only receives the confirmation on the phone, and neither stores nor sends it.
+  - Account creation: the app does not allow users to create an account.
   - Encryption in transit: does not apply, because it sends no data.
   - Data deletion request: does not apply, because there is no data on servers. Uninstalling the app or using «Borrar progreso» in Settings deletes everything.
+- **Advertising ID:** No.
 - **Government app, financial features, health, news:** No.
-- **Permissions:** internet only (added by default by Capacitor; the app sends nothing).
+- **Permissions:** internet and network state, and Google Play billing (added by the billing library). No camera, microphone, location, contacts or storage.
+
+## In-app products (*Monetize with Play → Products → One-time products*)
+
+Create them with these exact IDs, as consumable one-time products (the app consumes them, so they can be bought again). They need the payments profile set up in Play Console.
+
+| ID | Name | Description | Price |
+|---|---|---|---|
+| `coffee` | Un café | Invita un café a quien hace el juego. No da nada dentro del juego. ¡Gracias! | US$0.99 |
+| `arepa` | Una arepa | Invita una arepa a quien hace el juego. No da nada dentro del juego. ¡Gracias! | US$2.99 |
+| `lunch` | Un almuerzo | Invita un almuerzo a quien hace el juego. No da nada dentro del juego. ¡Gracias! | US$4.99 |
+
+The translations of the names and descriptions are in the other listings.
 
 ## Upload a release
 
-1. Bump `version` in `package.json` (each upload needs a higher `versionCode`, computed as major·10000 + minor·100 + patch) and push to `main`.
-2. The *Deploy to GitHub Pages* workflow builds and signs the bundle with the upload key and publishes it at https://frealgagu.github.io/MultiGame/multigame.aab (it needs the `PLAY_UPLOAD_*` secrets, see the README).
+1. Push to `main`. Each upload needs a higher `versionCode` (major·10000 + minor·100 + patch): a version with new features is bumped by hand in `package.json` with its entry in every CHANGELOG; otherwise the workflow bumps the patch by itself.
+2. The *Publish the web and the Android app* workflow builds and signs the bundle with the upload key and publishes it at https://frealgagu.github.io/MultiGame/multigame.aab (it needs the `PLAY_UPLOAD_*` secrets, see the README).
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.0.0)
+## Release notes (v1.1.0)
 
 ```
 <es-419>
-• ¡Primera versión de MultiGame!
-• 36 juegos: palabras, caminos, números y lógica, puzles, memoria, arcade y cartas.
-• Niveles sin fin que se van poniendo más difíciles.
-• Sin publicidad, sin compras y sin internet.
-• En español, inglés, portugués y francés.
+• Al salir de un juego queda en pausa y sigue donde lo dejaste.
+• Los juegos de acción esperan un toque para empezar o continuar.
+• Copia de seguridad del progreso: guárdala en un archivo o como texto y ábrela en otro dispositivo.
+• Novedades de cada versión en Ajustes.
+• ☕ Invítame un café: una propina voluntaria.
+• El botón atrás deja la app en segundo plano.
 </es-419>
 ```

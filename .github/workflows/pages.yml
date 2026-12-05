@@ -1,7 +1,9 @@
 name: Publish the web and the Android app
 
 # On every push to main:
-#   - web: type-checks and builds the web app.
+#   - prepare: when the commit did not bump the version, bumps the patch (tools/auto-version.mjs) and pushes that
+#     commit, so every publish is a new version for the web, the APK update check and Google Play.
+#   - web: runs the tests and builds the web app.
 #   - android: builds the test APK (./multigame.apk) and, when the PLAY_UPLOAD_* secrets exist, the Google Play
 #     AAB (./multigame.aab) signed with the upload key.
 #   - deploy: publishes the web app and both Android files together on GitHub Pages.
@@ -20,25 +22,60 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  web:
+  # Pushes made with GITHUB_TOKEN do not start a new run: the jobs below check out the commit this job leaves.
+  prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - id: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898299+github-actions[bot]@users.noreply.github.com'
+          published=$(curl -fsS "https://frealgagu.github.io/MultiGame/version.json?t=$(date +%s)" | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>{try{console.log(JSON.parse(s).version??"")}catch{console.log("")}})' || true)
+          echo "Published version: ${published:-none}; package.json: $(node -p 'require("./package.json").version')"
+          next=$(node tools/auto-version.mjs "$published")
+          if [ -n "$next" ]; then
+            git add package.json package-lock.json CHANGELOG*.md
+            git commit -m "Automatic publish: version $next"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  web:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
+      # A fresh service worker cache for every publish.
+      - run: sha="${{ needs.prepare.outputs.sha }}"; sed -i -E "s/const CACHE = '([^']+)';/const CACHE = '\1-${sha::7}';/" dist/sw.js && grep -m1 "const CACHE" dist/sw.js
       - uses: actions/upload-artifact@v4
         with:
           name: web
           path: dist
 
   android:
+    needs: prepare
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -73,7 +110,8 @@ jobs:
       - run: |
           npm run android:apk
           cp android/app/build/outputs/apk/debug/app-debug.apk multigame.apk
-      # Google Play AAB, signed with the upload key (only when the secrets exist).
+      # Google Play AAB, signed with the upload key (only when the secrets exist). PLAY_STORE=1 builds the variant
+      # that is updated by the store (no APK update check) and offers tips through Google Play Billing.
       - env:
           KEYSTORE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
           MULTIGAME_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
@@ -83,6 +121,7 @@ jobs:
           if [ -z "$KEYSTORE_BASE64" ]; then echo "No upload key: the AAB is not built."; exit 0; fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/subida.keystore"
           export MULTIGAME_UPLOAD_KEYSTORE="$RUNNER_TEMP/subida.keystore"
+          PLAY_STORE=1 npm run android:sync
           (cd android && ./gradlew bundleRelease)
           cp android/app/build/outputs/bundle/release/app-release.aab multigame.aab
           rm "$RUNNER_TEMP/subida.keystore"
@@ -92,7 +131,7 @@ jobs:
           path: multigame.a*
 
   deploy:
-    needs: [web, android]
+    needs: [prepare, web, android]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

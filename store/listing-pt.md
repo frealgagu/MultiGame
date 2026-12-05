@@ -16,7 +16,7 @@ MultiGame
 36 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
 ```
 
-**Full description** (max 4000 characters, this one has 1107):
+**Full description** (max 4000 characters, this one has 1188):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -47,7 +47,8 @@ Os jogos de lógica têm níveis que se geram sozinhos e ficam mais difíceis. O
 
 ✨ FEITO COM CARINHO
 • Funciona sem internet.
-• Sem anúncios, sem compras e sem coletar dados pessoais.
+• Sem anúncios e sem coletar dados pessoais.
+• Se gostar, você pode pagar um café para quem faz o jogo (opcional e sem vantagens no jogo).
 • Seu progresso fica salvo só no seu dispositivo.
 • Tema claro e escuro, som e vibração opcionais.
 • Em português, espanhol, inglês e francês.
@@ -64,14 +65,23 @@ Os jogos de lógica têm níveis que se geram sozinhos e ficam mais difíceis. O
 
 Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `6-color-sort`, `7-2048` and `8-queens`. They are regenerated with `npm run build && node tools/store-assets.mjs pt`.
 
-## Release notes (v1.0.0)
+## In-app products (translation of each product's name and description)
+
+| ID | Name | Description |
+|---|---|---|
+| `coffee` | Um café | Pague um café para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
+| `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
+| `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
+
+## Release notes (v1.1.0)
 
 ```
 <pt-BR>
-• Primeira versão do MultiGame!
-• 36 jogos: palavras, caminhos, números e lógica, quebra-cabeças, memória, arcade e cartas.
-• Níveis sem fim que ficam cada vez mais difíceis.
-• Sem anúncios, sem compras e sem internet.
-• Em português, espanhol, inglês e francês.
+• Ao sair de um jogo ele fica pausado e continua de onde parou.
+• Os jogos de ação esperam um toque para começar ou continuar.
+• Cópia de segurança do progresso: salve em um arquivo ou como texto e abra em outro dispositivo.
+• Novidades de cada versão em Configurações.
+• ☕ Me pague um café: uma gorjeta voluntária.
+• O botão voltar deixa o app em segundo plano.
 </pt-BR>
 ```

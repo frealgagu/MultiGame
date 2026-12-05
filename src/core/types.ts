@@ -81,6 +81,8 @@ export interface GameContext {
   every(ms: number, fn: () => void): void;
   /** requestAnimationFrame loop; dt in seconds (clamped). Paused while the overlay is shown. */
   loop(fn: (dt: number, now: number) => void): void;
+  /** Milliseconds the game has been running, not counting the time it was paused or left. */
+  now(): number;
   /** Swipe gestures on `el` plus arrow keys / WASD. */
   onDirection(el: HTMLElement | SVGElement, fn: (dir: Dir) => void): void;
   /** True until the game is left or restarted. */

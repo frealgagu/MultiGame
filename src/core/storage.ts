@@ -34,3 +34,19 @@ export function clearAll(): void {
   }
   keys.forEach((k) => localStorage.removeItem(k));
 }
+
+/** Every saved entry (raw JSON values), keyed without the prefix. */
+export function allEntries(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = localStorage.getItem(k) ?? '';
+  }
+  return out;
+}
+
+/** Replaces everything saved with `entries` (raw JSON values, keyed without the prefix). */
+export function replaceAll(entries: Record<string, string>): void {
+  clearAll();
+  for (const [k, v] of Object.entries(entries)) localStorage.setItem(PREFIX + k, v);
+}

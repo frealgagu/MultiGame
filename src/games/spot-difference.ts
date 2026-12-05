@@ -41,7 +41,7 @@ const game: GameDef = {
       else { c.r += 90; c.flip = true; }
     }
     const found = new Set<number>();
-    const t0 = performance.now();
+    const t0 = ctx.now();
 
     const panel = (list: Obj[], hide: Set<number>) => {
       const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'svg-board sd-panel' });
@@ -76,9 +76,9 @@ const game: GameDef = {
         panelEl.marks.append(svg('circle', { cx: objs[hit].x, cy: objs[hit].y, r: Math.max(objs[hit].s, changed[hit].s) * 0.7, fill: 'none', stroke: '#3ddc97', 'stroke-width': 1.2 }));
       }
       status();
-      if (found.size === diffs) ctx.win({ text: clock((performance.now() - t0) / 1000) });
+      if (found.size === diffs) ctx.win({ text: clock((ctx.now() - t0) / 1000) });
     }
-    const status = () => ctx.setInfo(ctx.t('status', { a: found.size, b: diffs, t: clock((performance.now() - t0) / 1000) }));
+    const status = () => ctx.setInfo(ctx.t('status', { a: found.size, b: diffs, t: clock((ctx.now() - t0) / 1000) }));
     ctx.every(1000, status);
     status();
   },

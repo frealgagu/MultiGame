@@ -16,7 +16,7 @@ MultiGame
 36 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 1220):
+**Full description** (max 4000 characters, this one has 1320):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -47,7 +47,8 @@ Les jeux de logique ont des niveaux qui se créent tout seuls et deviennent de p
 
 ✨ FAIT AVEC SOIN
 • Fonctionne hors ligne.
-• Sans publicité, sans achats et sans collecte de données personnelles.
+• Sans publicité et sans collecte de données personnelles.
+• Si vous aimez, vous pouvez offrir un café à la personne qui le fait (facultatif et sans avantage dans le jeu).
 • Votre progression est enregistrée uniquement sur votre appareil.
 • Thème clair et sombre, son et vibration en option.
 • En français, anglais, espagnol et portugais.
@@ -64,14 +65,23 @@ Les jeux de logique ont des niveaux qui se créent tout seuls et deviennent de p
 
 Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `6-color-sort`, `7-2048` and `8-queens`. They are regenerated with `npm run build && node tools/store-assets.mjs fr`.
 
-## Release notes (v1.0.0)
+## In-app products (translation of each product's name and description)
+
+| ID | Name | Description |
+|---|---|---|
+| `coffee` | Un café | Offrez un café à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
+| `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
+| `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
+
+## Release notes (v1.1.0)
 
 ```
 <fr-FR>
-• Première version de MultiGame !
-• 36 jeux : mots, chemins, chiffres et logique, casse-têtes, mémoire, arcade et cartes.
-• Des niveaux sans fin de plus en plus difficiles.
-• Sans publicité, sans achats et sans internet.
-• En français, anglais, espagnol et portugais.
+• Quitter un jeu le met en pause, et il reprend là où vous l’avez laissé.
+• Les jeux d’action attendent une touche pour commencer ou reprendre.
+• Sauvegardez votre progression dans un fichier ou en texte et ouvrez-la sur un autre appareil.
+• Les nouveautés de chaque version, dans les Réglages.
+• ☕ Offrez-moi un café : un pourboire volontaire.
+• Le bouton retour laisse l’app en arrière-plan.
 </fr-FR>
 ```

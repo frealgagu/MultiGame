@@ -1,0 +1,17 @@
+# Changelog
+
+Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
+
+## v1.1.0 — Pause and backups
+- Leaving a game pauses it: come back from the menu and it continues where you left it.
+- Action games (Snake, Brick Breaker, Stack…) wait for a tap to start or continue, also after leaving the app.
+- Back up your progress in Settings: save it to a file or copy it as text, and open it on another device.
+- What's new: the notes of each version, in Settings.
+- ☕ Buy me a coffee: a voluntary tip in the Google Play app. It gives nothing inside the game. Thank you!
+- Android: the back button leaves the app in the background instead of closing it.
+- Web: it works offline and can be installed as an app.
+
+## v1.0.0 — First version
+- 36 games: words, paths, numbers and logic, puzzles, memory, arcade and cards.
+- Endless levels that get harder as you go.
+- In English, Spanish, Portuguese and French.

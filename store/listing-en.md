@@ -16,7 +16,7 @@ MultiGame
 36 logic, word, number, memory, arcade and card games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1066):
+**Full description** (max 4000 characters, this one has 1162):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -47,7 +47,8 @@ The logic games have levels that are generated on their own and get harder as yo
 
 ✨ MADE WITH CARE
 • Works offline.
-• No ads, no purchases and no personal data collected.
+• No ads and no personal data collected.
+• If you like it, you can buy a coffee for the person who makes it (optional, with no advantage in the game).
 • Your progress is saved only on your device.
 • Light and dark theme, optional sound and vibration.
 • In English, Spanish, Portuguese and French.
@@ -64,14 +65,23 @@ The logic games have levels that are generated on their own and get harder as yo
 
 Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `6-color-sort`, `7-2048` and `8-queens`. They are regenerated with `npm run build && node tools/store-assets.mjs en`.
 
-## Release notes (v1.0.0)
+## In-app products (translation of each product's name and description)
+
+| ID | Name | Description |
+|---|---|---|
+| `coffee` | A coffee | Buy a coffee for the person who makes the game. It gives nothing inside the game. Thank you! |
+| `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
+| `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
+
+## Release notes (v1.1.0)
 
 ```
 <en-US>
-• The first version of MultiGame!
-• 36 games: words, paths, numbers and logic, puzzles, memory, arcade and cards.
-• Endless levels that get harder as you go.
-• No ads, no purchases and no internet needed.
-• In English, Spanish, Portuguese and French.
+• Leaving a game pauses it, and it continues where you left it.
+• Action games wait for a tap to start or continue.
+• Back up your progress to a file or as text, and open it on another device.
+• What's new for each version, in Settings.
+• ☕ Buy me a coffee: a voluntary tip.
+• The back button leaves the app in the background.
 </en-US>
 ```
