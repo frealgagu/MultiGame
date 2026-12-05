@@ -36,6 +36,14 @@ npm run build      # type-check and build into dist/
 npm run preview    # serve the production build
 ```
 
+## Web version (GitHub Pages)
+
+The workflow in `.github/workflows/pages.yml` builds the app and publishes it to GitHub Pages on every push to `main`:
+
+https://frealgagu.github.io/MultiGame/
+
+One-time setup: in the repository, open *Settings > Pages* and set *Source* to **GitHub Actions**.
+
 ## Android
 
 Requirements: Android Studio (or the Android SDK) and JDK 21.
