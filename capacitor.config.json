@@ -1,0 +1,8 @@
+{
+  "appId": "com.frealgagu.multigame",
+  "appName": "MultiGame",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#12121c"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MultiGame</string>
+    <string name="title_activity_main">MultiGame</string>
+    <string name="package_name">com.frealgagu.multigame</string>
+    <string name="custom_url_scheme">com.frealgagu.multigame</string>
+</resources>
