@@ -6,7 +6,7 @@ const SOUNDS: SfxName[] = ['tap', 'pop', 'move', 'good'];
 
 const game: GameDef = {
   id: 'simon',
-  icon: '🔴',
+  icon: '🚦',
   category: 'memory',
   mode: 'score',
   strings: {

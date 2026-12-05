@@ -13,16 +13,16 @@ MultiGame
 **Short description** (max 80 characters, this one has 77):
 
 ```
-52 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
+58 jogos de lógica, palavras, números, memória, arcade e cartas em um só app.
 ```
 
-**Full description** (max 4000 characters, this one has 1542):
+**Full description** (max 4000 characters, this one has 1642):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
 
 🔤 PALAVRAS
-Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra e letras embaralhadas.
+Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra, letras embaralhadas e roda de letras.
 
 🔗 CONEXÃO E CAMINHOS
 Ligue os pontos, um só traço, canos, pontes, labirintos e circuitos.
@@ -31,13 +31,13 @@ Ligue os pontos, um só traço, canos, pontes, labirintos e circuitos.
 Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus e hitori.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo e quebra-cabeça.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos e estacionamento de cores.
 
 🧠 MEMÓRIA E ATENÇÃO
 Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão e corrente mental.
 
 🕹️ ARCADE
-Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros e voo de balão.
+Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão e blocos que caem.
 
 🃏 CARTAS
 Paciência clássica, FreeCell, pirâmide e Spider.
@@ -77,7 +77,7 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <pt-BR>
-• 16 jogos novos: caça-palavras, adivinhe a palavra, letras embaralhadas, kakuro, calcudoku, arranha-céus, hitori, barracas e árvores, deslize no gelo, quebra-cabeça, Simão, corrente mental, pirâmide, Spider, chuva de meteoros e voo de balão.
+• 22 jogos novos: roda de letras, caça-palavras, adivinhe a palavra, letras embaralhadas, kakuro, calcudoku, arranha-céus, hitori, torre de Hanói, saída de carros, novelos, estacionamento de cores, barracas e árvores, deslize no gelo, quebra-cabeça, Simão, corrente mental, pirâmide, Spider, blocos que caem, chuva de meteoros e voo de balão.
 • Todos com níveis de dificuldade, medalhas e salvamento automático.
 </pt-BR>
 ```

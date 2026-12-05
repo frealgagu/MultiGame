@@ -58,7 +58,7 @@ export function generate(rng: Rng, N: number, density: number): Puzzle {
 
 const game: GameDef = {
   id: 'kakuro',
-  icon: '➕',
+  icon: '#️⃣',
   category: 'numbers',
   mode: 'levels',
   strings: {

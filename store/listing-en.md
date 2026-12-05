@@ -13,16 +13,16 @@ MultiGame
 **Short description** (max 80 characters, this one has 65):
 
 ```
-52 logic, word, number, memory, arcade and card games in one app.
+58 logic, word, number, memory, arcade and card games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1463):
+**Full description** (max 4000 characters, this one has 1544):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
 
 🔤 WORDS
-Hangman, mini crosswords, word search, guess the word and scrambled words.
+Hangman, mini crosswords, word search, guess the word, scrambled words and word wheel.
 
 🔗 CONNECT AND PATHS
 Connect the dots, one stroke, pipes, bridges, mazes and circuits.
@@ -31,13 +31,13 @@ Connect the dots, one stroke, pipes, bridges, mazes and circuits.
 Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers and hitori.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide and jigsaw.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort and parking sort.
 
 🧠 MEMORY AND FOCUS
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon and mental chain.
 
 🕹️ ARCADE
-Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge and balloon flight.
+Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight and falling blocks.
 
 🃏 CARDS
 Classic solitaire, FreeCell, pyramid and Spider.
@@ -77,7 +77,7 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <en-US>
-• 16 new games: word search, guess the word, scrambled words, kakuro, calcudoku, skyscrapers, hitori, tents and trees, ice slide, jigsaw, Simon, mental chain, pyramid, Spider, meteor dodge and balloon flight.
+• 22 new games: word wheel, word search, guess the word, scrambled words, kakuro, calcudoku, skyscrapers, hitori, Tower of Hanoi, car escape, yarn sort, parking sort, tents and trees, ice slide, jigsaw, Simon, mental chain, pyramid, Spider, falling blocks, meteor dodge and balloon flight.
 • All with difficulty levels, medals and autosave.
 </en-US>
 ```

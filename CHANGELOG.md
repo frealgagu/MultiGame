@@ -2,13 +2,13 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
-## v1.3.0 — 16 new games
-- Words: Word Search, Guess the Word and Scrambled Words.
+## v1.3.0 — 22 new games
+- Words: Word Wheel, Word Search, Guess the Word and Scrambled Words.
 - Numbers and logic: Kakuro, Calcudoku, Skyscrapers and Hitori.
-- Puzzles: Tents & Trees, Ice Slide and Jigsaw.
+- Puzzles: Tower of Hanoi, Car Escape, Yarn Sort, Parking Sort, Tents & Trees, Ice Slide and Jigsaw.
 - Memory: Simon and Mental Chain.
 - Cards: Pyramid and Spider.
-- Arcade: Meteor Dodge and Balloon Flight.
+- Arcade: Falling Blocks, Meteor Dodge and Balloon Flight.
 
 ## v1.2.0 — Difficulty, medals and statistics
 - Levels now come in cycles of ten: easy, medium, hard and extreme (levels 1–10 are an introduction). Each cycle is a little harder than the last.

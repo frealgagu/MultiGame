@@ -19,7 +19,7 @@ export function cageOk(vals: number[], op: Op, target: number): boolean {
 
 const game: GameDef = {
   id: 'calcudoku',
-  icon: '🧮',
+  icon: '➗',
   category: 'numbers',
   mode: 'levels',
   strings: {

@@ -13,16 +13,16 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-52 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
+58 juegos de lógica, palabras, números, memoria, arcade y cartas en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 1558):
+**Full description** (max 4000 characters, this one has 1661):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
 
 🔤 PALABRAS
-Ahorcado, minicrucigramas, sopa de letras, adivina la palabra y letras revueltas.
+Ahorcado, minicrucigramas, sopa de letras, adivina la palabra, letras revueltas y rueda de letras.
 
 🔗 CONEXIÓN Y CAMINOS
 Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
@@ -31,13 +31,13 @@ Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
 Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos e hitori.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo y rompecabezas.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos y parqueadero de colores.
 
 🧠 MEMORIA Y ATENCIÓN
 Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón y cadena mental.
 
 🕹️ ARCADE
-Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos y vuelo en globo.
+Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo y bloques que caen.
 
 🃏 CARTAS
 Solitario clásico, FreeCell, pirámide y Spider.
@@ -127,7 +127,7 @@ The translations of the names and descriptions are in the other listings.
 
 ```
 <es-419>
-• 16 juegos nuevos: sopa de letras, adivina la palabra, letras revueltas, kakuro, calcudoku, rascacielos, hitori, tiendas y árboles, hielo resbaladizo, rompecabezas, Simón, cadena mental, pirámide, Spider, lluvia de meteoritos y vuelo en globo.
+• 22 juegos nuevos: rueda de letras, sopa de letras, adivina la palabra, letras revueltas, kakuro, calcudoku, rascacielos, hitori, torres de Hanói, salida de carros, ovillos, parqueadero de colores, tiendas y árboles, hielo resbaladizo, rompecabezas, Simón, cadena mental, pirámide, Spider, bloques que caen, lluvia de meteoritos y vuelo en globo.
 • Todos con niveles por dificultad, medallas y guardado automático.
 </es-419>
 ```

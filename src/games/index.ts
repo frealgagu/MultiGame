@@ -4,6 +4,7 @@ import crossword from './crossword';
 import wordSearch from './word-search';
 import guessWord from './guess-word';
 import scramble from './scramble';
+import wordWheel from './word-wheel';
 import connectDots from './connect-dots';
 import oneStroke from './one-stroke';
 import pipes from './pipes';
@@ -33,6 +34,10 @@ import sokoban from './sokoban';
 import tents from './tents';
 import iceSlide from './ice-slide';
 import jigsaw from './jigsaw';
+import hanoi from './hanoi';
+import carEscape from './car-escape';
+import yarn from './yarn';
+import parking from './parking';
 import memory from './memory';
 import spotDifference from './spot-difference';
 import stroop from './stroop';
@@ -47,6 +52,7 @@ import stack from './stack';
 import jump from './jump';
 import dodge from './dodge';
 import balloon from './balloon';
+import fallingBlocks from './falling-blocks';
 import klondike from './klondike';
 import freecell from './freecell';
 import pyramid from './pyramid';
@@ -62,6 +68,7 @@ export const GAMES: GameDef[] = [
   wordSearch,
   guessWord,
   scramble,
+  wordWheel,
   connectDots,
   oneStroke,
   pipes,
@@ -91,6 +98,10 @@ export const GAMES: GameDef[] = [
   tents,
   iceSlide,
   jigsaw,
+  hanoi,
+  carEscape,
+  yarn,
+  parking,
   memory,
   spotDifference,
   stroop,
@@ -105,6 +116,7 @@ export const GAMES: GameDef[] = [
   jump,
   dodge,
   balloon,
+  fallingBlocks,
   klondike,
   freecell,
   pyramid,

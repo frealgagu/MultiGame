@@ -10,7 +10,7 @@ interface Placed { entry: WordEntry; cells: number[] }
 
 const game: GameDef = {
   id: 'word-search',
-  icon: '🔍',
+  icon: '📝',
   category: 'words',
   mode: 'levels',
   strings: {

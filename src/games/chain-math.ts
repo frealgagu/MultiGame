@@ -25,7 +25,7 @@ export function makeChain(rng: Rng, steps: number, hard: boolean): { start: numb
 
 const game: GameDef = {
   id: 'chain-math',
-  icon: '🧠',
+  icon: '💭',
   category: 'memory',
   mode: 'score',
   strings: {

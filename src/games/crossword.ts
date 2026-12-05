@@ -3,25 +3,29 @@ import type { GameDef, Rng } from '../core/types';
 import { getWords, type WordEntry } from '../data/words';
 import { letterKeyboard, makeBoard } from './shared';
 
-interface Placed {
-  entry: WordEntry;
+export interface Placed<T extends { word: string } = WordEntry> {
+  entry: T;
   x: number;
   y: number;
   across: boolean;
   num: number;
 }
 
-/** Greedy crossword builder: every new word must cross an existing one. */
-function build(words: WordEntry[], rng: Rng, target: number, maxSize: number): Placed[] {
-  let best: Placed[] = [];
+/**
+ * Greedy crossword builder: every new word must cross an existing one. With `keepFirst`, the first word of the list
+ * is always the starting word and the others keep their order.
+ */
+export function build<T extends { word: string }>(words: T[], rng: Rng, target: number, maxSize: number, keepFirst = false): Placed<T>[] {
+  let best: Placed<T>[] = [];
   for (let attempt = 0; attempt < 30 && best.length < target; attempt++) {
-    const pool = rng.shuffle(words.filter((w) => w.word.length >= 3 && w.word.length <= maxSize));
+    const fit = words.filter((w) => w.word.length >= 3 && w.word.length <= maxSize);
+    const pool = keepFirst ? (attempt ? [fit[0], ...rng.shuffle(fit.slice(1))] : fit.slice()) : rng.shuffle(fit);
     const grid = new Map<string, string>();
     const key = (x: number, y: number) => `${x},${y}`;
-    const placed: Placed[] = [];
+    const placed: Placed<T>[] = [];
     let minX = 0, minY = 0, maxX = 0, maxY = 0;
 
-    const put = (p: Placed) => {
+    const put = (p: Placed<T>) => {
       const w = p.entry.word;
       for (let i = 0; i < w.length; i++) {
         const x = p.x + (p.across ? i : 0), y = p.y + (p.across ? 0 : i);
