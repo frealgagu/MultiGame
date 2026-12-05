@@ -1,9 +1,10 @@
 # Novedades
 
-## v1.4.0 — Tres puzles nuevos
+## v1.4.0 — Cuatro juegos nuevos
 - Lleva el agua: excava la tierra para que el agua llegue al tubo.
 - Cuartos de gatos: un gato por fila, columna y cuarto, con tres vidas.
 - Pinta el laberinto: haz rodar la bola para pintar todas las casillas.
+- Fusiona tropas: compra tropas, fusiónalas en otras más fuertes y gana la batalla.
 
 ## v1.3.0 — 44 juegos nuevos, favoritos, logros y pistas
 - ⭐ Favoritos: toca la estrella de un juego para tenerlo arriba en el menú, o mira solo tus favoritos.

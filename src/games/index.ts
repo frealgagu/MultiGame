@@ -81,6 +81,7 @@ import checkers from './checkers';
 import paintMaze from './paint-maze';
 import catRooms from './cat-rooms';
 import waterDig from './water-dig';
+import mergeArmy from './merge-army';
 import dominoes from './dominoes';
 
 /**
@@ -163,6 +164,7 @@ export const GAMES: GameDef[] = [
   mergeFruits,
   fruitSlice,
   asteroids,
+  mergeArmy,
   klondike,
   freecell,
   pyramid,

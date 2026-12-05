@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-83 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
+84 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
-**Full description** (max 4000 characters, this one has 2128):
+**Full description** (max 4000 characters, this one has 2145):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -37,7 +37,7 @@ Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores,
 Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão, corrente mental e teste do chimpanzé.
 
 🕹️ ARCADE
-Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão, blocos que caem, pinball, bolhas, junte as frutas, corta frutas e asteroides.
+Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão, blocos que caem, pinball, bolhas, junte as frutas, corta frutas, asteroides e funda as tropas.
 
 🃏 CARTAS
 Paciência clássica, FreeCell, pirâmide e Spider.
@@ -83,5 +83,6 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 • Leve a água: cave a terra para a água chegar ao cano.
 • Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.
 • Pinte o labirinto: role a bola para pintar todas as casas.
+• Funda as tropas: compre tropas, funda-as em outras mais fortes e vença a batalha.
 </pt-BR>
 ```

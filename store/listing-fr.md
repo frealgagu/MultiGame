@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 72):
 
 ```
-83 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
+84 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 2246):
+**Full description** (max 4000 characters, this one has 2265):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -37,7 +37,7 @@ Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pouss
 Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon, chaîne mentale et test du chimpanzé.
 
 🕹️ ARCADE
-Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits et astéroïdes.
+Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits, astéroïdes et fusion de troupes.
 
 🃏 CARTES
 Solitaire classique, FreeCell, pyramide et Spider.
@@ -83,5 +83,6 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 • Guide l’eau : creusez la terre pour que l’eau arrive au tuyau.
 • Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
 • Labyrinthe à peindre : faites rouler la bille pour peindre toutes les cases.
+• Fusion de troupes : achetez des troupes, fusionnez-les en plus fortes et gagnez la bataille.
 </fr-FR>
 ```

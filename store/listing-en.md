@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 64):
 
 ```
-83 logic, word, memory, arcade, card and board games in one app.
+84 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1987):
+**Full description** (max 4000 characters, this one has 1999):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -37,7 +37,7 @@ Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, te
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
 
 🕹️ ARCADE
-Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice and asteroids.
+Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice, asteroids and merge army.
 
 🃏 CARDS
 Classic solitaire, FreeCell, pyramid and Spider.
@@ -83,5 +83,6 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 • Dig the Water: dig through the dirt so the water reaches the pipe.
 • Cat Rooms: one cat per row, column and room, with three lives.
 • Paint Maze: roll the ball to paint every square of the maze.
+• Merge Army: buy troops, merge them into stronger ones and win the battle.
 </en-US>
 ```
