@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 73):
 
 ```
-80 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
+83 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 2085):
+**Full description** (max 4000 characters, this one has 2138):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -28,10 +28,10 @@ Ahorcado, minicrucigramas, sopa de letras, adivina la palabra, letras revueltas,
 Une los puntos, un solo trazo, tuberías, puentes, laberintos y circuitos.
 
 🔢 NÚMEROS Y LÓGICA
-Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas y lazo.
+Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas, lazo y cuartos de gatos.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos y combina 3.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto y lleva el agua.
 
 🧠 MEMORIA Y ATENCIÓN
 Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón, cadena mental y test del chimpancé.
@@ -126,13 +126,12 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.3.0)
+## Release notes (v1.4.0)
 
 ```
 <es-419>
-• 44 juegos nuevos, entre ellos reversi, 4 en línea, damas y dominó en la nueva categoría de juegos de mesa, mahjong, triple match, tornillos, sudoku asesino, pinball, burbujas y unir frutas.
-• 🏆 Logros: desbloquéalos jugando y míralos en Estadísticas.
-• 💡 Pistas en sudoku, kakuro, reinas, nonogramas, buscaminas y otros juegos de lógica.
-• ⭐ Favoritos: marca tus juegos con la estrella para tenerlos siempre arriba.
+• Lleva el agua: excava la tierra para que el agua llegue al tubo.
+• Cuartos de gatos: un gato por fila, columna y cuarto, con tres vidas.
+• Pinta el laberinto: haz rodar la bola para pintar todas las casillas.
 </es-419>
 ```

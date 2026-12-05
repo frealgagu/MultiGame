@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 64):
 
 ```
-80 logic, word, memory, arcade, card and board games in one app.
+83 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 1949):
+**Full description** (max 4000 characters, this one has 1987):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -28,10 +28,10 @@ Hangman, mini crosswords, word search, guess the word, scrambled words, word whe
 Connect the dots, one stroke, pipes, bridges, mazes and circuits.
 
 🔢 NUMBERS AND LOGIC
-Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle and loop.
+Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop and cat rooms.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts and match 3.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze and dig the water.
 
 🧠 MEMORY AND FOCUS
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
@@ -76,13 +76,12 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.3.0)
+## Release notes (v1.4.0)
 
 ```
 <en-US>
-• 44 new games, including reversi, four in a row, checkers and dominoes in the new board games category, mahjong, triple tiles, nuts and bolts, killer sudoku, pinball, bubble shooter and fruit merge.
-• 🏆 Achievements: unlock them as you play and see them in Statistics.
-• 💡 Hints in sudoku, kakuro, queens, nonograms, minesweeper and other logic games.
-• ⭐ Favorites: star your games to keep them always at the top.
+• Dig the Water: dig through the dirt so the water reaches the pipe.
+• Cat Rooms: one cat per row, column and room, with three lives.
+• Paint Maze: roll the ball to paint every square of the maze.
 </en-US>
 ```

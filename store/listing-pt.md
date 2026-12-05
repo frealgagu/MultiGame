@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 76):
 
 ```
-80 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
+83 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
-**Full description** (max 4000 characters, this one has 2078):
+**Full description** (max 4000 characters, this one has 2128):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -28,10 +28,10 @@ Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra, letras embaral
 Ligue os pontos, um só traço, canos, pontes, labirintos e circuitos.
 
 🔢 NÚMEROS E LÓGICA
-Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas e laço.
+Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas, laço e quartos de gatos.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos e combine 3.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto e leve a água.
 
 🧠 MEMÓRIA E ATENÇÃO
 Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão, corrente mental e teste do chimpanzé.
@@ -76,13 +76,12 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.3.0)
+## Release notes (v1.4.0)
 
 ```
 <pt-BR>
-• 44 jogos novos, entre eles reversi, quatro em linha, damas e dominó na nova categoria de jogos de tabuleiro, mahjong, trio de peças, porcas e parafusos, sudoku assassino, pinball, bolhas e junte as frutas.
-• 🏆 Conquistas: desbloqueie jogando e veja em Estatísticas.
-• 💡 Dicas em sudoku, kakuro, rainhas, nonogramas, campo minado e outros jogos de lógica.
-• ⭐ Favoritos: marque seus jogos com a estrela para deixá-los sempre no topo.
+• Leve a água: cave a terra para a água chegar ao cano.
+• Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.
+• Pinte o labirinto: role a bola para pintar todas as casas.
 </pt-BR>
 ```

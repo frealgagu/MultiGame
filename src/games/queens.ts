@@ -2,10 +2,10 @@ import { h } from '../core/dom';
 import type { GameDef, Rng } from '../core/types';
 import { DIRS4, makeBoard } from './shared';
 
-const REGION_COLORS = ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#d7baff', '#ffc6ff', '#c9f0e8', '#e0d6c8', '#f4c2a1'];
+export const REGION_COLORS = ['#ffb3ba', '#ffdfba', '#ffffba', '#baffc9', '#bae1ff', '#d7baff', '#ffc6ff', '#c9f0e8', '#e0d6c8', '#f4c2a1'];
 
 /** Counts placements (max 2) with one queen per row, column and region and no touching queens. */
-function countSolutions(n: number, region: number[], out?: number[]): number {
+export function countSolutions(n: number, region: number[], out?: number[]): number {
   let count = 0;
   const cur: number[] = [];
   const cols = new Array(n).fill(false), regs = new Array(n).fill(false);
@@ -26,7 +26,7 @@ function countSolutions(n: number, region: number[], out?: number[]): number {
   return count;
 }
 
-function generate(n: number, rng: Rng): number[] {
+export function generate(n: number, rng: Rng): number[] {
   let best: number[] = [];
   let bestCount = 99;
   for (let attempt = 0; attempt < 120 && bestCount > 1; attempt++) {

@@ -78,6 +78,9 @@ import spider from './spider';
 import reversi from './reversi';
 import connectFour from './connect-four';
 import checkers from './checkers';
+import paintMaze from './paint-maze';
+import catRooms from './cat-rooms';
+import waterDig from './water-dig';
 import dominoes from './dominoes';
 
 /**
@@ -109,6 +112,7 @@ export const GAMES: GameDef[] = [
   quickMath,
   lightsOut,
   queens,
+  catRooms,
   binary,
   kakuro,
   calcudoku,
@@ -126,6 +130,8 @@ export const GAMES: GameDef[] = [
   sokoban,
   tents,
   iceSlide,
+  paintMaze,
+  waterDig,
   jigsaw,
   hanoi,
   carEscape,

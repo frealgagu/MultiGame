@@ -1,5 +1,10 @@
 # Novidades
 
+## v1.4.0 — Três quebra-cabeças novos
+- Leve a água: cave a terra para a água chegar ao cano.
+- Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.
+- Pinte o labirinto: role a bola para pintar todas as casas.
+
 ## v1.3.0 — 44 jogos novos, favoritos, conquistas e dicas
 - ⭐ Favoritos: toque na estrela de um jogo para deixá-lo no topo do menu, ou veja só os seus favoritos.
 - 🏆 Conquistas: insígnias por jogar, vencer, superar níveis e experimentar todos os jogos, em Estatísticas.

@@ -1,5 +1,10 @@
 # Nouveautés
 
+## v1.4.0 — Trois nouveaux casse-têtes
+- Guide l’eau : creusez la terre pour que l’eau arrive au tuyau.
+- Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
+- Labyrinthe à peindre : faites rouler la bille pour peindre toutes les cases.
+
 ## v1.3.0 — 44 nouveaux jeux, favoris, succès et indices
 - ⭐ Favoris : touchez l’étoile d’un jeu pour le garder en haut du menu, ou ne voyez que vos favoris.
 - 🏆 Succès : des badges pour jouer, gagner, réussir des niveaux et essayer tous les jeux, dans Statistiques.

@@ -864,3 +864,15 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 .ach-count { grid-column: 3; grid-row: 1; font-size: 11px; color: var(--muted); }
 .ach-bar { grid-column: 2 / 4; grid-row: 2; height: 5px; border-radius: 3px; background: rgba(127, 127, 127, 0.25); overflow: hidden; }
 .ach-bar span { display: block; height: 100%; background: #ffc857; }
+/* paint maze */
+.pm-board { position: relative; border-radius: 10px; overflow: hidden; background: #2a2f45; }
+.pm-cell { position: absolute; left: 0; top: 0; }
+.pm-cell.wall { background: #2a2f45; }
+.pm-cell.floor { background: #e9e4d8; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04); transition: background 0.15s; }
+.pm-cell.floor.on { background: var(--paint); }
+.pm-ball { position: absolute; left: 0; top: 0; z-index: 2; transition: transform 0.2s linear; display: flex; align-items: center; justify-content: center; }
+.pm-ball::after { content: ''; width: 66%; height: 66%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--paint) 45%, color-mix(in srgb, var(--paint) 60%, #000)); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+/* cat rooms */
+.cr-board { border-radius: 8px; overflow: hidden; }
+.cr-cell { border-radius: 0; color: #444; font-weight: 400; }
+.cr-cell.wrong { animation: flashBad 0.3s 2; box-shadow: inset 0 0 0 3px var(--bad); }
