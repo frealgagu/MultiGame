@@ -1,4 +1,4 @@
-import { h, toast } from './dom';
+import { h } from './dom';
 import { LANG_NAMES, translate, t } from './i18n';
 import { createRng } from './rng';
 import { playSfx, vibrate } from './sound';
@@ -15,6 +15,8 @@ let menuQuery = '';
 let navigatedInApp = false;
 
 const gameStore = (id: string) => createStore(`game:${id}`);
+/** Toolbar height per game, so boards are sized knowing the space the tools will take. */
+const toolbarHeight = new Map<string, number>();
 const gameName = (g: GameDef) => translate('name', undefined, g.strings);
 
 export function startApp(root: HTMLElement, list: GameDef[]): void {
@@ -174,18 +176,123 @@ function renderSettings(): void {
         row(t('theme'), select(s.theme, [['auto', t('auto')], ['dark', t('dark')], ['light', t('light')]], (v) => updateSettings({ theme: v as any }))),
         row(t('sound'), toggle(s.sound, (v) => updateSettings({ sound: v }))),
         row(t('vibration'), toggle(s.vibration, (v) => updateSettings({ vibration: v }))),
-        h('button', { class: 'btn danger', onclick: () => {
-          if (confirm(t('resetConfirm'))) {
-            const keep = getSettings();
-            clearAll();
-            updateSettings(keep);
-            toast(t('progressReset'));
-          }
-        } }, t('resetProgress')),
-        h('p', { class: 'version' }, 'MultiGame v0.1.0'),
+        h('button', { class: 'btn', onclick: showAbout }, `ℹ️ ${t('about')}`),
+        deleteDataControl(),
+        h('p', { class: 'version' }, `MultiGame · ${t('version', { v: __APP_VERSION__ })}`),
       ),
     ),
   );
+}
+
+
+const PAGES_URL = 'https://frealgagu.github.io/MultiGame/';
+const PRIVACY_PAGES: Record<string, string> = {
+  en: 'privacy.html',
+  es: 'privacidad.html',
+  fr: 'confidentialite.html',
+  pt: 'privacidade.html',
+};
+
+/** About dialog: app info, author, contact and privacy links. */
+function showAbout(): void {
+  let close = () => {};
+  const item = (icon: string, html: string) => {
+    const li = h('li', {}, h('span', { class: 'about-ico' }, icon));
+    const text = h('span', {});
+    text.innerHTML = html;
+    li.append(text);
+    return li;
+  };
+  const link = (href: string, label: string) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  const privacy = PAGES_URL + PRIVACY_PAGES[activeLang()];
+  const body = h('div', { class: 'about' },
+    h('div', { class: 'about-head' },
+      h('img', { src: 'icon.svg', alt: '', width: 64, height: 64 }),
+      h('div', {}, h('strong', {}, 'MultiGame'), h('span', { class: 'muted' }, t('version', { v: __APP_VERSION__ }))),
+    ),
+    h('p', {}, t('aboutText')),
+    h('ul', { class: 'about-list' },
+      item('👤', t('aboutAuthor')),
+      item('✉️', link('mailto:frealgagu@gmail.com', t('aboutContact'))),
+      item('🌐', link(PAGES_URL, t('aboutWeb'))),
+      item('🔒', `${t('aboutPrivacy')} ${link(privacy, t('privacyPolicy'))}`),
+      item('🎨', t('aboutCredits')),
+    ),
+    h('button', { class: 'btn primary', onclick: () => close() }, t('gotIt')),
+  );
+  close = showModal(body);
+}
+
+/** Two-step delete: a button that turns into a slider which must be dragged to the end. */
+function deleteDataControl(): HTMLElement {
+  const wrap = h('div', { class: 'delete-data' });
+  const button = h('button', { class: 'btn danger' }, `🗑️ ${t('deleteData')}`);
+  const label = h('span', { class: 'slide-label' }, t('slideToDelete'));
+  const knob = h('button', { class: 'slide-knob', 'aria-label': t('slideToDelete') }, '🗑️');
+  const slide = h('div', { class: 'slide-confirm', hidden: true }, label, knob);
+  wrap.append(button, slide);
+
+  let timer = 0;
+  let done = false;
+  const maxX = () => slide.clientWidth - knob.offsetWidth - 8;
+  const place = (x: number) => {
+    knob.style.transform = `translateX(${x}px)`;
+    slide.style.setProperty('--slide', String(maxX() > 0 ? x / maxX() : 0));
+  };
+  const showButton = () => {
+    clearTimeout(timer);
+    if (done) return;
+    place(0);
+    slide.hidden = true;
+    button.hidden = false;
+  };
+  const armBack = () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(showButton, 8000);
+  };
+  button.addEventListener('click', () => {
+    playSfx('tap');
+    button.hidden = true;
+    slide.hidden = false;
+    place(0);
+    armBack();
+  });
+  knob.addEventListener('pointerdown', (ev: PointerEvent) => {
+    if (done) return;
+    clearTimeout(timer);
+    knob.setPointerCapture(ev.pointerId);
+    slide.classList.add('dragging');
+    const startX = ev.clientX;
+    let x = 0;
+    const move = (e: PointerEvent) => {
+      x = Math.max(0, Math.min(maxX(), e.clientX - startX));
+      place(x);
+    };
+    const up = () => {
+      knob.removeEventListener('pointermove', move);
+      knob.removeEventListener('pointerup', up);
+      knob.removeEventListener('pointercancel', up);
+      slide.classList.remove('dragging');
+      if (x >= maxX() - 2) {
+        done = true;
+        place(maxX());
+        slide.classList.add('done');
+        label.textContent = t('deleting');
+        const keep = getSettings();
+        clearAll();
+        updateSettings(keep);
+        vibrate(40);
+        setTimeout(() => location.reload(), 250);
+      } else {
+        place(0);
+        armBack();
+      }
+    };
+    knob.addEventListener('pointermove', move);
+    knob.addEventListener('pointerup', up);
+    knob.addEventListener('pointercancel', up);
+  });
+  return wrap;
 }
 
 /* ----------------------------------------------------------------- modal */
@@ -279,11 +386,13 @@ function renderGame(game: GameDef): void {
   prevBtn.onclick = () => { if (level > 1) { level--; store.set('level', level); mount(); } };
   nextBtn.onclick = () => { if (level < store.get('unlocked', 1)) { level++; store.set('level', level); mount(); } };
 
-  function mount(): void {
+  function mount(retry = true): void {
     unmount();
     closeModal();
     play.replaceChildren();
     tools.replaceChildren();
+    const reserved = toolbarHeight.get(game.id) ?? 0;
+    tools.style.minHeight = reserved + 'px';
     info.textContent = '';
     alive = true;
     paused = false;
@@ -438,6 +547,13 @@ function renderGame(game: GameDef): void {
       console.error(e);
       play.append(h('p', { class: 'empty' }, String(e)));
     }
+    // Games size their boards from the play area, which shrinks once tools are added:
+    // the first time a game adds tools, start it again with that space reserved.
+    tools.style.minHeight = '';
+    const used = tools.offsetHeight;
+    toolbarHeight.set(game.id, used);
+    if (retry && Math.abs(used - reserved) > 1) mount(false);
+    else tools.style.minHeight = '';
   }
 
   const onVisibility = () => { if (document.hidden) paused = true; else if (!modalClose) paused = false; };

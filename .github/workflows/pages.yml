@@ -1,5 +1,10 @@
-name: Deploy to GitHub Pages
+name: Publish the web and the Android app
 
+# On every push to main:
+#   - web: type-checks and builds the web app.
+#   - android: builds the test APK (./multigame.apk) and, when the PLAY_UPLOAD_* secrets exist, the Google Play
+#     AAB (./multigame.aab) signed with the upload key.
+#   - deploy: publishes the web app and both Android files together on GitHub Pages.
 on:
   push:
     branches: [main]
@@ -10,41 +15,100 @@ permissions:
   pages: write
   id-token: write
 
-# Only one deployment at a time; a newer push replaces a pending one.
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build
-        run: npm run build
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
         with:
+          name: web
           path: dist
 
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-36 build-tools;36.0.0 build-tools;35.0.0
+      - run: npm ci
+      - run: chmod +x android/gradlew
+      # Test APK signing key: from the ANDROID_KEYSTORE_* secrets if set; otherwise the test keystore checked into
+      # android/app (see android/app/build.gradle).
+      - env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/multigame.keystore"
+            {
+              echo "MULTIGAME_KEYSTORE=$RUNNER_TEMP/multigame.keystore"
+              echo "MULTIGAME_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "MULTIGAME_KEY_ALIAS=$KEY_ALIAS"
+              echo "MULTIGAME_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+          fi
+      - run: |
+          npm run android:apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk multigame.apk
+      # Google Play AAB, signed with the upload key (only when the secrets exist).
+      - env:
+          KEYSTORE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          MULTIGAME_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
+          MULTIGAME_UPLOAD_KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+          MULTIGAME_UPLOAD_KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then echo "No upload key: the AAB is not built."; exit 0; fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/subida.keystore"
+          export MULTIGAME_UPLOAD_KEYSTORE="$RUNNER_TEMP/subida.keystore"
+          (cd android && ./gradlew bundleRelease)
+          cp android/app/build/outputs/bundle/release/app-release.aab multigame.aab
+          rm "$RUNNER_TEMP/subida.keystore"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: multigame.a*
+
   deploy:
-    needs: build
+    needs: [web, android]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
-        id: deployment
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+          path: site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
         uses: actions/deploy-pages@v4

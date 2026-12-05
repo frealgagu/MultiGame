@@ -1,0 +1,77 @@
+# Google Play listing — French (fr-FR)
+
+Translation for Play Console (*Main store listing → Manage translations → French (France)*). The policy answers and the rest of the setup are in `store/listing-es.md`.
+
+## App details
+
+**App name** (max 30 characters):
+
+```
+MultiGame
+```
+
+**Short description** (max 80 characters, this one has 73):
+
+```
+36 jeux de logique, mots, chiffres, mémoire, arcade et cartes en une app.
+```
+
+**Full description** (max 4000 characters, this one has 1220):
+
+```
+Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
+
+🔤 MOTS
+Le pendu et des mini mots croisés avec des indices simples.
+
+🔗 CONNEXIONS ET CHEMINS
+Reliez les points, trait unique, tuyaux, ponts, labyrinthes et circuits.
+
+🔢 CHIFFRES ET LOGIQUE
+Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines et binaire.
+
+🧩 CASSE-TÊTES
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram et pousse-caisses.
+
+🧠 MÉMOIRE ET ATTENTION
+Paires, jeu des différences, effet Stroop, mémoire de grille et l’intrus.
+
+🕹️ ARCADE
+Serpent, casse-briques, tapotage rapide, empiler des blocs et sauter.
+
+🃏 CARTES
+Solitaire classique et FreeCell.
+
+⭐ DES NIVEAUX SANS FIN
+Les jeux de logique ont des niveaux qui se créent tout seuls et deviennent de plus en plus difficiles. Les jeux d’arcade gardent votre meilleur score.
+
+✨ FAIT AVEC SOIN
+• Fonctionne hors ligne.
+• Sans publicité, sans achats et sans collecte de données personnelles.
+• Votre progression est enregistrée uniquement sur votre appareil.
+• Thème clair et sombre, son et vibration en option.
+• En français, anglais, espagnol et portugais.
+• Pour toute la famille.
+```
+
+## Graphics
+
+| Asset | File | Size |
+|---|---|---|
+| App icon | `store/icon-512.png` (the same for every language) | 512 × 512 |
+| Feature graphic | `store/feature-graphic-fr.png` | 1024 × 500 |
+| Phone screenshots (2 to 8) | `store/screenshots-fr/1-menu.png` … `8-queens.png` | 1080 × 1920 |
+
+Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `6-color-sort`, `7-2048` and `8-queens`. They are regenerated with `npm run build && node tools/store-assets.mjs fr`.
+
+## Release notes (v1.0.0)
+
+```
+<fr-FR>
+• Première version de MultiGame !
+• 36 jeux : mots, chemins, chiffres et logique, casse-têtes, mémoire, arcade et cartes.
+• Des niveaux sans fin de plus en plus difficiles.
+• Sans publicité, sans achats et sans internet.
+• En français, anglais, espagnol et portugais.
+</fr-FR>
+```

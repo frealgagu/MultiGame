@@ -1,23 +1,60 @@
 apply plugin: 'com.android.application'
 
+// Version comes from package.json: versionName "1.2.3", versionCode 10203 (major·10,000 + minor·100 + patch).
+// Google Play needs a higher versionCode for every upload, so bump package.json before each store release.
+def pkg = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
+def (major, minor, patch) = pkg.version.tokenize('.').collect { it as int }
+
 android {
-    namespace "com.frealgagu.multigame"
-    compileSdk rootProject.ext.compileSdkVersion
+    namespace = "com.frealgagu.multigame"
+    compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.frealgagu.multigame"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "0.1.0"
+        versionCode major * 10000 + minor * 100 + patch
+        versionName pkg.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
-            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Test APK signing key: every APK shares the same signature, so a new APK installs over the previous one
+    // without losing progress. From env vars (repo secrets ANDROID_KEYSTORE_*, see .github/workflows/pages.yml) when
+    // set; otherwise the test keystore checked into android/app (password "android").
+    def keystore = System.getenv('MULTIGAME_KEYSTORE') ?: (file('multigame-pruebas.keystore').exists() ? 'multigame-pruebas.keystore' : null)
+    def fromEnv = System.getenv('MULTIGAME_KEYSTORE') != null
+    if (keystore) {
+        signingConfigs {
+            pruebas {
+                storeFile file(keystore)
+                storePassword fromEnv ? System.getenv('MULTIGAME_KEYSTORE_PASSWORD') : 'android'
+                keyAlias fromEnv ? System.getenv('MULTIGAME_KEY_ALIAS') : 'androiddebugkey'
+                keyPassword fromEnv ? System.getenv('MULTIGAME_KEY_PASSWORD') : 'android'
+            }
+        }
+    }
+    // Google Play upload key (for the store AAB): only from env vars, filled from the PLAY_UPLOAD_* repo secrets.
+    // Google re-signs the app with its own key afterwards (Play App Signing).
+    def uploadKeystore = System.getenv('MULTIGAME_UPLOAD_KEYSTORE')
+    if (uploadKeystore) {
+        signingConfigs {
+            subida {
+                storeFile file(uploadKeystore)
+                storePassword System.getenv('MULTIGAME_UPLOAD_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('MULTIGAME_UPLOAD_KEY_ALIAS')
+                keyPassword System.getenv('MULTIGAME_UPLOAD_KEY_PASSWORD')
+            }
         }
     }
     buildTypes {
+        debug {
+            if (keystore) signingConfig signingConfigs.pruebas
+        }
         release {
+            if (uploadKeystore) signingConfig signingConfigs.subida
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

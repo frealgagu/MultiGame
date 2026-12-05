@@ -6,3 +6,6 @@ dist/
 # Signing keys must never be committed
 *.keystore
 *.jks
+
+# The test keystore for debug APKs is meant to be shared (see android/app/build.gradle)
+!android/app/multigame-pruebas.keystore

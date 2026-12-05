@@ -62,7 +62,10 @@ const game: GameDef = {
 
     function render() {
       const perRow = tubes.length > 7 ? Math.ceil(tubes.length / 2) : tubes.length;
-      const w = Math.min(64, Math.floor(((ctx.root.clientWidth || 360) - 20) / perRow) - 10);
+      const rows = Math.ceil(tubes.length / perRow);
+      const fitW = Math.floor(((ctx.root.clientWidth || 360) - 20) / perRow) - 10;
+      const fitH = Math.floor((((ctx.root.clientHeight || 520) - 24 - (rows - 1) * 14) / rows - 14) / CAP);
+      const w = Math.max(24, Math.min(64, fitW, fitH));
       wrap.style.gridTemplateColumns = `repeat(${perRow}, ${w}px)`;
       wrap.replaceChildren(...tubes.map((t, i) => {
         const tube = h('button', { class: 'cs-tube' + (i === sel ? ' sel' : ''), onclick: () => tap(i) });
