@@ -89,6 +89,9 @@ import untangle from './untangle';
 import knifeThrow from './knife-throw';
 import numberDrop from './number-drop';
 import hexaStacks from './hexa-stacks';
+import pullPins from './pull-pins';
+import drawLine from './draw-line';
+import miniGolf from './mini-golf';
 import dominoes from './dominoes';
 
 /**
@@ -146,6 +149,8 @@ export const GAMES: GameDef[] = [
   paintMaze,
   waterDig,
   candyRope,
+  pullPins,
+  drawLine,
   jigsaw,
   hanoi,
   carEscape,
@@ -178,6 +183,7 @@ export const GAMES: GameDef[] = [
   fruitSlice,
   asteroids,
   knifeThrow,
+  miniGolf,
   mergeArmy,
   klondike,
   freecell,
