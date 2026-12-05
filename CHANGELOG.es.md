@@ -1,11 +1,18 @@
 # Novedades
 
-## v1.4.0 — Cinco juegos nuevos
+## v1.4.0 — Catorce juegos nuevos
 - Lleva el agua: excava la tierra para que el agua llegue al tubo.
 - Cuartos de gatos: un gato por fila, columna y cuarto, con tres vidas.
 - Pinta el laberinto: haz rodar la bola para pintar todas las casillas.
 - Fusiona tropas: compra tropas, fusiónalas en otras más fuertes y gana la batalla.
 - Caramelo colgante: corta las cuerdas para que el caramelo caiga en la boca de la rana.
+- Saca los pasadores: sácalos en el orden correcto para que el oro llegue a la copa sin tocar la lava.
+- Une las bolas: dibuja líneas para que las dos bolas rueden hasta juntarse.
+- Minigolf: mete la bola en el hoyo con los menos golpes posibles, entre paredes, arena y agua.
+- Lanza cuchillos: clava todos los cuchillos en el tronco que gira sin tocar otro.
+- Bloques numerados: suelta bloques con números y junta los iguales.
+- Pilas hexagonales: coloca pilas de hexágonos para juntar colores y eliminarlos.
+- Ilumina, Batalla naval y Desenreda: tres nuevos acertijos de lógica, con pistas.
 
 ## v1.3.0 — 44 juegos nuevos, favoritos, logros y pistas
 - ⭐ Favoritos: toca la estrella de un juego para tenerlo arriba en el menú, o mira solo tus favoritos.

@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 72):
 
 ```
-85 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
+94 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 2282):
+**Full description** (max 4000 characters, this one has 2419):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -25,19 +25,19 @@ Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans pu
 Le pendu, des mini mots croisés, des mots mêlés, devine le mot, des lettres mélangées, la roue de lettres, l’abeille de lettres, l’échelle de mots et la grille de lettres.
 
 🔗 CONNEXIONS ET CHEMINS
-Reliez les points, trait unique, tuyaux, ponts, labyrinthes et circuits.
+Reliez les points, trait unique, tuyaux, ponts, labyrinthes, circuits et démêle.
 
 🔢 CHIFFRES ET LOGIQUE
-Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles, boucle et chambres à chats.
+Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles, boucle, chambres à chats, lumière, bataille navale et blocs numérotés.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau et bonbon suspendu.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau, bonbon suspendu, tire les goupilles, trace la ligne et piles hexagonales.
 
 🧠 MÉMOIRE ET ATTENTION
 Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon, chaîne mentale et test du chimpanzé.
 
 🕹️ ARCADE
-Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits, astéroïdes et fusion de troupes.
+Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits, astéroïdes, fusion de troupes, lancer de couteaux et mini-golf.
 
 🃏 CARTES
 Solitaire classique, FreeCell, pyramide et Spider.
@@ -80,10 +80,10 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <fr-FR>
-• Guide l’eau : creusez la terre pour que l’eau arrive au tuyau.
-• Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
-• Labyrinthe à peindre : faites rouler la bille pour peindre toutes les cases.
-• Fusion de troupes : achetez des troupes, fusionnez-les en plus fortes et gagnez la bataille.
-• Bonbon suspendu : coupez les cordes pour que le bonbon tombe dans la bouche de la grenouille.
+14 nouveaux jeux :
+• Tire les goupilles, Trace la ligne et Mini-golf : de la physique à réfléchir.
+• Lancer de couteaux, Blocs numérotés et Piles hexagonales.
+• Guide l’eau, Bonbon suspendu, Labyrinthe à peindre et Fusion de troupes.
+• Chambres à chats, Lumière, Bataille navale et Démêle, avec indices.
 </fr-FR>
 ```

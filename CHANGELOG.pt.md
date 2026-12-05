@@ -1,11 +1,18 @@
 # Novidades
 
-## v1.4.0 — Cinco jogos novos
+## v1.4.0 — Catorze jogos novos
 - Leve a água: cave a terra para a água chegar ao cano.
 - Quartos de gatos: um gato por linha, coluna e quarto, com três vidas.
 - Pinte o labirinto: role a bola para pintar todas as casas.
 - Funda as tropas: compre tropas, funda-as em outras mais fortes e vença a batalha.
 - Doce pendurado: corte as cordas para o doce cair na boca do sapo.
+- Puxe os pinos: puxe-os na ordem certa para o ouro chegar à taça sem tocar na lava.
+- Desenhe a linha: desenhe linhas para as duas bolas rolarem até se juntar.
+- Minigolfe: acerte o buraco com o mínimo de tacadas, entre paredes, areia e água.
+- Lance facas: crave todas as facas no tronco que gira sem acertar outra.
+- Blocos numerados: solte blocos com números e junte os iguais.
+- Pilhas hexagonais: coloque pilhas de hexágonos para juntar cores e eliminá-las.
+- Ilumine, Batalha naval e Desembarace: três novos desafios de lógica, com dicas.
 
 ## v1.3.0 — 44 jogos novos, favoritos, conquistas e dicas
 - ⭐ Favoritos: toque na estrela de um jogo para deixá-lo no topo do menu, ou veja só os seus favoritos.

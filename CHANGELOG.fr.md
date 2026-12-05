@@ -1,11 +1,18 @@
 # Nouveautés
 
-## v1.4.0 — Cinq nouveaux jeux
+## v1.4.0 — Quatorze nouveaux jeux
 - Guide l’eau : creusez la terre pour que l’eau arrive au tuyau.
 - Chambres à chats : un chat par ligne, colonne et chambre, avec trois vies.
 - Labyrinthe à peindre : faites rouler la bille pour peindre toutes les cases.
 - Fusion de troupes : achetez des troupes, fusionnez-les en plus fortes et gagnez la bataille.
 - Bonbon suspendu : coupez les cordes pour que le bonbon tombe dans la bouche de la grenouille.
+- Tire les goupilles : retirez-les dans le bon ordre pour que l’or arrive dans la coupe sans toucher la lave.
+- Trace la ligne : tracez des lignes pour que les deux balles se rejoignent.
+- Mini-golf : mettez la balle dans le trou en un minimum de coups, entre murs, sable et eau.
+- Lancer de couteaux : plantez tous les couteaux dans la bûche qui tourne sans en toucher un autre.
+- Blocs numérotés : lâchez des blocs numérotés et fusionnez les identiques.
+- Piles hexagonales : posez des piles d’hexagones pour réunir les couleurs et les effacer.
+- Lumière, Bataille navale et Démêle : trois nouveaux casse-têtes logiques, avec indices.
 
 ## v1.3.0 — 44 nouveaux jeux, favoris, succès et indices
 - ⭐ Favoris : touchez l’étoile d’un jeu pour le garder en haut du menu, ou ne voyez que vos favoris.

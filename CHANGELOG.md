@@ -2,12 +2,19 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
-## v1.4.0 — Five new games
+## v1.4.0 — Fourteen new games
 - Dig the Water: dig through the dirt so the water reaches the pipe.
 - Cat Rooms: one cat per row, column and room, with three lives.
 - Paint Maze: roll the ball to paint every square of the maze.
 - Merge Army: buy troops, merge them into stronger ones and win the battle.
 - Candy Drop: cut the ropes so the candy falls into the frog’s mouth.
+- Pull the Pins: pull the pins in the right order so the gold reaches the cup without touching the lava.
+- Draw the Line: draw lines so the two balls roll together.
+- Mini Golf: sink the ball in as few shots as you can, around walls, sand and water.
+- Knife Throw: throw every knife into the spinning log without hitting another.
+- Number Drop: drop numbered blocks and merge the equal ones.
+- Hexa Stacks: place stacks of hexagons so matching colors pile up and clear.
+- Light Up, Battleships and Untangle: three new logic puzzles, with hints.
 
 ## v1.3.0 — 44 new games, favorites, achievements and hints
 - ⭐ Favorites: tap the star of a game to keep it at the top of the menu, or see only your favorites.

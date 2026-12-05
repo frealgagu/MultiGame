@@ -13,10 +13,10 @@ MultiGame
 **Short description** (max 80 characters, this one has 64):
 
 ```
-85 logic, word, memory, arcade, card and board games in one app.
+94 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 2011):
+**Full description** (max 4000 characters, this one has 2124):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -25,19 +25,19 @@ Lots of games to train your brain, all in one app, with no ads and no internet n
 Hangman, mini crosswords, word search, guess the word, scrambled words, word wheel, letter bee, word ladder and letter grid.
 
 🔗 CONNECT AND PATHS
-Connect the dots, one stroke, pipes, bridges, mazes and circuits.
+Connect the dots, one stroke, pipes, bridges, mazes, circuits and untangle.
 
 🔢 NUMBERS AND LOGIC
-Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop and cat rooms.
+Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop, cat rooms, light up, battleships and number drop.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water and candy drop.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water, candy drop, pull the pins, draw the line and hexa stacks.
 
 🧠 MEMORY AND FOCUS
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
 
 🕹️ ARCADE
-Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice, asteroids and merge army.
+Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice, asteroids, merge army, knife throw and mini golf.
 
 🃏 CARDS
 Classic solitaire, FreeCell, pyramid and Spider.
@@ -80,10 +80,10 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 
 ```
 <en-US>
-• Dig the Water: dig through the dirt so the water reaches the pipe.
-• Cat Rooms: one cat per row, column and room, with three lives.
-• Paint Maze: roll the ball to paint every square of the maze.
-• Merge Army: buy troops, merge them into stronger ones and win the battle.
-• Candy Drop: cut the ropes so the candy falls into the frog’s mouth.
+14 new games:
+• Pull the Pins, Draw the Line and Mini Golf: physics puzzles.
+• Knife Throw, Number Drop and Hexa Stacks.
+• Dig the Water, Candy Drop, Paint Maze and Merge Army.
+• Cat Rooms, Light Up, Battleships and Untangle, with hints.
 </en-US>
 ```
