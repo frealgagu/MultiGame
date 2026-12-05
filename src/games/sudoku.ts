@@ -2,7 +2,7 @@ import { h } from '../core/dom';
 import type { GameDef, Rng } from '../core/types';
 import { makeBoard } from './shared';
 
-interface Shape { n: number; bw: number; bh: number }
+export interface Shape { n: number; bw: number; bh: number }
 
 /** 4×4 for the first levels, 6×6 for easy ones and 9×9 from medium on. */
 function shapeFor(d: number): Shape {
@@ -19,7 +19,7 @@ function givensFor(n: number, d: number): number {
 }
 
 /** Counts solutions (up to `limit`) with a bitmask backtracking solver; fills `out` with the first. */
-function solve(grid: number[], s: Shape, limit: number, rng?: Rng, out?: number[]): number {
+export function solve(grid: number[], s: Shape, limit: number, rng?: Rng, out?: number[]): number {
   const { n, bw, bh } = s;
   const g = grid.slice();
   const full = (1 << (n + 1)) - 2;

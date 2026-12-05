@@ -25,6 +25,10 @@ import kakuro from './kakuro';
 import calcudoku from './calcudoku';
 import skyscrapers from './skyscrapers';
 import hitori from './hitori';
+import futoshiki from './futoshiki';
+import killerSudoku from './killer-sudoku';
+import stars from './stars';
+import loop from './loop';
 import blockFit from './block-fit';
 import unblock from './unblock';
 import sliding from './sliding';
@@ -101,6 +105,10 @@ export const GAMES: GameDef[] = [
   calcudoku,
   skyscrapers,
   hitori,
+  futoshiki,
+  killerSudoku,
+  stars,
+  loop,
   blockFit,
   unblock,
   sliding,

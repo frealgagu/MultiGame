@@ -772,3 +772,39 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 .m3-cell.special::after { content: attr(data-sp); position: absolute; right: 1px; bottom: 0; font-size: 40%; }
 .m3-cell.fall { animation: m3fall 0.25s ease-in; }
 @keyframes m3fall { from { transform: translateY(-40%); opacity: 0.3; } }
+
+/* futoshiki */
+.fu-board { display: grid; justify-content: center; }
+.fu-cell { background: var(--panel); color: var(--c); }
+.fu-cell.given { color: var(--text); background: var(--panel2); }
+.fu-cell.sel { background: color-mix(in srgb, var(--c) 40%, var(--panel)); }
+.fu-cell.bad { color: var(--bad); }
+.fu-sign { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--muted); }
+.fu-sign.bad { color: var(--bad); }
+
+/* killer sudoku */
+.ks-cell { border-radius: 0; background: var(--panel); color: var(--c); }
+.ks-cell.given { color: var(--text); }
+.ks-cell.sel { background: color-mix(in srgb, var(--c) 40%, var(--panel)); }
+.ks-cell.same { background: color-mix(in srgb, var(--c) 18%, var(--panel)); }
+.ks-cell.bad .cd-value { color: var(--bad); }
+.ks-cage { position: absolute; border: 1px dashed var(--muted); pointer-events: none; }
+.ks-sum { position: absolute; top: 1px; left: 2px; font-size: max(8px, calc(var(--cs) * 0.22)); font-weight: 700; color: var(--text); background: var(--panel); padding: 0 1px; line-height: 1; }
+
+/* star battle */
+.st-cell { border-radius: 0; background: color-mix(in srgb, var(--tint) 45%, var(--panel)); color: var(--text); }
+.st-cell.dot { color: var(--text); font-weight: 900; }
+.st-cell.bad { box-shadow: inset 0 0 0 3px var(--bad); }
+
+/* loop */
+.lp-board { display: block; touch-action: manipulation; }
+.lp-dot { fill: var(--text); }
+.lp-clue { font-size: 24px; font-weight: 800; fill: var(--text); }
+.lp-clue.ok { fill: var(--good); }
+.lp-clue.bad { fill: var(--bad); }
+.lp-line { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.lp-edge.s1 .lp-line { stroke: var(--c); stroke-width: 6; stroke-dasharray: none; stroke-linecap: round; }
+.lp-x { font-size: 13px; fill: var(--bad); display: none; }
+.lp-edge.s2 .lp-x { display: block; }
+.lp-edge.s2 .lp-line { display: none; }
+.lp-hit { stroke: transparent; stroke-width: 26; cursor: pointer; }
