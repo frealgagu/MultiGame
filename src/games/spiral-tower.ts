@@ -30,6 +30,8 @@ export function makeTower(rng: Rng, d: number): number[][] {
     floors.push(floor);
   }
   floors.push(new Array(SECTORS).fill(SOLID));
+  // Falling through a hole never lands straight on red: that would be a trap with no way out.
+  for (let f = 0; f + 1 < floors.length; f++) floors[f].forEach((v, k) => { if (v === HOLE && floors[f + 1][k] === RED) floors[f + 1][k] = SOLID; });
   return floors;
 }
 
@@ -46,6 +48,7 @@ const game: GameDef = {
   icon: '🌀',
   category: 'arcade',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: { name: 'Spiral Tower', desc: 'Turn the tower so the bouncing ball drops through the gaps', help: 'The ball bounces on the floors of the tower. Drag left and right to turn the tower and put a gap under the ball so it drops to the next floor.\nNever let the ball land on a red part. Reach the bottom of the tower to finish the level.', status: 'Floors: {a}/{b}', lost: 'The ball hit a red part' },
     es: { name: 'Torre en espiral', desc: 'Gira la torre para que la bola que rebota caiga por los huecos', help: 'La bola rebota sobre los pisos de la torre. Arrastra a izquierda y derecha para girar la torre y poner un hueco bajo la bola, para que caiga al piso siguiente.\nNunca dejes que la bola caiga sobre una parte roja. Llega al fondo de la torre para superar el nivel.', status: 'Pisos: {a}/{b}', lost: 'La bola tocó una parte roja' },

@@ -113,6 +113,7 @@ describe('spiral tower', () => {
       floors.slice(0, -1).forEach((f) => expect(f.includes(HOLE)).toBe(true));
       expect(floors[floors.length - 1].every((v) => v === SOLID)).toBe(true);
       expect(floors[0].includes(RED)).toBe(false);
+      floors.slice(0, -1).forEach((f, i) => f.forEach((v, k) => { if (v === HOLE) expect(floors[i + 1][k]).not.toBe(RED); }));
     }
     expect(frontSector(0)).toBe(3);
   });

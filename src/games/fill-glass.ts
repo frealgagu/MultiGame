@@ -82,7 +82,7 @@ const game: GameDef = {
     const rate = pourRate(d);
 
     const reset = () => {
-      const gl = glasses[index];
+      const gl = glasses[Math.min(index, glasses.length - 1)];
       vol = 0; held = 0; idle = 0; leaving = 0; falling.length = 0;
       x = gl.speed ? W + 80 : TAP_X;
     };
@@ -100,7 +100,7 @@ const game: GameDef = {
 
     ctx.loop((dt) => {
       t += dt;
-      const gl = glasses[index];
+      const gl = glasses[Math.min(index, glasses.length - 1)];
       const half = SHAPES[gl.shape](1) / 2;
       if (!over) {
         if (gl.speed && !leaving) x -= gl.speed * dt;

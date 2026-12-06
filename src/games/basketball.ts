@@ -6,6 +6,8 @@ const BALL_R = 20;
 const RIM = 34;
 const GRAVITY = 1500;
 const START = { x: W / 2, y: H - 80 };
+/** Physics step, in seconds. */
+export const STEP = 1 / 240;
 
 export interface Hoop { x: number; y: number; move: number; speed: number; phase: number }
 
@@ -14,8 +16,8 @@ export const hoopAt = (hp: Hoop, t: number) => ({ x: hp.x + Math.sin(t * hp.spee
 
 export function makeShots(rng: Rng, d: number, count: number): Hoop[] {
   return Array.from({ length: count }, () => {
-    const move = d < 0.4 ? 0 : rng.chance(0.3 + d * 0.5) ? 30 + d * 70 : 0;
-    return { x: 120 + rng.next() * 160, y: 150 + rng.next() * (120 + d * 60), move, speed: 1 + d * 1.5, phase: rng.next() * 6 };
+    const move = d < 0.4 ? 0 : rng.chance(0.3 + d * 0.5) ? 25 + d * 45 : 0;
+    return { x: 120 + rng.next() * 160, y: 150 + rng.next() * (120 + d * 60), move, speed: 0.8 + d * 1, phase: rng.next() * 6 };
   });
 }
 
@@ -48,6 +50,7 @@ const game: GameDef = {
   icon: '🏀',
   category: 'arcade',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: { name: 'Basketball', desc: 'Flick the ball into the hoop', help: 'Flick the ball upwards with your finger: the faster and longer the flick, the stronger the throw.\nMake the baskets you need before you run out of balls. On harder levels the hoop moves from side to side.', status: '🏀 {a}/{b} · Balls: {n}', lost: 'No balls left' },
     es: { name: 'Canasta', desc: 'Lanza el balón al aro con el dedo', help: 'Lanza el balón hacia arriba deslizando el dedo: cuanto más rápido y largo el gesto, más fuerte el tiro.\nEncesta las canastas que se piden antes de quedarte sin balones. En los niveles difíciles el aro se mueve de lado a lado.', status: '🏀 {a}/{b} · Balones: {n}', lost: 'No quedan balones' },
@@ -57,11 +60,11 @@ const game: GameDef = {
   start(ctx) {
     const { d } = ctx.difficulty;
     const goal = Math.round(3 + d * 3);
-    const balls = goal + (d < 0.3 ? 4 : d < 0.6 ? 3 : d < 0.85 ? 2 : 1);
+    const balls = goal + (d < 0.3 ? 4 : d < 0.85 ? 3 : 2);
     const hoops = makeShots(ctx.rng, d, balls);
     const { canvas, g } = fitCanvas(ctx.root, W / H);
     let shot = 0, made = 0, t = 0, over = false;
-    let ball: Ball | null = null, flightT = 0, scored = false, flash = 0;
+    let ball: Ball | null = null, flightT = 0, scored = false, flash = 0, acc = 0;
     let drag: { x: number; y: number; t: number } | null = null;
 
     const toLocal = (e: PointerEvent) => {
@@ -80,7 +83,7 @@ const game: GameDef = {
       const speed = Math.min(1500, Math.max(600, Math.hypot(dx, dy) / secs * 0.55));
       const len = Math.hypot(dx, dy);
       ball = { x: START.x, y: START.y, vx: (dx / len) * speed, vy: (dy / len) * speed };
-      flightT = 0; scored = false;
+      flightT = 0; scored = false; acc = 0;
       ctx.sfx('tap');
     });
 
@@ -98,8 +101,10 @@ const game: GameDef = {
       const board = hoop.x > W / 2 ? 1 : -1;
       if (ball) {
         flightT += dt;
-        for (let k = 0; k < 4; k++) {
-          if (stepBall(ball, hoop, board, dt / 4) && !scored) {
+        // Fixed steps, so a throw flies the same at any frame rate.
+        acc += dt;
+        for (; acc >= STEP; acc -= STEP) {
+          if (stepBall(ball, hoopAt(hp, t - acc), board, STEP) && !scored) {
             scored = true; made++; flash = 1;
             ctx.sfx('good'); ctx.vibrate(30);
           }
