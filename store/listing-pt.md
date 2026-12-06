@@ -76,13 +76,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.7.0)
+## Release notes (v1.7.1)
 
 ```
 <pt-BR>
-Dez jogos novos 🎉
-• Flechas fora, Desparafuse, Inunde o tabuleiro, Pinte por números e Corte exato: quebra-cabeças de um toque.
-• Buraco comilão, Cesta, Torre em espiral e Encha o copo: arcade com níveis cada vez mais difíceis.
-• Fusão de dados: junte três dados iguais para subir de número.
+• As categorias da lista de jogos podem ser recolhidas: toque num título para esconder ou mostrar seus jogos. O menu lembra sua escolha.
+• Torre em espiral: um buraco nunca deixa a bola cair no vermelho.
+• Cesta: os arremessos voam igual em todos os aparelhos e os níveis mais difíceis ficaram mais justos.
+• Encha o copo: corrigido um erro depois do último copo.
 </pt-BR>
 ```

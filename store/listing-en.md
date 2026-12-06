@@ -76,13 +76,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.7.0)
+## Release notes (v1.7.1)
 
 ```
 <en-US>
-Ten new games 🎉
-• Arrows Out, Unscrew, Flood It, Paint by Numbers and Exact Cut: one-tap puzzles.
-• Hungry Hole, Basketball, Spiral Tower and Fill the Glass: arcade games with levels that get harder.
-• Dice Merge: put three equal dice together to make a higher one.
+• Categories in the game list can be folded away: tap a title to hide or show its games. The menu remembers your choice.
+• Spiral Tower: a gap never drops the ball straight onto red.
+• Basketball: throws fly the same on every device, and the hardest levels are fairer.
+• Fill the Glass: fixed an error after the last glass.
 </en-US>
 ```

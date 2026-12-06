@@ -76,13 +76,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.7.0)
+## Release notes (v1.7.1)
 
 ```
 <fr-FR>
-Dix nouveaux jeux 🎉
-• Flèches dehors, Dévisse, Inondation, Coloriage magique et Coupe exacte : des casse-têtes d’un seul geste.
-• Trou glouton, Panier, Tour en spirale et Remplis le verre : de l’arcade avec des niveaux de plus en plus durs.
-• Fusion de dés : réunissez trois dés égaux pour monter d’un point.
+• Les catégories de la liste des jeux se replient : touchez un titre pour masquer ou afficher ses jeux. Le menu retient votre choix.
+• Tour en spirale : un trou ne fait jamais tomber la balle sur le rouge.
+• Panier : les tirs volent pareil sur tous les appareils et les niveaux les plus durs sont plus justes.
+• Remplis le verre : correction d’une erreur après le dernier verre.
 </fr-FR>
 ```

@@ -126,13 +126,13 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.7.0)
+## Release notes (v1.7.1)
 
 ```
 <es-419>
-Diez juegos nuevos 🎉
-• Flechas fuera, Desatornilla, Inunda el tablero, Pinta por números y Corte exacto: rompecabezas de un toque.
-• Agujero tragón, Canasta, Torre en espiral y Llena el vaso: arcade con niveles cada vez más difíciles.
-• Dados fusión: junta tres dados iguales para subir de número.
+• Las categorías de la lista de juegos se pueden plegar: toca un título para ocultar o mostrar sus juegos. El menú recuerda tu elección.
+• Torre en espiral: un hueco nunca deja caer la bola sobre el rojo.
+• Canasta: los tiros vuelan igual en todos los dispositivos y los niveles más difíciles son más justos.
+• Llena el vaso: corregido un error tras el último vaso.
 </es-419>
 ```
