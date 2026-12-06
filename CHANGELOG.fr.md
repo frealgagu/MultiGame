@@ -2,9 +2,9 @@
 
 ## v1.6.0 — Des niveaux inédits
 - Plus de 650 mots par langue dans les jeux de mots, avec six nouvelles catégories : le corps, les vêtements, les sports, les transports, l’école et la ville.
-- Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré tous les autres.
-- Traverse la rivière : les premiers niveaux sont tous différents et vont du plus facile au plus difficile.
-- Binaire : correction de certaines grandes grilles qui s’affichaient vides.
+- Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré les autres.
+- Traverse la rivière : les premiers niveaux sont tous différents, du plus facile au plus difficile, et aucun niveau ne revient avant 30 niveaux.
+- Binaire : corrigé, certaines grandes grilles s’affichaient vides.
 
 ## v1.5.0 — Traverse la rivière
 - Traverse la rivière : faites traverser le troupeau sans que les loups attrapent les moutons. Bergers, chiens, un passeur, des béliers qui prennent deux places, des îles et une seconde barque font de chaque niveau une nouvelle énigme.

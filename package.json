@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:levels": "LEVELS=${LEVELS:-1000} vitest run test/levels.test.ts",
+    "test:repeats": "REPEATS=1 vitest run test/repeats-long.test.ts",
     "android:sync": "npm run build && cap sync android",
     "android:open": "npx cap open android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"

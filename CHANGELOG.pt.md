@@ -3,7 +3,7 @@
 ## v1.6.0 — Níveis novos
 - Mais de 650 palavras por idioma nos jogos de palavras, com seis categorias novas: o corpo, roupas, esportes, transporte, escola e a cidade.
 - Forca, Adivinhe a palavra e Letras embaralhadas não repetem mais uma palavra antes de mostrar todas as outras.
-- Atravesse o rio: os primeiros níveis são todos diferentes e vão do fácil ao mais difícil.
+- Atravesse o rio: os primeiros níveis são todos diferentes e vão do fácil ao mais difícil, e nenhum nível volta antes de 30 níveis.
 - Binário: corrigidos alguns tabuleiros grandes que apareciam vazios.
 
 ## v1.5.0 — Atravesse o rio

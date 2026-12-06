@@ -133,7 +133,7 @@ The translations of the names and descriptions are in the other listings.
 Niveles nuevos ✨
 • Más de 650 palabras por idioma en los juegos de palabras, con seis categorías nuevas: el cuerpo, la ropa, los deportes, el transporte, la escuela y la ciudad.
 • El ahorcado, Adivina la palabra y Letras revueltas ya no repiten una palabra hasta haber mostrado todas las demás.
-• Cruza el río: los primeros niveles son todos distintos y van de fáciles a más difíciles.
+• Cruza el río: los primeros niveles son todos distintos y van de fáciles a más difíciles, y ningún nivel vuelve antes de 30 niveles.
 • Binario: corregidos algunos tableros grandes que salían vacíos.
 </es-419>
 ```

@@ -82,8 +82,8 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 <fr-FR>
 Des niveaux inédits ✨
 • Plus de 650 mots par langue dans les jeux de mots, avec six nouvelles catégories : le corps, les vêtements, les sports, les transports, l’école et la ville.
-• Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré tous les autres.
-• Traverse la rivière : les premiers niveaux sont tous différents et vont du plus facile au plus difficile.
-• Binaire : correction de certaines grandes grilles qui s’affichaient vides.
+• Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré les autres.
+• Traverse la rivière : les premiers niveaux sont tous différents, du plus facile au plus difficile, et aucun niveau ne revient avant 30 niveaux.
+• Binaire : corrigé, certaines grandes grilles s’affichaient vides.
 </fr-FR>
 ```

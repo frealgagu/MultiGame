@@ -107,7 +107,8 @@ The hardware back button closes dialogs and returns to the menu; on the menu it 
 
 ```bash
 npm test           # Vitest: translations, backups, release notes, seeded generator, no early repeats
-npm run test:levels  # long check that River Crossing levels can be solved (LEVELS=1000 by default)
+npm run test:levels  # long check that River Crossing levels can be solved and do not come back within 30 levels (LEVELS=1000 by default)
+npm run test:repeats # long check that word games (100,000 levels) and Binary (10,000) do not repeat within 30 levels
 ```
 
 The publish workflow runs them before building.

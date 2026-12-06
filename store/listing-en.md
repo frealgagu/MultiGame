@@ -83,7 +83,7 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 Fresh levels ✨
 • More than 650 words per language in the word games, with six new categories: the body, clothes, sports, transport, school and the city.
 • Hangman, Guess the Word and Scrambled Words no longer repeat a word until they have shown all the others.
-• River Crossing: the first levels are all different and go from easy to harder.
+• River Crossing: the first levels are all different and go from easy to harder, and a level never comes back within 30 levels.
 • Binary: fixed some big boards that came out empty.
 </en-US>
 ```

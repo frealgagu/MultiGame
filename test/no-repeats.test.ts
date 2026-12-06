@@ -43,7 +43,7 @@ describe('puzzle games do not repeat levels early', () => {
     }
   }, 60000);
 
-  it('river crossing: the first levels are all different, and later ones do not come back soon', async () => {
+  it('river crossing: the first levels are all different, and later ones do not come back within 30 levels', async () => {
     const last = new Map<string, number>();
     for (let lv = 1; lv <= 80; lv++) {
       await new Promise((r) => setTimeout(r));
@@ -51,7 +51,7 @@ describe('puzzle games do not repeat levels early', () => {
       const key = JSON.stringify([counts, boats, wolvesRow]);
       const before = last.get(key);
       if (lv <= 30) expect(before, `level ${lv}`).toBeUndefined();
-      else if (before) expect(lv - before, `level ${lv} repeats level ${before}`).toBeGreaterThanOrEqual(10);
+      else if (before) expect(lv - before, `level ${lv} repeats level ${before}`).toBeGreaterThanOrEqual(30);
       last.set(key, lv);
     }
   }, 60000);

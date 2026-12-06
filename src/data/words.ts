@@ -2,6 +2,7 @@ import type { Lang } from '../core/types';
 import { en } from './words-more/en';
 import { es } from './words-more/es';
 import { fr } from './words-more/fr';
+import { LONG } from './words-more/long';
 import { pt } from './words-more/pt';
 import type { MoreWords } from './words-more/types';
 
@@ -81,7 +82,7 @@ export function getWords(lang: Lang): WordEntry[] {
   if (cache[lang]) return cache[lang]!;
   const list: WordEntry[] = [];
   const seen = new Set<string>();
-  for (const source of [RAW[lang], MORE[lang]]) {
+  for (const source of [RAW[lang], MORE[lang], LONG[lang]]) {
     for (const [category, entries] of Object.entries(source) as [WordCategory, string[]][]) {
       for (const e of entries) {
         const [display, clue] = e.split('|');

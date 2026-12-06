@@ -113,12 +113,28 @@ export function solveRiver(lv: Pick<RiverLevel, 'places' | 'boats' | 'wolvesRow'
  * islands (some with animals already on them), rams that take two seats, rowing wolves and a
  * second boat. Kept if its shortest solution is about as long as the difficulty asks.
  */
-export function makeRiver(rng: Rng, d: number): RiverLevel {
+/** Two generated levels that come out the same are at least this many levels apart. */
+export const RIVER_GAP = 31;
+
+/** A number worked out from the layout of a level: the same layout always gives the same one. */
+export function riverPrint(lv: Pick<RiverLevel, 'counts' | 'boats' | 'wolvesRow'>): number {
+  const text = JSON.stringify([lv.counts, lv.boats, lv.wolvesRow]);
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return hash >>> 0;
+}
+
+/**
+ * A random level for difficulty `d`. With `slot` (the level number), it only takes
+ * layouts whose riverPrint matches the slot modulo RIVER_GAP, so the same layout can
+ * only come back RIVER_GAP levels later (or a multiple of it).
+ */
+export function makeRiver(rng: Rng, d: number, slot?: number): RiverLevel {
   const want = Math.round(3 + d * 16);
   let best: RiverLevel | null = null, bestOff = Infinity;
   // A fixed amount of searching, so the same level always comes out.
   const spent = { n: 0 };
-  for (let attempt = 0; attempt < 400 && (!best || spent.n < 120000); attempt++) {
+  for (let attempt = 0, draws = 0; attempt < 400 && draws < 400 * RIVER_GAP * 3 && (!best || spent.n < 120000); draws++) {
     const islands = d < 0.3 ? 0 : d < 0.6 ? rng.int(0, 1) : rng.int(0, 2);
     const places = 2 + islands;
     const g = new Array(KINDS).fill(0);
@@ -144,6 +160,9 @@ export function makeRiver(rng: Rng, d: number): RiverLevel {
       }
     }
     if (!counts.every(safe) || !canRow(counts[0], wolvesRow)) continue;
+    // Layouts are cheap to draw: skip those of another slot before solving.
+    if (slot !== undefined && riverPrint({ counts, boats, wolvesRow }) % RIVER_GAP !== slot % RIVER_GAP) continue;
+    attempt++;
     // Small levels belong to the catalog of easy levels (see smallLevels): only as a last resort.
     const small = boats.length === 1 && boats[0].cap === 2 && !g[RAM] && !wolvesRow && counts.slice(1).every((c) => c.every((n) => !n));
     const lv = { places, counts, boats, wolvesRow, best: 0 };
@@ -153,7 +172,8 @@ export function makeRiver(rng: Rng, d: number): RiverLevel {
     if (off < bestOff) { best = { ...lv, best: plan.length }; bestOff = off; }
     if (off <= 2) break;
   }
-  return best!;
+  // No layout of this slot was found: take any.
+  return best ?? makeRiver(rng, d);
 }
 
 let catalog: { ramp: RiverLevel[]; easy: RiverLevel[] } | null = null;
@@ -202,7 +222,7 @@ export function riverLevel(level: number): RiverLevel {
     const { easy } = smallLevels();
     return structuredClone(easy[occurrence(level, isEasy) % easy.length]);
   }
-  return makeRiver(createRng(`river-crossing#${level}`), difficultyFor(level).d);
+  return makeRiver(createRng(`river-crossing#${level}`), difficultyFor(level).d, level);
 }
 
 const game: GameDef = {
