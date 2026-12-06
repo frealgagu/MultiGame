@@ -10,13 +10,13 @@ Translation for Play Console (*Main store listing → Manage translations → Po
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 76):
+**Short description** (max 80 characters, this one has 77):
 
 ```
-95 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
+105 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
-**Full description** (max 4000 characters, this one has 2308):
+**Full description** (max 4000 characters, this one has 2458):
 
 ```
 Um monte de jogos para treinar a mente, todos em um só app, sem anúncios e sem internet.
@@ -28,16 +28,16 @@ Forca, minipalavras cruzadas, caça-palavras, adivinhe a palavra, letras embaral
 Ligue os pontos, um só traço, canos, pontes, labirintos, circuitos e desembarace.
 
 🔢 NÚMEROS E LÓGICA
-Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas, laço, quartos de gatos, ilumine, batalha naval e blocos numerados.
+Sudoku, 2048, soma alvo, nonogramas, campo minado, faça 24, cálculo rápido, apague as luzes, rainhas, binário, kakuro, calcudoku, arranha-céus, hitori, futoshiki, sudoku assassino, estrelas, laço, quartos de gatos, ilumine, batalha naval, blocos numerados e fusão de dados.
 
 🧩 QUEBRA-CABEÇAS
-Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto, leve a água, doce pendurado, puxe os pinos, desenhe a linha, pilhas hexagonais e atravesse o rio.
+Encaixe blocos, desbloqueie o carro, quebra-cabeça deslizante, ordene as cores, tangram, empurre caixas, barracas e árvores, deslize no gelo, quebra-cabeça, torre de Hanói, saída de carros, novelos, estacionamento de cores, portas de cores, trio de peças, mahjong, porcas e parafusos, combine 3, pinte o labirinto, leve a água, doce pendurado, puxe os pinos, desenhe a linha, pilhas hexagonais, atravesse o rio, flechas fora, desparafuse, inunde o tabuleiro, pinte por números e corte exato.
 
 🧠 MEMÓRIA E ATENÇÃO
 Pares, encontre a diferença, efeito Stroop, memória da grade, o diferente, Simão, corrente mental e teste do chimpanzé.
 
 🕹️ ARCADE
-Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão, blocos que caem, pinball, bolhas, junte as frutas, corta frutas, asteroides, funda as tropas, lance facas e minigolfe.
+Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteoros, voo de balão, blocos que caem, pinball, bolhas, junte as frutas, corta frutas, asteroides, funda as tropas, lance facas, minigolfe, buraco comilão, cesta, torre em espiral e encha o copo.
 
 🃏 CARTAS
 Paciência clássica, FreeCell, pirâmide e Spider.
@@ -76,14 +76,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.6.0)
+## Release notes (v1.7.0)
 
 ```
 <pt-BR>
-Níveis novos ✨
-• Mais de 650 palavras por idioma nos jogos de palavras, com seis categorias novas: o corpo, roupas, esportes, transporte, escola e a cidade.
-• Forca, Adivinhe a palavra e Letras embaralhadas não repetem mais uma palavra antes de mostrar todas as outras.
-• Atravesse o rio: os primeiros níveis são todos diferentes e vão do fácil ao mais difícil, e nenhum nível volta antes de 30 níveis.
-• Binário: corrigidos alguns tabuleiros grandes que apareciam vazios.
+Dez jogos novos 🎉
+• Flechas fora, Desparafuse, Inunde o tabuleiro, Pinte por números e Corte exato: quebra-cabeças de um toque.
+• Buraco comilão, Cesta, Torre em espiral e Encha o copo: arcade com níveis cada vez mais difíceis.
+• Fusão de dados: junte três dados iguais para subir de número.
 </pt-BR>
 ```

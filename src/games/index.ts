@@ -94,6 +94,16 @@ import drawLine from './draw-line';
 import miniGolf from './mini-golf';
 import riverCrossing from './river-crossing';
 import dominoes from './dominoes';
+import arrowsOut from './arrows-out';
+import screws from './screws';
+import flood from './flood';
+import paintNumbers from './paint-numbers';
+import hole from './hole';
+import basketball from './basketball';
+import spiralTower from './spiral-tower';
+import fillGlass from './fill-glass';
+import diceMerge from './dice-merge';
+import exactCut from './exact-cut';
 
 /**
  * Game registry. To add a game, create a module exporting a `GameDef`
@@ -119,6 +129,7 @@ export const GAMES: GameDef[] = [
   sudoku,
   g2048,
   numberDrop,
+  diceMerge,
   targetSum,
   nonogram,
   minesweeper,
@@ -152,6 +163,11 @@ export const GAMES: GameDef[] = [
   candyRope,
   pullPins,
   riverCrossing,
+  arrowsOut,
+  screws,
+  flood,
+  paintNumbers,
+  exactCut,
   drawLine,
   jigsaw,
   hanoi,
@@ -185,6 +201,10 @@ export const GAMES: GameDef[] = [
   fruitSlice,
   asteroids,
   knifeThrow,
+  hole,
+  basketball,
+  spiralTower,
+  fillGlass,
   miniGolf,
   mergeArmy,
   klondike,

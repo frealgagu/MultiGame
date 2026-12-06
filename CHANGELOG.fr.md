@@ -1,5 +1,17 @@
 # Nouveautés
 
+## v1.7.0 — Dix nouveaux jeux
+- Flèches dehors : touchez les blocs pour qu’ils s’envolent du plateau, dans le bon ordre.
+- Dévisse : retirez les vis pour faire tomber les plaques et rangez-les dans les boîtes de leur couleur.
+- Inondation : remplissez tout le plateau d’une seule couleur en peu de coups.
+- Coloriage magique : coloriez des images case par case.
+- Coupe exacte : coupez une forme d’un trait pour obtenir exactement la part demandée.
+- Trou glouton : déplacez le trou pour tout avaler, en grandissant à chaque bouchée.
+- Panier : lancez le ballon dans le panier d’un geste.
+- Tour en spirale : tournez la tour pour que la balle qui rebondit tombe dans les trous.
+- Remplis le verre : versez jusqu’à ce que l’eau soit entre les lignes.
+- Fusion de dés : réunissez trois dés égaux pour les fusionner en un plus grand.
+
 ## v1.6.0 — Des niveaux inédits
 - Plus de 650 mots par langue dans les jeux de mots, avec six nouvelles catégories : le corps, les vêtements, les sports, les transports, l’école et la ville.
 - Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré les autres.

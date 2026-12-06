@@ -1,7 +1,7 @@
 {
   "name": "multigame",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.7.0",
   "license": "MIT",
   "type": "module",
   "description": "A collection of casual puzzle, logic, word and arcade games for the web and Android.",

@@ -10,13 +10,13 @@ Texts and images for Play Console (*Grow users → Store presence → Main store
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 73):
+**Short description** (max 80 characters, this one has 74):
 
 ```
-95 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
+105 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
 ```
 
-**Full description** (max 4000 characters, this one has 2322):
+**Full description** (max 4000 characters, this one has 2475):
 
 ```
 Un montón de juegos para entrenar la mente, todos en una sola app, sin publicidad y sin internet.
@@ -28,16 +28,16 @@ Ahorcado, minicrucigramas, sopa de letras, adivina la palabra, letras revueltas,
 Une los puntos, un solo trazo, tuberías, puentes, laberintos, circuitos y desenreda.
 
 🔢 NÚMEROS Y LÓGICA
-Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas, lazo, cuartos de gatos, ilumina, batalla naval y bloques numerados.
+Sudoku, 2048, suma objetivo, nonogramas, buscaminas, haz 24, cálculo rápido, apaga las luces, reinas, binario, kakuro, calcudoku, rascacielos, hitori, futoshiki, sudoku asesino, estrellas, lazo, cuartos de gatos, ilumina, batalla naval, bloques numerados y dados fusión.
 
 🧩 PUZLES
-Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto, lleva el agua, caramelo colgante, saca los pasadores, une las bolas, pilas hexagonales y cruza el río.
+Encaja bloques, desbloquea el carro, puzle deslizante, ordena colores, tangram, empuja cajas, tiendas y árboles, hielo resbaladizo, rompecabezas, torres de Hanói, salida de carros, ovillos, parqueadero de colores, puertas de colores, triple match, mahjong, tornillos, combina 3, pinta el laberinto, lleva el agua, caramelo colgante, saca los pasadores, une las bolas, pilas hexagonales, cruza el río, flechas fuera, desatornilla, inunda el tablero, pinta por números y corte exacto.
 
 🧠 MEMORIA Y ATENCIÓN
 Parejas, encuentra la diferencia, efecto Stroop, memoria de cuadrícula, el diferente, Simón, cadena mental y test del chimpancé.
 
 🕹️ ARCADE
-Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo, bloques que caen, pinball, burbujas, unir frutas, corta frutas, asteroides, fusiona tropas, lanza cuchillos y minigolf.
+Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de meteoritos, vuelo en globo, bloques que caen, pinball, burbujas, unir frutas, corta frutas, asteroides, fusiona tropas, lanza cuchillos, minigolf, agujero tragón, canasta, torre en espiral y llena el vaso.
 
 🃏 CARTAS
 Solitario clásico, FreeCell, pirámide y Spider.
@@ -126,14 +126,13 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.6.0)
+## Release notes (v1.7.0)
 
 ```
 <es-419>
-Niveles nuevos ✨
-• Más de 650 palabras por idioma en los juegos de palabras, con seis categorías nuevas: el cuerpo, la ropa, los deportes, el transporte, la escuela y la ciudad.
-• El ahorcado, Adivina la palabra y Letras revueltas ya no repiten una palabra hasta haber mostrado todas las demás.
-• Cruza el río: los primeros niveles son todos distintos y van de fáciles a más difíciles, y ningún nivel vuelve antes de 30 niveles.
-• Binario: corregidos algunos tableros grandes que salían vacíos.
+Diez juegos nuevos 🎉
+• Flechas fuera, Desatornilla, Inunda el tablero, Pinta por números y Corte exacto: rompecabezas de un toque.
+• Agujero tragón, Canasta, Torre en espiral y Llena el vaso: arcade con niveles cada vez más difíciles.
+• Dados fusión: junta tres dados iguales para subir de número.
 </es-419>
 ```

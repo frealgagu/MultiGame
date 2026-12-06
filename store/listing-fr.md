@@ -10,13 +10,13 @@ Translation for Play Console (*Main store listing → Manage translations → Fr
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 72):
+**Short description** (max 80 characters, this one has 73):
 
 ```
-95 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
+105 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
-**Full description** (max 4000 characters, this one has 2440):
+**Full description** (max 4000 characters, this one has 2582):
 
 ```
 Plein de jeux pour entraîner votre cerveau, réunis dans une seule app, sans publicité et sans internet.
@@ -28,16 +28,16 @@ Le pendu, des mini mots croisés, des mots mêlés, devine le mot, des lettres m
 Reliez les points, trait unique, tuyaux, ponts, labyrinthes, circuits et démêle.
 
 🔢 CHIFFRES ET LOGIQUE
-Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles, boucle, chambres à chats, lumière, bataille navale et blocs numérotés.
+Sudoku, 2048, somme cible, nonogrammes, démineur, compte 24, calcul rapide, éteindre les lumières, reines, binaire, kakuro, calcudoku, gratte-ciel, hitori, futoshiki, killer sudoku, étoiles, boucle, chambres à chats, lumière, bataille navale, blocs numérotés et fusion de dés.
 
 🧩 CASSE-TÊTES
-Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau, bonbon suspendu, tire les goupilles, trace la ligne, piles hexagonales et traverse la rivière.
+Blocs à placer, débloquer la voiture, taquin, tri des couleurs, tangram, pousse-caisses, tentes et arbres, glissade, puzzle, tours de Hanoï, sortie de voitures, pelotes, parking des couleurs, portes de couleurs, triple tuiles, mahjong, écrous et boulons, aligne 3, labyrinthe à peindre, guide l’eau, bonbon suspendu, tire les goupilles, trace la ligne, piles hexagonales, traverse la rivière, flèches dehors, dévisse, inondation, coloriage magique et coupe exacte.
 
 🧠 MÉMOIRE ET ATTENTION
 Paires, jeu des différences, effet Stroop, mémoire de grille, l’intrus, Simon, chaîne mentale et test du chimpanzé.
 
 🕹️ ARCADE
-Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits, astéroïdes, fusion de troupes, lancer de couteaux et mini-golf.
+Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de météores, vol en ballon, blocs qui tombent, flipper, bulles, fusion de fruits, coupe-fruits, astéroïdes, fusion de troupes, lancer de couteaux, mini-golf, trou glouton, panier, tour en spirale et remplis le verre.
 
 🃏 CARTES
 Solitaire classique, FreeCell, pyramide et Spider.
@@ -76,14 +76,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.6.0)
+## Release notes (v1.7.0)
 
 ```
 <fr-FR>
-Des niveaux inédits ✨
-• Plus de 650 mots par langue dans les jeux de mots, avec six nouvelles catégories : le corps, les vêtements, les sports, les transports, l’école et la ville.
-• Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré les autres.
-• Traverse la rivière : les premiers niveaux sont tous différents, du plus facile au plus difficile, et aucun niveau ne revient avant 30 niveaux.
-• Binaire : corrigé, certaines grandes grilles s’affichaient vides.
+Dix nouveaux jeux 🎉
+• Flèches dehors, Dévisse, Inondation, Coloriage magique et Coupe exacte : des casse-têtes d’un seul geste.
+• Trou glouton, Panier, Tour en spirale et Remplis le verre : de l’arcade avec des niveaux de plus en plus durs.
+• Fusion de dés : réunissez trois dés égaux pour monter d’un point.
 </fr-FR>
 ```

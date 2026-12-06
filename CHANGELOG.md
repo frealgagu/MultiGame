@@ -2,6 +2,18 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
+## v1.7.0 — Ten new games
+- Arrows Out: tap the blocks so they fly off the board, in the right order.
+- Unscrew: take out the screws so the plates fall, and drop them into boxes of their color.
+- Flood It: fill the whole board with one color in a few moves.
+- Paint by Numbers: color pictures square by square.
+- Exact Cut: cut a shape with one line to get exactly the share asked for.
+- Hungry Hole: move the hole to swallow everything, growing with every bite.
+- Basketball: flick the ball into the hoop.
+- Spiral Tower: turn the tower so the bouncing ball drops through the gaps.
+- Fill the Glass: pour until the water is between the lines.
+- Dice Merge: put three equal dice together to merge them into a higher one.
+
 ## v1.6.0 — Fresh levels
 - More than 650 words per language in the word games, with six new categories: the body, clothes, sports, transport, school and the city.
 - Hangman, Guess the Word and Scrambled Words no longer repeat a word until they have shown all the others.

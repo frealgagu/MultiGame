@@ -1,5 +1,17 @@
 # Novidades
 
+## v1.7.0 — Dez jogos novos
+- Flechas fora: toque nos blocos para que saiam voando do tabuleiro, na ordem certa.
+- Desparafuse: tire os parafusos para que as placas caiam e coloque-os nas caixas da sua cor.
+- Inunde o tabuleiro: encha todo o tabuleiro com uma só cor em poucos movimentos.
+- Pinte por números: pinte desenhos quadrado por quadrado.
+- Corte exato: corte uma figura com uma linha para obter exatamente a parte pedida.
+- Buraco comilão: mova o buraco para engolir tudo, crescendo a cada mordida.
+- Cesta: lance a bola na cesta com o dedo.
+- Torre em espiral: gire a torre para que a bola que quica caia pelos buracos.
+- Encha o copo: sirva até a água ficar entre as linhas.
+- Fusão de dados: junte três dados iguais para fundi-los em um maior.
+
 ## v1.6.0 — Níveis novos
 - Mais de 650 palavras por idioma nos jogos de palavras, com seis categorias novas: o corpo, roupas, esportes, transporte, escola e a cidade.
 - Forca, Adivinhe a palavra e Letras embaralhadas não repetem mais uma palavra antes de mostrar todas as outras.

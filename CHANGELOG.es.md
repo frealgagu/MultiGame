@@ -1,5 +1,17 @@
 # Novedades
 
+## v1.7.0 — Diez juegos nuevos
+- Flechas fuera: toca los bloques para que salgan volando del tablero, en el orden correcto.
+- Desatornilla: saca los tornillos para que caigan las placas y mételos en las cajas de su color.
+- Inunda el tablero: llena todo el tablero de un solo color en pocos movimientos.
+- Pinta por números: colorea dibujos cuadro a cuadro.
+- Corte exacto: corta una figura con una línea para conseguir justo la parte pedida.
+- Agujero tragón: mueve el agujero para tragarte todo, creciendo con cada bocado.
+- Canasta: lanza el balón al aro con el dedo.
+- Torre en espiral: gira la torre para que la bola que rebota caiga por los huecos.
+- Llena el vaso: sirve hasta que el agua quede entre las líneas.
+- Dados fusión: junta tres dados iguales para fusionarlos en uno mayor.
+
 ## v1.6.0 — Niveles nuevos
 - Más de 650 palabras por idioma en los juegos de palabras, con seis categorías nuevas: el cuerpo, la ropa, los deportes, el transporte, la escuela y la ciudad.
 - El ahorcado, Adivina la palabra y Letras revueltas ya no repiten una palabra hasta haber mostrado todas las demás.

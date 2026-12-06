@@ -936,3 +936,62 @@ a.btn { text-decoration: none; display: flex; align-items: center; justify-conte
 .rc-x { opacity: .6; }
 .rc-boom { position: absolute; right: 30%; top: -18px; font-size: 40px; pointer-events: none; animation: rc-boom .5s ease-out; }
 @keyframes rc-boom { from { transform: scale(.2); opacity: 0; } }
+
+/* ------------------------------------------------------- arrows out */
+.ao-board { overflow: visible; }
+.ao-cell { color: #fff; transition: transform 0.4s ease-in, opacity 0.4s; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2); z-index: 1; }
+.ao-cell.ao-d0 { background: #5b8def; }
+.ao-cell.ao-d1 { background: #f0a43a; }
+.ao-cell.ao-d2 { background: #3cc48a; }
+.ao-cell.ao-d3 { background: #e0607e; }
+.ao-cell.flying { opacity: 0; z-index: 2; }
+.ao-cell.gone { visibility: hidden; }
+.ao-cell.shake { animation: flashBad 0.35s; }
+.ao-cell.hint { animation: ao-hint 0.5s 3; }
+@keyframes ao-hint { 50% { transform: scale(1.18); box-shadow: 0 0 0 4px #fff; } }
+
+/* ------------------------------------------------------------ screws */
+.sc-top { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sc-boxes { display: flex; gap: 14px; }
+.sc-box { display: flex; gap: 5px; padding: 6px 8px; border-radius: 10px; border: 3px solid var(--line); background: var(--panel); animation: appear 0.25s; }
+.sc-box.empty { opacity: 0.3; }
+.sc-spare { display: flex; gap: 5px; padding: 5px 8px; border-radius: 10px; background: var(--panel); }
+.sc-slot { width: 22px; height: 22px; border-radius: 50%; background: var(--bg2); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35); }
+.sc-board { position: relative; display: block; background: var(--bg2); border-radius: 12px; }
+.sc-plate { position: absolute; border-radius: 10px; opacity: 0.93; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 255, 255, 0.18); transition: transform 0.7s ease-in, opacity 0.7s; }
+.sc-plate.fall { transform: translateY(420px) rotate(25deg); opacity: 0; pointer-events: none; }
+.sc-screw { position: absolute; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.75); padding: 0; transition: transform 0.3s, opacity 0.3s; }
+.sc-screw::after { content: ''; position: absolute; inset: 40% 18%; background: rgba(0, 0, 0, 0.35); border-radius: 2px; }
+.sc-screw:not(.free) { filter: brightness(0.75); }
+.sc-screw.out { transform: scale(1.6) rotate(200deg); opacity: 0; pointer-events: none; }
+.sc-screw.shake { animation: flashBad 0.3s; }
+.sc-screw.hint { animation: ao-hint 0.5s 3; }
+
+/* ------------------------------------------------------------- flood */
+.fl-board { border-radius: 12px; overflow: hidden; }
+.fl-cell { transition: background 0.25s; }
+.fl-pad { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+.fl-color { width: 48px; height: 48px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.6); box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3); }
+.fl-color:active { transform: scale(0.9); }
+.fl-color.hint { animation: ao-hint 0.5s 3; }
+
+/* --------------------------------------------------- paint by numbers */
+.pn-board { background: var(--line); padding: 1px; border-radius: 6px; }
+.pn-cell { display: flex; align-items: center; justify-content: center; background: #f4f4f6; color: #8a8fa3; font-weight: 600; transition: background 0.2s; }
+.pn-cell.mine { color: #333; font-weight: 800; }
+.pn-cell.done { color: transparent; }
+.pn-cell.wrong { animation: pn-wrong 0.35s; }
+@keyframes pn-wrong { 50% { background: #ff5c6c; } }
+.pn-board.finished { gap: 0 !important; transition: gap 0.6s; animation: pop 0.6s; }
+.pn-pad { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+.pn-color { width: 42px; height: 42px; border-radius: 50%; border: 3px solid transparent; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+.pn-color.sel { border-color: var(--text); transform: scale(1.12); }
+.pn-color.finished { opacity: 0.45; }
+
+/* -------------------------------------------------------- dice merge */
+.dm-cell { background: var(--panel); }
+.dm-die { display: inline-flex; align-items: center; justify-content: center; border-radius: 18%; color: #222; line-height: 1; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); overflow: hidden; }
+.dm-cell.merge .dm-die { animation: pop 0.35s; }
+.dm-tray { margin-top: 16px; padding: 10px 16px; border-radius: 14px; border: 2px dashed var(--line); background: transparent; }
+.dm-piece { display: inline-flex; gap: 4px; }
+.dm-piece.vertical { flex-direction: column; }

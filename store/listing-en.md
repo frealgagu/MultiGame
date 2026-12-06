@@ -10,13 +10,13 @@ Translation for Play Console (*Main store listing → Manage translations → En
 MultiGame
 ```
 
-**Short description** (max 80 characters, this one has 64):
+**Short description** (max 80 characters, this one has 65):
 
 ```
-95 logic, word, memory, arcade, card and board games in one app.
+105 logic, word, memory, arcade, card and board games in one app.
 ```
 
-**Full description** (max 4000 characters, this one has 2140):
+**Full description** (max 4000 characters, this one has 2267):
 
 ```
 Lots of games to train your brain, all in one app, with no ads and no internet needed.
@@ -28,16 +28,16 @@ Hangman, mini crosswords, word search, guess the word, scrambled words, word whe
 Connect the dots, one stroke, pipes, bridges, mazes, circuits and untangle.
 
 🔢 NUMBERS AND LOGIC
-Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop, cat rooms, light up, battleships and number drop.
+Sudoku, 2048, target sum, nonograms, minesweeper, make 24, quick math, lights out, queens, binary, kakuro, calcudoku, skyscrapers, hitori, futoshiki, killer sudoku, star battle, loop, cat rooms, light up, battleships, number drop and dice merge.
 
 🧩 PUZZLES
-Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water, candy drop, pull the pins, draw the line, hexa stacks and river crossing.
+Block fit, unblock the car, sliding puzzle, color sort, tangram, box pushing, tents and trees, ice slide, jigsaw, Tower of Hanoi, car escape, yarn sort, parking sort, color gates, triple tiles, mahjong, nuts and bolts, match 3, paint maze, dig the water, candy drop, pull the pins, draw the line, hexa stacks, river crossing, arrows out, unscrew, flood it, paint by numbers and exact cut.
 
 🧠 MEMORY AND FOCUS
 Matching pairs, spot the difference, the Stroop effect, grid memory, odd one out, Simon, mental chain and the chimp test.
 
 🕹️ ARCADE
-Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice, asteroids, merge army, knife throw and mini golf.
+Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon flight, falling blocks, pinball, bubble shooter, fruit merge, fruit slice, asteroids, merge army, knife throw, mini golf, hungry hole, basketball, spiral tower and fill the glass.
 
 🃏 CARDS
 Classic solitaire, FreeCell, pyramid and Spider.
@@ -76,14 +76,13 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.6.0)
+## Release notes (v1.7.0)
 
 ```
 <en-US>
-Fresh levels ✨
-• More than 650 words per language in the word games, with six new categories: the body, clothes, sports, transport, school and the city.
-• Hangman, Guess the Word and Scrambled Words no longer repeat a word until they have shown all the others.
-• River Crossing: the first levels are all different and go from easy to harder, and a level never comes back within 30 levels.
-• Binary: fixed some big boards that came out empty.
+Ten new games 🎉
+• Arrows Out, Unscrew, Flood It, Paint by Numbers and Exact Cut: one-tap puzzles.
+• Hungry Hole, Basketball, Spiral Tower and Fill the Glass: arcade games with levels that get harder.
+• Dice Merge: put three equal dice together to make a higher one.
 </en-US>
 ```
