@@ -1,5 +1,11 @@
 # Novedades
 
+## v1.7.1 — Menú plegable
+- Toca el título de una categoría en la lista de juegos para plegarla o abrirla de nuevo; el menú recuerda tu elección.
+- Torre en espiral: un hueco nunca deja caer la bola justo sobre una parte roja.
+- Canasta: los tiros vuelan igual en todos los dispositivos, el aro se mueve más despacio y los niveles difíciles dan un balón más.
+- Llena el vaso: corregido un error tras el último vaso.
+
 ## v1.7.0 — Diez juegos nuevos
 - Flechas fuera: toca los bloques para que salgan volando del tablero, en el orden correcto.
 - Desatornilla: saca los tornillos para que caigan las placas y mételos en las cajas de su color.

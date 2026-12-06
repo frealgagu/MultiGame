@@ -1,5 +1,11 @@
 # Nouveautés
 
+## v1.7.1 — Menu repliable
+- Touchez le titre d’une catégorie dans la liste des jeux pour la replier ou la rouvrir ; le menu retient votre choix.
+- Tour en spirale : un trou ne fait jamais tomber la balle directement sur une partie rouge.
+- Panier : les tirs volent de la même façon sur tous les appareils, le panier bouge plus lentement et les niveaux difficiles donnent un ballon de plus.
+- Remplis le verre : correction d’une erreur après le dernier verre.
+
 ## v1.7.0 — Dix nouveaux jeux
 - Flèches dehors : touchez les blocs pour qu’ils s’envolent du plateau, dans le bon ordre.
 - Dévisse : retirez les vis pour faire tomber les plaques et rangez-les dans les boîtes de leur couleur.

@@ -2,6 +2,12 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
+## v1.7.1 — Foldable menu
+- Tap a category title in the game list to fold it away or open it again; the menu remembers your choice.
+- Spiral Tower: a gap never drops the ball straight onto a red part.
+- Basketball: throws fly the same on every device, the hoop moves more slowly and harder levels give one more ball.
+- Fill the Glass: fixed an error after the last glass.
+
 ## v1.7.0 — Ten new games
 - Arrows Out: tap the blocks so they fly off the board, in the right order.
 - Unscrew: take out the screws so the plates fall, and drop them into boxes of their color.

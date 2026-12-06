@@ -1,5 +1,11 @@
 # Novidades
 
+## v1.7.1 — Menu recolhível
+- Toque no título de uma categoria na lista de jogos para recolhê-la ou abri-la de novo; o menu lembra sua escolha.
+- Torre em espiral: um buraco nunca deixa a bola cair direto numa parte vermelha.
+- Cesta: os arremessos voam igual em todos os aparelhos, a cesta se move mais devagar e os níveis difíceis dão uma bola a mais.
+- Encha o copo: corrigido um erro depois do último copo.
+
 ## v1.7.0 — Dez jogos novos
 - Flechas fora: toque nos blocos para que saiam voando do tabuleiro, na ordem certa.
 - Desparafuse: tire os parafusos para que as placas caiam e coloque-os nas caixas da sua cor.

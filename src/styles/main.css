@@ -82,6 +82,16 @@ button:disabled { opacity: 0.35; cursor: default; }
 }
 .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .menu-section h2 { font-size: 17px; margin: 18px 0 10px; color: var(--muted); font-weight: 600; }
+.section-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 0;
+  border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.section-toggle .chevron { width: 14px; font-size: 14px; }
+.section-count {
+  margin-left: auto; font-size: 13px; font-weight: 500; padding: 1px 9px;
+  border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
+}
+.menu-section.collapsed h2 { margin-bottom: 4px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .card {
   --c: var(--accent);

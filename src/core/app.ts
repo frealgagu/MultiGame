@@ -27,6 +27,12 @@ const gameStore = (id: string) => createStore(`game:${id}`);
 const toolbarHeight = new Map<string, number>();
 const gameName = (g: GameDef) => translate('name', undefined, g.strings);
 const favorites = () => readJSON<string[]>('favorites', []);
+/** Menu sections the player folded away (category ids, or 'fav'). */
+const collapsed = () => readJSON<string[]>('collapsedSections', []);
+function toggleCollapsed(key: string): void {
+  const list = collapsed();
+  writeJSON('collapsedSections', list.includes(key) ? list.filter((x) => x !== key) : [...list, key]);
+}
 const isFavorite = (id: string) => favorites().includes(id);
 function toggleFavorite(id: string): boolean {
   const list = favorites();
@@ -135,20 +141,30 @@ function renderMenu(): void {
       !q || gameName(g).toLowerCase().includes(q) || translate('desc', undefined, g.strings).toLowerCase().includes(q);
     const favs = favorites();
     const favGames = favs.map((id) => games.find((g) => g.id === id)).filter((g): g is GameDef => !!g && matches(g));
-    const sections: [string, GameDef[]][] = [];
+    const sections: [string, string, GameDef[]][] = [];
     // Favorites come first in the full list, so they are always at hand.
-    if (menuFilter === 'fav' || (menuFilter === 'all' && !q)) sections.push([`⭐ ${t('favorites')}`, favGames]);
+    if (menuFilter === 'fav' || (menuFilter === 'all' && !q)) sections.push(['fav', `⭐ ${t('favorites')}`, favGames]);
     if (menuFilter !== 'fav') {
-      for (const cat of menuFilter === 'all' ? CATEGORIES : [menuFilter]) sections.push([t(`cat.${cat}`), games.filter((g) => g.category === cat && matches(g))]);
+      for (const cat of menuFilter === 'all' ? CATEGORIES : [menuFilter]) sections.push([cat, t(`cat.${cat}`), games.filter((g) => g.category === cat && matches(g))]);
     }
+    // Sections can be folded away in the full list; a search or a chosen category always shows its games.
+    const foldable = menuFilter === 'all' && !q;
+    const folded = collapsed();
     let count = 0;
-    for (const [title, list] of sections) {
+    for (const [key, title, list] of sections) {
       if (!list.length) continue;
       count += list.length;
+      const closed = foldable && folded.includes(key);
       grid.append(
-        h('section', { class: 'menu-section' },
-          h('h2', {}, title),
-          h('div', { class: 'cards' },
+        h('section', { class: 'menu-section' + (closed ? ' collapsed' : '') },
+          foldable
+            ? h('h2', {},
+              h('button', {
+                class: 'section-toggle', 'aria-expanded': String(!closed),
+                onclick: () => { playSfx('tap'); toggleCollapsed(key); draw(); },
+              }, h('span', { class: 'chevron' }, closed ? '▸' : '▾'), h('span', {}, title), h('span', { class: 'section-count' }, String(list.length))))
+            : h('h2', {}, title),
+          closed ? null : h('div', { class: 'cards' },
             list.map((g) =>
               h('button', { class: `card cat-${g.category}`, onclick: () => { playSfx('tap'); navigate(`#/play/${g.id}`); } },
                 favoriteButton(g.id, 'card-fav', draw),
