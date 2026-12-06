@@ -1,5 +1,11 @@
 # Novedades
 
+## v1.6.0 — Niveles nuevos
+- Más de 650 palabras por idioma en los juegos de palabras, con seis categorías nuevas: el cuerpo, la ropa, los deportes, el transporte, la escuela y la ciudad.
+- El ahorcado, Adivina la palabra y Letras revueltas ya no repiten una palabra hasta haber mostrado todas las demás.
+- Cruza el río: los primeros niveles son todos distintos y van de fáciles a más difíciles.
+- Binario: corregidos algunos tableros grandes que salían vacíos.
+
 ## v1.5.0 — Cruza el río
 - Cruza el río: lleva el rebaño al otro lado sin que los lobos ataquen a las ovejas. Pastores, perros, un barquero, carneros que ocupan dos puestos, islas y una segunda barca hacen de cada nivel un acertijo nuevo.
 

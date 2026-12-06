@@ -106,7 +106,8 @@ The hardware back button closes dialogs and returns to the menu; on the menu it 
 ## Tests
 
 ```bash
-npm test           # Vitest: translations, backups, release notes, seeded generator
+npm test           # Vitest: translations, backups, release notes, seeded generator, no early repeats
+npm run test:levels  # long check that River Crossing levels can be solved (LEVELS=1000 by default)
 ```
 
 The publish workflow runs them before building.
@@ -118,7 +119,7 @@ src/
   main.ts            entry point (Android back button, update check, service worker)
   core/              app shell: menu, settings, game screen, i18n, storage, sounds, RNG,
                      backup, tips, APK update check
-  data/words.ts      word lists and clues for the word games, per language
+  data/words.ts      word lists and clues for the word games, per language (more in data/words-more/)
   games/             one module per game, plus shared helpers
     index.ts         game registry (the menu is built from it)
   styles/main.css    all styles
@@ -135,13 +136,16 @@ test/                unit tests (Vitest)
    - `id`, `icon` (an emoji), `category` and `mode` (`'levels'` for numbered puzzles, `'score'` for rounds with a best score).
    - `strings` for `en`, `es`, `fr` and `pt`, each with at least `name`, `desc` and `help`.
    - `start(ctx)`, which renders the game into `ctx.root`.
+   - Optionally `generator`, a number to raise when a change makes the same level number build a different puzzle, so rounds saved with the old one are dropped.
 2. Add it to the list in `src/games/index.ts`.
 
 The `GameContext` passed to `start` provides everything a game needs: the seeded random generator (`ctx.rng`), the current level and its difficulty (`ctx.difficulty`, `ctx.scale(min, max)` to size the puzzle), saving and restoring an interrupted round (`ctx.autosave(snapshot)`, `ctx.saved()`), translations (`ctx.t`), the info line and toolbar, sounds, timers and loops that are cleaned up automatically, swipe and arrow-key input, and the end-of-game helpers: `ctx.win()` for level games and `ctx.gameOver({ score })` for score games.
 
+So that levels do not repeat too soon, games that pick from a fixed list (words, a catalog of small puzzles) walk it in a shuffled order with `occurrence` from `src/core/sequence.ts`, and `test/no-repeats.test.ts` checks it.
+
 ## Translations
 
-Shared texts live in `src/core/i18n.ts`; each game keeps its own texts in its `strings` field. To add a language, add it to `LANGS` in `src/core/types.ts` and provide the texts in `i18n.ts`, in every game and in `src/data/words.ts`.
+Shared texts live in `src/core/i18n.ts`; each game keeps its own texts in its `strings` field. To add a language, add it to `LANGS` in `src/core/types.ts` and provide the texts in `i18n.ts`, in every game and in `src/data/words.ts` and `src/data/words-more/`.
 
 ## License
 

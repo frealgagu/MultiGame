@@ -126,11 +126,14 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.5.0)
+## Release notes (v1.6.0)
 
 ```
 <es-419>
-Nuevo juego: Cruza el río 🛶
-Lleva el rebaño al otro lado sin que los lobos ataquen a las ovejas. Donde haya ovejas, los lobos nunca pueden ser más que los pastores y perros. Con barquero, carneros que ocupan dos puestos, islas habitadas y una segunda barca, cada nivel es un acertijo nuevo, con pistas y el mínimo de viajes para superarte.
+Niveles nuevos ✨
+• Más de 650 palabras por idioma en los juegos de palabras, con seis categorías nuevas: el cuerpo, la ropa, los deportes, el transporte, la escuela y la ciudad.
+• El ahorcado, Adivina la palabra y Letras revueltas ya no repiten una palabra hasta haber mostrado todas las demás.
+• Cruza el río: los primeros niveles son todos distintos y van de fáciles a más difíciles.
+• Binario: corregidos algunos tableros grandes que salían vacíos.
 </es-419>
 ```

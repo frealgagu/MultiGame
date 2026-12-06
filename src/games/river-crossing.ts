@@ -1,4 +1,7 @@
 import { h, toast } from '../core/dom';
+import { difficultyFor } from '../core/difficulty';
+import { createRng } from '../core/rng';
+import { occurrence } from '../core/sequence';
 import type { GameDef, Rng } from '../core/types';
 
 /** Kinds of characters, as indexes into counts. */
@@ -111,7 +114,7 @@ export function solveRiver(lv: Pick<RiverLevel, 'places' | 'boats' | 'wolvesRow'
  * second boat. Kept if its shortest solution is about as long as the difficulty asks.
  */
 export function makeRiver(rng: Rng, d: number): RiverLevel {
-  const want = Math.round(3 + d * 22);
+  const want = Math.round(3 + d * 16);
   let best: RiverLevel | null = null, bestOff = Infinity;
   // A fixed amount of searching, so the same level always comes out.
   const spent = { n: 0 };
@@ -141,14 +144,65 @@ export function makeRiver(rng: Rng, d: number): RiverLevel {
       }
     }
     if (!counts.every(safe) || !canRow(counts[0], wolvesRow)) continue;
+    // Small levels belong to the catalog of easy levels (see smallLevels): only as a last resort.
+    const small = boats.length === 1 && boats[0].cap === 2 && !g[RAM] && !wolvesRow && counts.slice(1).every((c) => c.every((n) => !n));
     const lv = { places, counts, boats, wolvesRow, best: 0 };
     const plan = solveRiver(lv, { c: counts, at: boats.map((b) => b.at) }, 20000, spent);
     if (!plan) continue;
-    const off = plan.length < want ? (want - plan.length) * 1.5 : plan.length - want;
+    const off = (plan.length < want ? (want - plan.length) * 1.5 : plan.length - want) + (small ? 100 : 0);
     if (off < bestOff) { best = { ...lv, best: plan.length }; bestOff = off; }
     if (off <= 2) break;
   }
   return best!;
+}
+
+let catalog: { ramp: RiverLevel[]; easy: RiverLevel[] } | null = null;
+
+/**
+ * Every small level (one boat for two, no ram, at most one empty island),
+ * solved. `ramp`: the shortest ones in order, for the first levels. `easy`: a
+ * fixed shuffle of the next ones, for the easy levels that come back later.
+ */
+function smallLevels() {
+  if (catalog) return catalog;
+  const all: RiverLevel[] = [];
+  for (let places = 2; places <= 3; places++) {
+    for (let w = 1; w <= 3; w++) for (let sh = 1; sh <= 3; sh++) for (let p = 0; p <= 3; p++) for (let dog = 0; dog <= 1; dog++) for (let man = 0; man <= 1; man++) {
+      const g = new Array(KINDS).fill(0);
+      g[WOLF] = w; g[SHEEP] = sh; g[SHEPHERD] = p; g[DOG] = dog; g[BOATMAN] = man;
+      if (!safe(g) || !canRow(g, false)) continue;
+      const counts = [g, ...Array.from({ length: places - 1 }, () => new Array(KINDS).fill(0))];
+      const lv: RiverLevel = { places, counts, boats: [{ cap: 2, at: 0 }], wolvesRow: false, best: 0 };
+      const plan = solveRiver(lv, { c: counts, at: [0] });
+      if (plan) all.push({ ...lv, best: plan.length });
+    }
+  }
+  const size = (lv: RiverLevel) => lv.counts[0].reduce((a, b) => a + b, 0);
+  all.sort((a, b) => a.best - b.best || a.places - b.places || size(a) - size(b) || a.counts[0].join().localeCompare(b.counts[0].join()));
+  const ramp = all.filter((lv) => lv.places === 2 && !lv.counts[0][DOG] && !lv.counts[0][BOATMAN]).slice(0, RAMP);
+  const easy = createRng('river-crossing-easy').shuffle(all.filter((lv) => !ramp.includes(lv) && lv.best >= 7 && lv.best <= 14));
+  return (catalog = { ramp, easy });
+}
+
+const RAMP = 15;
+const inRamp = (level: number) => difficultyFor(level).d < 0.3;
+const isEasy = (level: number) => !inRamp(level) && difficultyFor(level).d < 0.4;
+
+/**
+ * The puzzle of a level. The easiest levels walk a fixed catalog, so they never
+ * repeat until it is used up; the rest come from the random generator.
+ */
+export function riverLevel(level: number): RiverLevel {
+  if (inRamp(level)) {
+    const { ramp } = smallLevels();
+    const i = occurrence(level, inRamp);
+    if (i < ramp.length) return structuredClone(ramp[i]);
+  }
+  if (inRamp(level) || isEasy(level)) {
+    const { easy } = smallLevels();
+    return structuredClone(easy[occurrence(level, isEasy) % easy.length]);
+  }
+  return makeRiver(createRng(`river-crossing#${level}`), difficultyFor(level).d);
 }
 
 const game: GameDef = {
@@ -156,6 +210,7 @@ const game: GameDef = {
   icon: '🛶',
   category: 'puzzle',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: {
       name: 'River Crossing', desc: 'Take the flock across the river without the wolves getting the sheep',
@@ -179,7 +234,7 @@ const game: GameDef = {
     },
   },
   start(ctx) {
-    const lv = makeRiver(ctx.rng, ctx.difficulty.d);
+    const lv = riverLevel(ctx.level);
     const P = lv.places;
     // Every character, and where it is: place p as p, boat b as -(b + 1).
     const chars: { kind: number }[] = [];

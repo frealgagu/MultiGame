@@ -76,11 +76,14 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.5.0)
+## Release notes (v1.6.0)
 
 ```
 <fr-FR>
-Nouveau jeu : Traverse la rivière 🛶
-Faites traverser le troupeau sans que les loups attrapent les moutons. Là où il y a des moutons, les loups ne peuvent jamais être plus nombreux que les bergers et les chiens. Avec un passeur, des béliers qui prennent deux places, des îles habitées et une seconde barque, chaque niveau est une nouvelle énigme, avec indices et un minimum de trajets à battre.
+Des niveaux inédits ✨
+• Plus de 650 mots par langue dans les jeux de mots, avec six nouvelles catégories : le corps, les vêtements, les sports, les transports, l’école et la ville.
+• Le Pendu, Devine le mot et Lettres mélangées ne répètent plus un mot avant d’avoir montré tous les autres.
+• Traverse la rivière : les premiers niveaux sont tous différents et vont du plus facile au plus difficile.
+• Binaire : correction de certaines grandes grilles qui s’affichaient vides.
 </fr-FR>
 ```

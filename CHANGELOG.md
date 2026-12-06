@@ -2,6 +2,12 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
+## v1.6.0 — Fresh levels
+- More than 650 words per language in the word games, with six new categories: the body, clothes, sports, transport, school and the city.
+- Hangman, Guess the Word and Scrambled Words no longer repeat a word until they have shown all the others.
+- River Crossing: the first levels are all different and go from easy to harder.
+- Binary: fixed some big boards that came out empty.
+
 ## v1.5.0 — River Crossing
 - River Crossing: take the flock across the river without the wolves getting the sheep. Shepherds, sheepdogs, a boatman, rams that take two seats, islands and a second boat make every level a new puzzle.
 

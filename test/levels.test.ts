@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createRng } from '../src/core/rng';
-import { difficultyFor } from '../src/core/difficulty';
-import { isGoal, makeRiver, safe, solveRiver, trips, type RiverState } from '../src/games/river-crossing';
+import { isGoal, riverLevel, safe, solveRiver, trips, type RiverState } from '../src/games/river-crossing';
 
 /**
  * Long check that many levels can be solved. Skipped by `npm test`; run it with
@@ -18,7 +16,7 @@ describe.skipIf(!COUNT)('river crossing: every level can be solved', () => {
       for (let level = a; level <= b; level++) {
         // Let the test runner talk to its workers between levels.
         await new Promise((r) => setTimeout(r));
-        const lv = makeRiver(createRng(`river-crossing#${level}`), difficultyFor(level).d);
+        const lv = riverLevel(level);
         expect(lv, `level ${level}`).toBeTruthy();
         const start: RiverState = { c: lv.counts, at: lv.boats.map((x) => x.at) };
         expect(lv.counts.every(safe), `level ${level} starts safe`).toBe(true);

@@ -76,11 +76,14 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.5.0)
+## Release notes (v1.6.0)
 
 ```
 <en-US>
-New game: River Crossing 🛶
-Take the flock across the river without the wolves getting the sheep. Wherever there are sheep, wolves can never outnumber the shepherds and dogs. With a boatman, rams that take two seats, islands with animals on them and a second boat, every level is a new puzzle, with hints and the fewest trips to aim for.
+Fresh levels ✨
+• More than 650 words per language in the word games, with six new categories: the body, clothes, sports, transport, school and the city.
+• Hangman, Guess the Word and Scrambled Words no longer repeat a word until they have shown all the others.
+• River Crossing: the first levels are all different and go from easy to harder.
+• Binary: fixed some big boards that came out empty.
 </en-US>
 ```

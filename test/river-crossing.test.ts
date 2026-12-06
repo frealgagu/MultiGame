@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createRng } from '../src/core/rng';
 import { difficultyFor } from '../src/core/difficulty';
-import { BOATMAN, DOG, KINDS, RAM, SHEEP, SHEPHERD, WOLF, canRow, isGoal, makeRiver, safe, seats, solveRiver, trips, type RiverState } from '../src/games/river-crossing';
+import { BOATMAN, DOG, KINDS, RAM, SHEEP, SHEPHERD, WOLF, canRow, isGoal, riverLevel, safe, seats, solveRiver, trips, type RiverState } from '../src/games/river-crossing';
 
 const group = (parts: Partial<Record<number, number>>) => Array.from({ length: KINDS }, (_, k) => parts[k] ?? 0);
 
@@ -27,7 +26,7 @@ describe('river crossing', () => {
     let easy = 0, hard = 0;
     for (let level = 1; level <= 60; level++) {
       const d = difficultyFor(level).d;
-      const lv = makeRiver(createRng(`river-crossing#${level}`), d);
+      const lv = riverLevel(level);
       const start = { c: lv.counts, at: lv.boats.map((b) => b.at) };
       expect(lv.counts.every(safe)).toBe(true);
       const plan = solveRiver(lv, start)!;

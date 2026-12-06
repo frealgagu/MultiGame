@@ -1,5 +1,5 @@
 import { h } from '../core/dom';
-import type { GameDef } from '../core/types';
+import type { GameDef, Rng } from '../core/types';
 import { makeBoard } from './shared';
 
 /** Checks a (possibly partial, -1 = empty) line against the rules. */
@@ -52,11 +52,30 @@ function solve(grid: number[], n: number, limit: number, rng?: () => number, out
   return count;
 }
 
+/** A puzzle with a single solution: the more difficult, the bigger and the fewer clues. */
+export function makeBinary(rng: Rng, d: number): { n: number; solution: number[]; puzzle: number[] } {
+  const n = d < 0.3 ? 6 : d < 0.65 ? 8 : 10;
+  const solution = new Array(n * n).fill(-1);
+  // The random search can run out of steps on big boards: try again until it fills the board.
+  while (solution.some((v) => v < 0)) solve(new Array(n * n).fill(-1), n, 1, () => rng.next(), solution, 20000);
+  const puzzle = solution.slice();
+  // Extreme levels keep fewer clues.
+  const keepRatio = n === 6 ? 0.42 : n === 8 ? 0.36 : d >= 0.85 ? 0.3 : 0.34;
+  for (const i of rng.shuffle([...puzzle.keys()])) {
+    if (puzzle.filter((v) => v >= 0).length <= n * n * keepRatio) break;
+    const v = puzzle[i];
+    puzzle[i] = -1;
+    if (solve(puzzle, n, 2, undefined, undefined, 30000) !== 1) puzzle[i] = v;
+  }
+  return { n, solution, puzzle };
+}
+
 const game: GameDef = {
   id: 'binary',
   icon: '⚫',
   category: 'numbers',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: { name: 'Binary', desc: 'Fill the grid with two colors following simple rules', help: 'Fill every square with ● or ○:\n• No more than two of the same next to each other in a row or column.\n• Every row and column has as many ● as ○.\n• No two rows (or two columns) are the same.\nTap a square to cycle through ●, ○ and empty.', left: 'Empty squares: {n}', wrong: 'Something breaks the rules' },
     es: { name: 'Binario', desc: 'Llena la cuadrícula con dos colores siguiendo reglas', help: 'Llena cada casilla con ● u ○:\n• No puede haber más de dos iguales seguidas en una fila o columna.\n• Cada fila y columna tiene tantos ● como ○.\n• No puede haber dos filas (ni dos columnas) iguales.\nToca una casilla para alternar entre ●, ○ y vacío.', left: 'Casillas vacías: {n}', wrong: 'Algo no cumple las reglas' },
@@ -65,18 +84,7 @@ const game: GameDef = {
   },
   start(ctx) {
     const d = ctx.difficulty.d;
-    const n = d < 0.3 ? 6 : d < 0.65 ? 8 : 10;
-    const solution = new Array(n * n).fill(-1);
-    solve(new Array(n * n).fill(-1), n, 1, () => ctx.rng.next(), solution);
-    const puzzle = solution.slice();
-    // Extreme levels keep fewer clues.
-    const keepRatio = n === 6 ? 0.42 : n === 8 ? 0.36 : d >= 0.85 ? 0.3 : 0.34;
-    for (const i of ctx.rng.shuffle([...puzzle.keys()])) {
-      if (puzzle.filter((v) => v >= 0).length <= n * n * keepRatio) break;
-      const v = puzzle[i];
-      puzzle[i] = -1;
-      if (solve(puzzle, n, 2, undefined, undefined, 30000) !== 1) puzzle[i] = v;
-    }
+    const { n, solution, puzzle } = makeBinary(ctx.rng, d);
     const state = ctx.saved<number[]>()?.map((v, i) => (puzzle[i] >= 0 ? puzzle[i] : v)) ?? puzzle.slice();
     ctx.autosave(() => state);
     const { board, cs } = makeBoard(ctx.root, n, n, { gap: 4, max: 60 });

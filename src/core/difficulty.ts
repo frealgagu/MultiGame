@@ -23,6 +23,8 @@ const BASE: Record<Tier, number> = { easy: 0.2, medium: 0.45, hard: 0.7, extreme
 /** How much harder the last cycle with growth (levels 51–60) is than the first one (11–20). */
 const GROWTH = 0.1;
 const GROWTH_CYCLES = 4;
+/** From this level on, `difficultyFor(level + 10)` is the same as `difficultyFor(level)`. */
+export const STEADY_FROM = INTRO + GROWTH_CYCLES * 10 + 1;
 
 export function difficultyFor(level: number): Difficulty {
   const lv = Math.max(1, Math.floor(level));

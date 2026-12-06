@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { difficultyFor, scale } from '../src/core/difficulty';
+import { occurrence } from '../src/core/sequence';
 
 const tiers = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => difficultyFor(from + i).tier);
 
@@ -48,5 +49,18 @@ describe('difficulty', () => {
     expect(scale(1, 3, 11)).toBe(11);
     expect(scale(0.5, 4, 8)).toBe(6);
     expect(scale(2, 4, 8)).toBe(8);
+  });
+});
+
+describe('occurrence', () => {
+  it('matches counting level by level', () => {
+    const kind = (lv: number) => `${difficultyFor(lv).tier}${lv % 2}`;
+    const weight = (lv: number) => Math.round(difficultyFor(lv).d * 5) + 1;
+    for (const level of [1, 2, 10, 50, 51, 60, 61, 62, 75, 137, 1000, 1003]) {
+      let n = 0, w = 0;
+      for (let lv = 1; lv < level; lv++) if (kind(lv) === kind(level)) { n++; w += weight(lv); }
+      expect(occurrence(level, kind), `level ${level}`).toBe(n);
+      expect(occurrence(level, kind, weight), `level ${level}`).toBe(w);
+    }
   });
 });

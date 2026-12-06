@@ -1,5 +1,6 @@
 import { difficultyFor, scale } from '../core/difficulty';
 import { createRng } from '../core/rng';
+import { occurrence } from '../core/sequence';
 import { h } from '../core/dom';
 import type { GameDef, Lang } from '../core/types';
 import { getWords, WORD_CATEGORY_NAMES } from '../data/words';
@@ -15,8 +16,7 @@ export function scrambleEntries(lang: Lang, level: number) {
   const count = scale(difficultyFor(level).d, 3, 6);
   const [minLen, maxLen] = RANGES[rangeOf(level)];
   const pool = createRng(`scramble-order-${lang}`).shuffle(getWords(lang).filter((w) => w.word.length >= minLen && w.word.length <= maxLen));
-  let start = 0;
-  for (let lv = 1; lv < level; lv++) if (rangeOf(lv) === rangeOf(level)) start += scale(difficultyFor(lv).d, 3, 6);
+  const start = occurrence(level, rangeOf, (lv) => scale(difficultyFor(lv).d, 3, 6));
   return Array.from({ length: Math.min(count, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
 }
 
