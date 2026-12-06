@@ -1,11 +1,18 @@
 import type { Lang } from '../core/types';
+import { en } from './words-more/en';
+import { es } from './words-more/es';
+import { fr } from './words-more/fr';
+import { pt } from './words-more/pt';
+import type { MoreWords } from './words-more/types';
+
+const MORE: Record<Lang, MoreWords> = { en, es, fr, pt };
 
 /**
- * Word lists used by the word games (hangman, mini crossword).
+ * Word lists used by the word games (hangman, mini crossword, guess the word…), plus the longer lists in words-more/.
  * Each entry is `WORD|clue`. Words may contain accents: games normalize them
  * with `normalizeWord`, so players only type plain letters (plus Ñ in Spanish).
  */
-export type WordCategory = 'animals' | 'food' | 'countries' | 'home' | 'nature' | 'jobs';
+export type WordCategory = 'animals' | 'food' | 'countries' | 'home' | 'nature' | 'jobs' | 'body' | 'clothes' | 'sports' | 'transport' | 'school' | 'city';
 
 export interface WordEntry {
   word: string;
@@ -16,13 +23,13 @@ export interface WordEntry {
 }
 
 export const WORD_CATEGORY_NAMES: Record<Lang, Record<WordCategory, string>> = {
-  en: { animals: 'Animals', food: 'Food', countries: 'Countries', home: 'At home', nature: 'Nature', jobs: 'Jobs' },
-  es: { animals: 'Animales', food: 'Comida', countries: 'Países', home: 'En casa', nature: 'Naturaleza', jobs: 'Oficios' },
-  fr: { animals: 'Animaux', food: 'Nourriture', countries: 'Pays', home: 'À la maison', nature: 'Nature', jobs: 'Métiers' },
-  pt: { animals: 'Animais', food: 'Comida', countries: 'Países', home: 'Em casa', nature: 'Natureza', jobs: 'Profissões' },
+  en: { animals: 'Animals', food: 'Food', countries: 'Countries', home: 'At home', nature: 'Nature', jobs: 'Jobs', body: 'The body', clothes: 'Clothes', sports: 'Sports', transport: 'Transport', school: 'School', city: 'In the city' },
+  es: { animals: 'Animales', food: 'Comida', countries: 'Países', home: 'En casa', nature: 'Naturaleza', jobs: 'Oficios', body: 'El cuerpo', clothes: 'Ropa', sports: 'Deportes', transport: 'Transporte', school: 'Escuela', city: 'En la ciudad' },
+  fr: { animals: 'Animaux', food: 'Nourriture', countries: 'Pays', home: 'À la maison', nature: 'Nature', jobs: 'Métiers', body: 'Le corps', clothes: 'Vêtements', sports: 'Sports', transport: 'Transports', school: 'École', city: 'En ville' },
+  pt: { animals: 'Animais', food: 'Comida', countries: 'Países', home: 'Em casa', nature: 'Natureza', jobs: 'Profissões', body: 'O corpo', clothes: 'Roupas', sports: 'Esportes', transport: 'Transporte', school: 'Escola', city: 'Na cidade' },
 };
 
-const RAW: Record<Lang, Record<WordCategory, string[]>> = {
+const RAW: Record<Lang, Partial<Record<WordCategory, string[]>>> = {
   en: {
     animals: ['CAT|Pet that purrs', "DOG|Man's best friend", 'HORSE|Animal you can ride', 'TIGER|Striped big cat', 'LION|King of the jungle', 'ZEBRA|Striped horse of Africa', 'SHARK|Ocean predator with fins', 'EAGLE|Large bird of prey', 'MOUSE|Small rodent that loves cheese', 'RABBIT|Long-eared hopping animal', 'WHALE|Largest sea mammal', 'SNAKE|Legless reptile', 'MONKEY|Banana-loving primate', 'OWL|Night bird that hoots', 'BEAR|Big furry animal that hibernates', 'FROG|Green jumping amphibian', 'DUCK|Bird that quacks', 'CAMEL|Desert animal with humps', 'PENGUIN|Bird that swims but cannot fly', 'GIRAFFE|Animal with a very long neck'],
     food: ['APPLE|Red or green fruit', 'BANANA|Long yellow fruit', 'BREAD|Baked from flour', 'CHEESE|Made from milk', 'RICE|Small white grain', 'PIZZA|Italian dish with toppings', 'LEMON|Sour yellow fruit', 'GRAPE|Fruit used to make wine', 'HONEY|Made by bees', 'EGG|Laid by a hen', 'SOUP|Liquid dish eaten with a spoon', 'ORANGE|Citrus fruit and a color', 'PEAR|Bell-shaped fruit', 'SUGAR|Sweet white crystals', 'BUTTER|Spread made from cream', 'CARROT|Orange root vegetable', 'TOMATO|Red fruit used in salads', 'MELON|Big sweet fruit'],
@@ -73,10 +80,17 @@ const cache: Partial<Record<Lang, WordEntry[]>> = {};
 export function getWords(lang: Lang): WordEntry[] {
   if (cache[lang]) return cache[lang]!;
   const list: WordEntry[] = [];
-  for (const [category, entries] of Object.entries(RAW[lang]) as [WordCategory, string[]][]) {
-    for (const e of entries) {
-      const [display, clue] = e.split('|');
-      list.push({ word: normalizeWord(display, lang), display, clue, category });
+  const seen = new Set<string>();
+  for (const source of [RAW[lang], MORE[lang]]) {
+    for (const [category, entries] of Object.entries(source) as [WordCategory, string[]][]) {
+      for (const e of entries) {
+        const [display, clue] = e.split('|');
+        const word = normalizeWord(display, lang);
+        // The same word in two categories is kept once.
+        if (seen.has(word)) continue;
+        seen.add(word);
+        list.push({ word, display, clue, category });
+      }
     }
   }
   cache[lang] = list;

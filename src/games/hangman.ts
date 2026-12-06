@@ -1,6 +1,8 @@
 import { h, svg } from '../core/dom';
+import { difficultyFor } from '../core/difficulty';
 import { createRng } from '../core/rng';
-import type { GameDef } from '../core/types';
+import { occurrence } from '../core/sequence';
+import type { GameDef, Lang } from '../core/types';
 import { getWords, WORD_CATEGORY_NAMES } from '../data/words';
 import { letterKeyboard } from './shared';
 
@@ -8,13 +10,25 @@ import { letterKeyboard } from './shared';
 const PARTS = 6;
 const MISSES = { easy: 6, medium: 6, hard: 5, extreme: 4 } as const;
 /** Which part of the word list, from shortest to longest, each difficulty draws from. */
-const LENGTHS = { easy: [0, 0.4], medium: [0.3, 0.7], hard: [0.55, 0.85], extreme: [0.75, 1] } as const;
+// Disjoint slices of the words sorted by length, so each tier has its own list.
+const LENGTHS = { easy: [0, 0.4], medium: [0.4, 0.65], hard: [0.65, 0.85], extreme: [0.85, 1] } as const;
+
+/** The word of a level: each tier walks its own shuffled list, without repeats until it is used up. */
+export function hangmanEntry(lang: Lang, level: number) {
+  const tier = difficultyFor(level).tier;
+  const all = createRng(`hangman-order-${lang}`).shuffle([...getWords(lang)]);
+  const [from, to] = LENGTHS[tier];
+  const byLength = [...all].sort((a, b) => a.word.length - b.word.length);
+  const words = byLength.slice(Math.floor(from * all.length), Math.floor(to * all.length));
+  return words[occurrence(level, (lv) => difficultyFor(lv).tier) % words.length];
+}
 
 const game: GameDef = {
   id: 'hangman',
   icon: '🪢',
   category: 'words',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: { name: 'Hangman', desc: 'Guess the word letter by letter', help: 'Guess the hidden word one letter at a time. The category is your hint.\nEvery wrong letter adds a part to the drawing: 6 mistakes and you lose.\nOn hard levels you can make 5 mistakes, and 4 on extreme ones.', cat: 'Category: {c}', lost: 'The word was: {w}', misses: 'Mistakes: {n}/{m}' },
     es: { name: 'Ahorcado', desc: 'Adivina la palabra letra a letra', help: 'Adivina la palabra oculta letra a letra. La categoría es tu pista.\nCada letra equivocada añade una parte al dibujo: con 6 fallos pierdes.\nEn los niveles difíciles puedes fallar 5 veces, y 4 en los extremos.', cat: 'Categoría: {c}', lost: 'La palabra era: {w}', misses: 'Fallos: {n}/{m}' },
@@ -24,11 +38,7 @@ const game: GameDef = {
   start(ctx) {
     const { tier } = ctx.difficulty;
     const MAX_MISSES = MISSES[tier];
-    const all = createRng(`hangman-order-${ctx.lang}`).shuffle([...getWords(ctx.lang)]);
-    const [from, to] = LENGTHS[tier];
-    const byLength = [...all].sort((a, b) => a.word.length - b.word.length);
-    const words = byLength.slice(Math.floor(from * all.length), Math.ceil(to * all.length));
-    const entry = words[(ctx.level - 1) % words.length];
+    const entry = hangmanEntry(ctx.lang, ctx.level);
     const word = entry.word;
     const guessed = new Set<string>();
     let misses = 0;

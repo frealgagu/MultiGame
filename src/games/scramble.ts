@@ -1,13 +1,31 @@
+import { difficultyFor, scale } from '../core/difficulty';
 import { createRng } from '../core/rng';
 import { h } from '../core/dom';
-import type { GameDef } from '../core/types';
+import type { GameDef, Lang } from '../core/types';
 import { getWords, WORD_CATEGORY_NAMES } from '../data/words';
+
+const RANGES = [[3, 5], [6, 6], [7, 8], [9, 12]] as const;
+const rangeOf = (level: number): number => {
+  const { d } = difficultyFor(level);
+  return d < 0.3 ? 0 : d < 0.6 ? 1 : d < 0.85 ? 2 : 3;
+};
+
+/** The words of a level: each length range walks its own shuffled list, without repeats until it is used up. */
+export function scrambleEntries(lang: Lang, level: number) {
+  const count = scale(difficultyFor(level).d, 3, 6);
+  const [minLen, maxLen] = RANGES[rangeOf(level)];
+  const pool = createRng(`scramble-order-${lang}`).shuffle(getWords(lang).filter((w) => w.word.length >= minLen && w.word.length <= maxLen));
+  let start = 0;
+  for (let lv = 1; lv < level; lv++) if (rangeOf(lv) === rangeOf(level)) start += scale(difficultyFor(lv).d, 3, 6);
+  return Array.from({ length: Math.min(count, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
+}
 
 const game: GameDef = {
   id: 'scramble',
   icon: '🔤',
   category: 'words',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: { name: 'Scrambled Words', desc: 'Put the letters back in order', help: 'The letters of each word are mixed up. Tap them in the right order to rebuild the word; tap a placed letter to take it back.\nThe clue helps you on easy levels. Hard levels use longer words and only show the category.', status: 'Word {a}/{b}', cat: 'Category: {c}' },
     es: { name: 'Letras revueltas', desc: 'Ordena las letras para formar la palabra', help: 'Las letras de cada palabra están mezcladas. Tócalas en el orden correcto para formar la palabra; toca una letra colocada para devolverla.\nEn los niveles fáciles te ayuda la pista. Los difíciles usan palabras más largas y solo muestran la categoría.', status: 'Palabra {a}/{b}', cat: 'Categoría: {c}' },
@@ -16,11 +34,7 @@ const game: GameDef = {
   },
   start(ctx) {
     const { d } = ctx.difficulty;
-    const count = ctx.scale(3, 6);
-    const [minLen, maxLen] = d < 0.3 ? [3, 5] : d < 0.6 ? [5, 6] : d < 0.85 ? [6, 8] : [7, 11];
-    const pool = createRng(`scramble-order-${ctx.lang}`).shuffle(getWords(ctx.lang).filter((w) => w.word.length >= minLen && w.word.length <= maxLen));
-    const start = ((ctx.level - 1) * count) % pool.length;
-    const entries = Array.from({ length: Math.min(count, pool.length) }, (_, k) => pool[(start + k) % pool.length]);
+    const entries = scrambleEntries(ctx.lang, ctx.level);
     const showClue = d < 0.65;
 
     let index = ctx.saved<number>() ?? 0;

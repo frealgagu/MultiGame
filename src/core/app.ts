@@ -623,6 +623,8 @@ interface Resume {
   state: unknown;
   /** Play time of the round so far, in ms. */
   time: number;
+  /** The game's `generator` when the round was saved (missing means 1). */
+  gen?: number;
 }
 
 const AUTOSAVE_MS = 5000;
@@ -720,7 +722,7 @@ function createSession(game: GameDef): Session {
       return;
     }
     if (state === undefined) store.set('resume', null);
-    else store.set<Resume>('resume', { level, seed, state, time: Math.round(elapsed()) });
+    else store.set<Resume>('resume', { level, seed, state, time: Math.round(elapsed()), gen: game.generator ?? 1 });
   };
 
   const overlay = h('button', { class: 'resume-overlay' });
@@ -1020,6 +1022,7 @@ function createSession(game: GameDef): Session {
   const savedRound = (): Resume | null => {
     const r = store.get<Resume | null>('resume', null);
     if (!r || r.state === undefined || r.state === null) return null;
+    if ((r.gen ?? 1) !== (game.generator ?? 1)) return null;
     return game.mode !== 'levels' || r.level === level ? r : null;
   };
 

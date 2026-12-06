@@ -1,6 +1,8 @@
+import { difficultyFor } from '../core/difficulty';
 import { createRng } from '../core/rng';
+import { occurrence } from '../core/sequence';
 import { h } from '../core/dom';
-import type { GameDef } from '../core/types';
+import type { GameDef, Lang } from '../core/types';
 import { getWords, WORD_CATEGORY_NAMES } from '../data/words';
 import { letterKeyboard } from './shared';
 
@@ -22,11 +24,26 @@ export function marks(guess: string[], word: string[]): Mark[] {
   return out;
 }
 
+/** Word length of a level: easy levels alternate 4 and 5 letters, extreme ones 6 and 7. */
+function lengthOf(level: number): number {
+  const { d, tier } = difficultyFor(level);
+  if (d < 0.35) return level % 2 ? 4 : 5;
+  return tier === 'medium' ? 5 : tier === 'hard' ? 6 : level % 2 ? 6 : 7;
+}
+
+/** The word of a level: each length walks its own shuffled list, without repeats until it is used up. */
+export function guessWordEntry(lang: Lang, level: number) {
+  const len = lengthOf(level);
+  const pool = createRng(`guess-word-order-${lang}`).shuffle([...getWords(lang)]).filter((w) => w.word.length === len);
+  return pool[occurrence(level, lengthOf) % pool.length];
+}
+
 const game: GameDef = {
   id: 'guess-word',
   icon: '🟩',
   category: 'words',
   mode: 'levels',
+  generator: 2,
   strings: {
     en: { name: 'Guess the Word', desc: 'Find the hidden word in six tries', help: 'Guess the hidden word in six tries. Type a word of the right length and press ✔.\nGreen: the letter is in the right place. Yellow: it is in the word, somewhere else. Grey: it is not in the word.\nAny combination of letters is accepted. Easy levels show the category of the word; hard ones use longer words and no category.', cat: 'Category: {c}', lost: 'The word was: {w}', status: 'Try {a}/{b}' },
     es: { name: 'Adivina la palabra', desc: 'Encuentra la palabra oculta en seis intentos', help: 'Adivina la palabra oculta en seis intentos. Escribe una palabra del largo correcto y pulsa ✔.\nVerde: la letra está en su sitio. Amarilla: está en la palabra, en otro sitio. Gris: no está en la palabra.\nSe acepta cualquier combinación de letras. Los niveles fáciles muestran la categoría de la palabra; los difíciles usan palabras más largas y sin categoría.', cat: 'Categoría: {c}', lost: 'La palabra era: {w}', status: 'Intento {a}/{b}' },
@@ -34,11 +51,8 @@ const game: GameDef = {
     pt: { name: 'Adivinhe a palavra', desc: 'Descubra a palavra oculta em seis tentativas', help: 'Adivinhe a palavra oculta em seis tentativas. Digite uma palavra do tamanho certo e toque em ✔.\nVerde: a letra está no lugar certo. Amarela: está na palavra, em outro lugar. Cinza: não está na palavra.\nQualquer combinação de letras é aceita. Os níveis fáceis mostram a categoria da palavra; os difíceis usam palavras mais longas e sem categoria.', cat: 'Categoria: {c}', lost: 'A palavra era: {w}', status: 'Tentativa {a}/{b}' },
   },
   start(ctx) {
-    const { d, tier } = ctx.difficulty;
-    const lengths = d < 0.35 ? [4, 5] : tier === 'medium' ? [5] : tier === 'hard' ? [6] : [6, 7];
-    const all = createRng(`guess-word-order-${ctx.lang}`).shuffle([...getWords(ctx.lang)]);
-    const pool = all.filter((w) => lengths.includes(w.word.length));
-    const entry = pool[(ctx.level - 1) % pool.length];
+    const { d } = ctx.difficulty;
+    const entry = guessWordEntry(ctx.lang, ctx.level);
     const word = [...entry.word];
     const L = word.length;
     const guesses: string[][] = [];

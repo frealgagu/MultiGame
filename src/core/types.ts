@@ -111,6 +111,11 @@ export interface GameDef {
   category: Category;
   /** `levels`: endless numbered levels. `score`: rounds with a best score. */
   mode: 'levels' | 'score';
+  /**
+   * Version of the level generator. Raise it when a change makes the same level
+   * number build a different puzzle: a round saved with another version is dropped.
+   */
+  generator?: number;
   /** For score games where lower is better (e.g. time). */
   lowerIsBetter?: boolean;
   strings: Record<Lang, Strings>;
