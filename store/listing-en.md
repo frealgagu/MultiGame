@@ -13,7 +13,7 @@ MultiGame
 **Short description** (max 80 characters, this one has 65):
 
 ```
-105 logic, word, memory, arcade, card and board games in one app.
+106 logic, word, memory, arcade, card and board games in one app.
 ```
 
 **Full description** (max 4000 characters, this one has 2267):
@@ -43,7 +43,7 @@ Snake, brick breaker, tap rush, stacking blocks, jump, meteor dodge, balloon fli
 Classic solitaire, FreeCell, pyramid and Spider.
 
 ♟️ BOARD GAMES
-Reversi, four in a row, checkers and dominoes against the phone, with difficulty levels.
+Reversi, four in a row, checkers, dominoes and snakes and ladders against the phone, with difficulty levels.
 
 ⭐ ENDLESS LEVELS
 The logic games have levels that are generated on their own, in cycles of easy, medium, hard and extreme that get harder as you go. Beat the extreme ones to win 🏅 medals. The arcade games keep your best score. Your statistics show how you are doing and unlock 🏆 achievements, and the logic games have 💡 hints in case you get stuck.
@@ -76,13 +76,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | An arepa | Buy an arepa for the person who makes the game. It gives nothing inside the game. Thank you! |
 | `lunch` | A lunch | Buy lunch for the person who makes the game. It gives nothing inside the game. Thank you! |
 
-## Release notes (v1.7.1)
+## Release notes (v1.8.0)
 
 ```
 <en-US>
-• Categories in the game list can be folded away: tap a title to hide or show its games. The menu remembers your choice.
-• Spiral Tower: a gap never drops the ball straight onto red.
-• Basketball: throws fly the same on every device, and the hardest levels are fairer.
-• Fill the Glass: fixed an error after the last glass.
+New game 🎲
+• Snakes and Ladders: race the computer to square 100. Hold the die and let go to roll it; the roll is only decided when you let go.
 </en-US>
 ```

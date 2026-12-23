@@ -1,5 +1,8 @@
 # Novedades
 
+## v1.8.0 — Serpientes y escaleras
+- Serpientes y escaleras: llega a la casilla 100 antes que la máquina. Mantén el dado y suéltalo para tirarlo; el resultado se decide solo al soltar.
+
 ## v1.7.1 — Menú plegable
 - Toca el título de una categoría en la lista de juegos para plegarla o abrirla de nuevo; el menú recuerda tu elección.
 - Torre en espiral: un hueco nunca deja caer la bola justo sobre una parte roja.

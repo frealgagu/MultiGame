@@ -13,7 +13,7 @@ MultiGame
 **Short description** (max 80 characters, this one has 77):
 
 ```
-105 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
+106 jogos de lógica, palavras, memória, arcade, cartas e tabuleiro em um app.
 ```
 
 **Full description** (max 4000 characters, this one has 2458):
@@ -43,7 +43,7 @@ Cobrinha, quebra-tijolos, toques rápidos, empilhe blocos, pule, chuva de meteor
 Paciência clássica, FreeCell, pirâmide e Spider.
 
 ♟️ JOGOS DE TABULEIRO
-Reversi, quatro em linha, damas e dominó contra o celular, com níveis de dificuldade.
+Reversi, quatro em linha, damas, dominó e cobras e escadas contra o celular, com níveis de dificuldade.
 
 ⭐ NÍVEIS SEM FIM
 Os jogos de lógica têm níveis que se geram sozinhos, em ciclos de fácil, médio, difícil e extremo que ficam cada vez mais difíceis. Vença os extremos para ganhar medalhas 🏅. Os de arcade guardam seu recorde. Suas estatísticas mostram como você está indo e desbloqueiam conquistas 🏆, e os jogos de lógica têm dicas 💡 se você travar.
@@ -76,13 +76,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Uma arepa | Pague uma arepa para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 | `lunch` | Um almoço | Pague um almoço para quem faz o jogo. Não dá nada dentro do jogo. Obrigado! |
 
-## Release notes (v1.7.1)
+## Release notes (v1.8.0)
 
 ```
 <pt-BR>
-• As categorias da lista de jogos podem ser recolhidas: toque num título para esconder ou mostrar seus jogos. O menu lembra sua escolha.
-• Torre em espiral: um buraco nunca deixa a bola cair no vermelho.
-• Cesta: os arremessos voam igual em todos os aparelhos e os níveis mais difíceis ficaram mais justos.
-• Encha o copo: corrigido um erro depois do último copo.
+Jogo novo 🎲
+• Cobras e escadas: chegue à casa 100 antes do computador. Segure o dado e solte para jogá-lo; o resultado só é decidido quando você solta.
 </pt-BR>
 ```

@@ -2,6 +2,9 @@
 
 Release notes shown in the game. The same versions, in the same order, are in `CHANGELOG.es.md`, `CHANGELOG.pt.md` and `CHANGELOG.fr.md`.
 
+## v1.8.0 — Snakes and Ladders
+- Snakes and Ladders: race the computer to square 100. Hold the die and let go to roll it; the roll is only decided when you let go.
+
 ## v1.7.1 — Foldable menu
 - Tap a category title in the game list to fold it away or open it again; the menu remembers your choice.
 - Spiral Tower: a gap never drops the ball straight onto a red part.

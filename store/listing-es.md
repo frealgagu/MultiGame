@@ -13,7 +13,7 @@ MultiGame
 **Short description** (max 80 characters, this one has 74):
 
 ```
-105 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
+106 juegos de lógica, palabras, memoria, arcade, cartas y mesa en una app.
 ```
 
 **Full description** (max 4000 characters, this one has 2475):
@@ -43,7 +43,7 @@ Serpiente, rompe ladrillos, toques rápidos, apila bloques, salta, lluvia de met
 Solitario clásico, FreeCell, pirámide y Spider.
 
 ♟️ JUEGOS DE MESA
-Reversi, 4 en línea, damas y dominó contra el teléfono, con niveles de dificultad.
+Reversi, 4 en línea, damas, dominó y serpientes y escaleras contra el teléfono, con niveles de dificultad.
 
 ⭐ NIVELES SIN FIN
 Los juegos de lógica tienen niveles que se generan solos, en ciclos de fácil, medio, difícil y extremo que se van poniendo más difíciles. Supera los extremos para ganar medallas 🏅. Los de arcade guardan tu mejor marca. Tus estadísticas muestran cómo vas y desbloqueas logros 🏆, y los juegos de lógica tienen pistas 💡 por si te atascas.
@@ -126,13 +126,11 @@ The translations of the names and descriptions are in the other listings.
 3. In Play Console: *Test and release → Production* (or *Internal testing* first) → *Create new release* → upload the AAB, paste the release notes below and roll it out.
 4. The first time, let Google Play manage the app signing key (*Play App Signing*); the key in the secrets is only the upload key.
 
-## Release notes (v1.7.1)
+## Release notes (v1.8.0)
 
 ```
 <es-419>
-• Las categorías de la lista de juegos se pueden plegar: toca un título para ocultar o mostrar sus juegos. El menú recuerda tu elección.
-• Torre en espiral: un hueco nunca deja caer la bola sobre el rojo.
-• Canasta: los tiros vuelan igual en todos los dispositivos y los niveles más difíciles son más justos.
-• Llena el vaso: corregido un error tras el último vaso.
+Juego nuevo 🎲
+• Serpientes y escaleras: llega a la casilla 100 antes que la máquina. Mantén el dado y suéltalo para tirarlo; el resultado se decide solo al soltar.
 </es-419>
 ```

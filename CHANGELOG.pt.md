@@ -1,5 +1,8 @@
 # Novidades
 
+## v1.8.0 — Cobras e escadas
+- Cobras e escadas: chegue à casa 100 antes do computador. Segure o dado e solte para jogá-lo; o resultado só é decidido quando você solta.
+
 ## v1.7.1 — Menu recolhível
 - Toque no título de uma categoria na lista de jogos para recolhê-la ou abri-la de novo; o menu lembra sua escolha.
 - Torre em espiral: um buraco nunca deixa a bola cair direto numa parte vermelha.

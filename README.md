@@ -2,7 +2,7 @@
 
 A collection of casual games (puzzles, logic, words, memory, arcade, cards and board games) in a single app for the **web** and **Android**.
 
-- 105 games in 8 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
+- 106 games in 8 categories, all generated procedurally: puzzle games have endless numbered levels, and every level is always the same puzzle (seeded generation).
 - Available in **English, Spanish, French and Portuguese**. The language is taken from the browser or phone settings and can be changed in *Settings*.
 - Works offline. Progress, records and settings are stored locally on the device.
 - Dark and light themes, sound effects and vibration (both can be turned off).
@@ -24,7 +24,7 @@ A collection of casual games (puzzles, logic, words, memory, arcade, cards and b
 | Memory & focus | Pairs, Spot the Difference, Color Clash, Grid Memory, Odd One Out, Simon, Mental Chain, Chimp Test |
 | Arcade | Snake, Brick Breaker, Tap Rush, Stack, Sky Jump, Meteor Dodge, Balloon Flight, Falling Blocks, Pinball, Bubble Shooter, Fruit Merge, Fruit Slice, Asteroids, Merge Army, Knife Throw, Mini Golf, Hungry Hole, Basketball, Spiral Tower, Fill the Glass |
 | Cards | Solitaire (Klondike), FreeCell, Pyramid, Spider |
-| Board games | Reversi, Four in a Row, Checkers, Dominoes (against the phone) |
+| Board games | Reversi, Four in a Row, Checkers, Dominoes, Snakes and Ladders (against the phone) |
 
 ## Tech stack
 

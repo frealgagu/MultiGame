@@ -1,5 +1,8 @@
 # Nouveautés
 
+## v1.8.0 — Serpents et échelles
+- Serpents et échelles : atteignez la case 100 avant l’ordinateur. Gardez le doigt sur le dé et relâchez pour le lancer ; le résultat n’est décidé qu’au relâchement.
+
 ## v1.7.1 — Menu repliable
 - Touchez le titre d’une catégorie dans la liste des jeux pour la replier ou la rouvrir ; le menu retient votre choix.
 - Tour en spirale : un trou ne fait jamais tomber la balle directement sur une partie rouge.

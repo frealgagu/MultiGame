@@ -13,7 +13,7 @@ MultiGame
 **Short description** (max 80 characters, this one has 73):
 
 ```
-105 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
+106 jeux de logique, mots, mémoire, arcade, cartes et société en une app.
 ```
 
 **Full description** (max 4000 characters, this one has 2582):
@@ -43,7 +43,7 @@ Serpent, casse-briques, tapotage rapide, empiler des blocs, sauter, pluie de mé
 Solitaire classique, FreeCell, pyramide et Spider.
 
 ♟️ JEUX DE SOCIÉTÉ
-Reversi, puissance 4, dames et dominos contre le téléphone, avec des niveaux de difficulté.
+Reversi, puissance 4, dames, dominos et serpents et échelles contre le téléphone, avec des niveaux de difficulté.
 
 ⭐ DES NIVEAUX SANS FIN
 Les jeux de logique ont des niveaux qui se créent tout seuls, par cycles facile, moyen, difficile et extrême, de plus en plus difficiles. Réussissez les extrêmes pour gagner des médailles 🏅. Les jeux d’arcade gardent votre meilleur score. Vos statistiques montrent où vous en êtes et débloquent des succès 🏆, et les jeux de logique ont des indices 💡 si vous bloquez.
@@ -76,13 +76,11 @@ Suggested order: `1-menu`, `2-crossword`, `3-pipes`, `4-sudoku`, `5-klondike`, `
 | `arepa` | Une arepa | Offrez une arepa à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 | `lunch` | Un déjeuner | Offrez un déjeuner à la personne qui fait le jeu. Cela ne donne rien dans le jeu. Merci ! |
 
-## Release notes (v1.7.1)
+## Release notes (v1.8.0)
 
 ```
 <fr-FR>
-• Les catégories de la liste des jeux se replient : touchez un titre pour masquer ou afficher ses jeux. Le menu retient votre choix.
-• Tour en spirale : un trou ne fait jamais tomber la balle sur le rouge.
-• Panier : les tirs volent pareil sur tous les appareils et les niveaux les plus durs sont plus justes.
-• Remplis le verre : correction d’une erreur après le dernier verre.
+Nouveau jeu 🎲
+• Serpents et échelles : atteignez la case 100 avant l’ordinateur. Gardez le doigt sur le dé et relâchez pour le lancer ; le résultat n’est décidé qu’au relâchement.
 </fr-FR>
 ```

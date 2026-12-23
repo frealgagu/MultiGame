@@ -94,6 +94,7 @@ import drawLine from './draw-line';
 import miniGolf from './mini-golf';
 import riverCrossing from './river-crossing';
 import dominoes from './dominoes';
+import snakesLadders from './snakes-ladders';
 import arrowsOut from './arrows-out';
 import screws from './screws';
 import flood from './flood';
@@ -215,4 +216,5 @@ export const GAMES: GameDef[] = [
   connectFour,
   checkers,
   dominoes,
+  snakesLadders,
 ];
